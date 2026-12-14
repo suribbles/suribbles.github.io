@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All screens · Amazon Business Account Health concept</title>
+<link rel="icon" href="assets/ab-logo.svg">
+<style>
+body{margin:0;font-family:Arial,'Helvetica Neue',Helvetica,sans-serif;color:#0F1111;background:#F7FAFA}
+a{color:#007185;text-decoration:none}a:hover{color:#C7511F;text-decoration:underline}
+.top{background:#0E2F56;color:#fff;padding:14px 24px;display:flex;align-items:center;gap:10px}
+.tag{font-size:11px;border:1px solid #8FB3DA;color:#CFE0F2;border-radius:4px;padding:1px 6px}
+main{max-width:1160px;margin:0 auto;padding:32px 24px 64px;display:flex;flex-direction:column;gap:28px}
+h1{margin:0;font-size:32px;font-weight:400}
+.byline{margin:-6px 0 0;font-size:15px;color:#565959}
+.lead{font-size:16px;line-height:1.6;max-width:780px;margin:0}
+h2{margin:0 0 12px;font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{background:#fff;border:1px solid #D5D9D9;border-radius:8px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;color:#0F1111}
+.card:hover{border-color:#007185;text-decoration:none;color:#0F1111}
+.n{font-size:12px;color:#565959;font-weight:700;letter-spacing:.4px}
+.t{font-size:16px;font-weight:700}
+.d{font-size:14px;line-height:1.5;color:#333}
+.note{font-size:13px;color:#565959;line-height:1.6;border-top:1px solid #D5D9D9;padding-top:16px}
+.cta{align-self:flex-start;background:#FFD814;border:1px solid #FCD200;color:#0F1111;border-radius:20px;padding:11px 20px;font-size:15px}
+.cta:hover{color:#0F1111}
+</style>
+</head>
+<body>
+<div class="top"><a href="screens.html" title="All screens" style="display:flex;align-items:center;gap:10px;text-decoration:none"><img src="assets/ab-logo.svg" alt="Amazon Business" width="140" height="26"><span class="tag">CONCEPT</span></a></div>
+<main>
+<div style="display:flex;flex-direction:column;gap:14px">
+<h1>Account Health: from reactive to proactive admin</h1>
+<p class="byline">Concept by <a href="https://suribbles.github.io/" target="_blank" rel="noopener">Suri Manekar</a></p>
+<p class="lead">Admins set up their Amazon Business account once, but their organisation keeps changing. Approvers leave, groups empty out and required fields go stale, and nobody notices until a buyer's order stalls. This prototype shows an account health check and an Assistant that proposes fixes the admin reviews, previews and can undo.</p>
+<a class="cta" href="index.html">Start the prototype</a>
+</div>
+
+<section>
+<h2>Core flow</h2>
+<div class="grid">
+<a class="card" href="index.html"><span class="n">SCREEN 1</span><span class="t">Business Settings</span><span class="d">The Assistant flags an approver who left; 14 orders are stuck.</span></a>
+<a class="card" href="Health.html"><span class="n">SCREEN 2</span><span class="t">Account health</span><span class="d">A score, health by area, and issues ranked by buyer impact.</span></a>
+<a class="card" href="IssueDetail.html"><span class="n">SCREEN 3</span><span class="t">Issue detail</span><span class="d">How the problem happened and which policies it affects.</span></a>
+<a class="card" href="AgentFix.html"><span class="n">SCREEN 4</span><span class="t">Proposed fix</span><span class="d">A before-and-after list of changes the admin can steer in chat.</span></a>
+<a class="card" href="WhatIf.html"><span class="n">SCREEN 5</span><span class="t">What-if replay</span><span class="d">90 days of real orders replayed against the new setup.</span></a>
+<a class="card" href="Review.html"><span class="n">SCREEN 6</span><span class="t">Review and approve</span><span class="d">Timing, second sign-off and the safety net.</span></a>
+<a class="card" href="Done.html"><span class="n">SCREEN 7</span><span class="t">Applied and verified</span><span class="d">The Assistant checks it worked; undo for 7 days.</span></a>
+<a class="card" href="ActivityLog.html"><span class="n">SCREEN 8</span><span class="t">Activity log</span><span class="d">Every Assistant change, who approved it, and undo.</span></a>
+<a class="card" href="AgentPermissions.html"><span class="n">SCREEN 9</span><span class="t">Assistant permissions</span><span class="d">Off, Flag, Propose, or Do and tell me, per type of change.</span></a>
+</div>
+</section>
+
+<section>
+<h2>Bonus: the admin is configuration too</h2>
+<div class="grid">
+<a class="card" href="Handover.html"><span class="n">BONUS A</span><span class="t">Admin handover pack</span><span class="d">When the account owner goes on leave, the Assistant hands over her duties and asks why her rules exist.</span></a>
+<a class="card" href="PolicyMemory.html"><span class="n">BONUS B</span><span class="t">Policy memory</span><span class="d">The successor sees the reason behind each rule, in the original admin's words.</span></a>
+</div>
+</section>
+
+<p class="note"><a href="https://suribbles.github.io/" target="_blank" rel="noopener">Concept by Suri Manekar</a>. Not affiliated with or endorsed by Amazon. The company, people and figures are fictional. The visual style is recreated from public Amazon Business pages; the Amazon Business logo is used for presentation only.</p>
+</main>
+</body>
+</html>

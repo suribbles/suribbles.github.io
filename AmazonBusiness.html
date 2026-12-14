@@ -257,6 +257,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 
   <section data-screen-label="Case Hero" style="padding:clamp(72px,12vh,140px) 0 48px;display:flex;flex-direction:column;gap:40px">
     <a href="AllWork.html" style="align-self:flex-start;font-size:14px;color:rgba(var(--ink),0.7);padding:8px 14px;border-radius:999px;background:rgba(var(--glass),calc(0.06*var(--ga)));border:1px solid rgba(var(--ink),0.12)">← All work</a>
+    <sc-if value="{{ c.badge }}" hint-placeholder-val="{{ false }}"><div style="align-self:flex-start;display:inline-flex;align-items:center;gap:7px;background:#0580BB;color:#ffffff;border-radius:999px;padding:11px 22px 9px;font-size:16px;font-weight:500;line-height:1;margin-bottom:-12px">Concept Casestudy for <img src="assets/ab-logo-white.svg" alt="Amazon Business" style="height:21px;width:auto;display:block;position:relative;top:3px"></div></sc-if>
     <h1 style="margin:0;font-size:clamp(44px,7.6vw,104px);line-height:0.98;letter-spacing:-0.045em;font-weight:600;max-width:15ch;text-wrap:balance">{{ c.title }}</h1>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:20px;align-items:stretch">
       <div style="display:flex;flex-direction:column;gap:20px;justify-content:space-between">
@@ -1167,6 +1168,7 @@ const CASES = {
     quote: { pre: '', hl: '', post: '', name: '', role: '', img: '' }
   },
   abhealth: {
+    badge: true,
     title: 'Catch broken admin setup before a buyer gets stuck',
     project: 'Amazon Business · Account Health Concept', year: '2026',
     roleLine: 'Concept · Agentic admin UX · Enterprise B2B',

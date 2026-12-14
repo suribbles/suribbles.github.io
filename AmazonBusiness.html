@@ -257,7 +257,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 
   <section data-screen-label="Case Hero" style="padding:clamp(72px,12vh,140px) 0 48px;display:flex;flex-direction:column;gap:40px">
     <a href="AllWork.html" style="align-self:flex-start;font-size:14px;color:rgba(var(--ink),0.7);padding:8px 14px;border-radius:999px;background:rgba(var(--glass),calc(0.06*var(--ga)));border:1px solid rgba(var(--ink),0.12)">← All work</a>
-    <sc-if value="{{ c.badge }}" hint-placeholder-val="{{ false }}"><div style="align-self:flex-start;display:inline-flex;align-items:center;gap:7px;background:#0580BB;color:#ffffff;border-radius:999px;padding:11px 22px 9px;font-size:16px;font-weight:500;line-height:1;margin-bottom:-12px">Concept Casestudy for <img src="assets/ab-logo-white.svg" alt="Amazon Business" style="height:21px;width:auto;display:block;position:relative;top:3px"></div></sc-if>
+    <sc-if value="{{ c.badge }}" hint-placeholder-val="{{ false }}"><div style="align-self:flex-start;display:inline-flex;align-items:center;gap:7px;background:#0580BB;color:#ffffff;border-radius:999px;padding:11px clamp(16px,4vw,22px) 9px;font-size:clamp(14px,3.6vw,16px);font-weight:500;line-height:1;margin-bottom:-12px;white-space:nowrap">Concept Case Study for <img src="assets/ab-logo-white.svg" alt="Amazon Business" style="height:clamp(18px,5vw,21px);width:auto;display:block;position:relative;top:3px;flex:none"></div></sc-if>
     <h1 style="margin:0;font-size:clamp(44px,7.6vw,104px);line-height:0.98;letter-spacing:-0.045em;font-weight:600;max-width:15ch;text-wrap:balance">{{ c.title }}</h1>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:20px;align-items:stretch">
       <div style="display:flex;flex-direction:column;gap:20px;justify-content:space-between">
@@ -296,6 +296,14 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   </section>
 
   <sc-if value="{{ c.showTldr }}" hint-placeholder-val="{{ true }}">
+  <sc-if value="{{ c.banner }}" hint-placeholder-val="{{ false }}">
+  <section data-screen-label="Case Banner" style="padding:0 0 clamp(48px,7vw,88px)">
+    <figure style="margin:0;border-radius:clamp(18px,3vw,36px);overflow:hidden;border:1px solid rgba(var(--ink),0.12);box-shadow:0 1px 0 rgba(var(--hl),0.3) inset,0 40px 90px -30px rgba(0,0,0,calc(0.45*var(--sa))),0 12px 30px -12px rgba(0,0,0,calc(0.25*var(--sa)));background:#1d1d1f;aspect-ratio:2 / 1">
+      <img src="{{ c.banner }}" alt="{{ c.bannerAlt }}" style="display:block;width:100%;height:100%;object-fit:cover;object-position:58% 22%">
+    </figure>
+  </section>
+  </sc-if>
+
   <section data-screen-label="TLDR" style="padding:0 0 clamp(56px,8vw,96px)">
     <div style="padding:clamp(24px,4vw,40px);border-radius:32px;background:rgba(var(--glass),calc(0.07*var(--ga)));backdrop-filter:blur(32px) saturate(180%);border:1px solid rgba(var(--ink),0.16);box-shadow:inset 0 1px 0 rgba(var(--hl),0.28),0 30px 80px rgba(0,0,0,calc(0.35*var(--sa)));display:flex;flex-direction:column">
       <span style="font-family:'Geist Mono',ui-monospace,Menlo,Consolas,monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(var(--ink),0.6);padding-bottom:16px">TL;DR</span>
@@ -451,6 +459,13 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
           <div style="padding:clamp(28px,5vw,56px);border-radius:36px;background:rgba(var(--glass),calc(0.07*var(--ga)));backdrop-filter:blur(32px) saturate(180%);border:1px solid rgba(var(--ink),0.16);box-shadow:inset 0 1px 0 rgba(var(--hl),0.28),0 30px 80px rgba(0,0,0,calc(0.35*var(--sa)));display:flex;flex-direction:column;gap:20px">
             <span style="font-family:'Geist Mono',ui-monospace,Menlo,Consolas,monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(var(--ink),0.6)">The challenge</span>
             <p style="margin:0;font-size:clamp(22px,2.6vw,34px);line-height:1.3;letter-spacing:-0.02em;font-weight:500;text-wrap:pretty"><strong style="font-weight:700">{{ b.b1 }}</strong>{{ b.text }}<strong style="font-weight:700">{{ b.b2 }}</strong></p>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ b.isChallengeMix }}">
+          <div style="padding:clamp(28px,5vw,56px);border-radius:36px;background:rgba(var(--glass),calc(0.07*var(--ga)));backdrop-filter:blur(32px) saturate(180%);border:1px solid rgba(var(--ink),0.16);box-shadow:inset 0 1px 0 rgba(var(--hl),0.28),0 30px 80px rgba(0,0,0,calc(0.35*var(--sa)));display:flex;flex-direction:column;gap:20px">
+            <span style="font-family:'Geist Mono',ui-monospace,Menlo,Consolas,monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(var(--ink),0.6)">The challenge</span>
+            <p style="margin:0;font-size:clamp(22px,2.6vw,34px);line-height:1.3;letter-spacing:-0.02em;font-weight:400;text-wrap:pretty">{{ b.pre }}<strong style="font-weight:700">{{ b.bold }}</strong>{{ b.post }}</p>
           </div>
         </sc-if>
 
@@ -614,6 +629,42 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
                 </div>
               </div>
             </sc-for>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ b.isPersona }}">
+          <div style="padding:clamp(24px,4.5vw,52px);border-radius:36px;background:rgba(var(--glass),calc(0.07*var(--ga)));backdrop-filter:blur(32px) saturate(180%);border:1px solid rgba(var(--ink),0.16);box-shadow:inset 0 1px 0 rgba(var(--hl),0.28),0 30px 80px rgba(0,0,0,calc(0.35*var(--sa)));display:flex;flex-direction:column;gap:32px">
+            <span style="font-family:'Geist Mono',ui-monospace,Menlo,Consolas,monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(var(--ink),0.6)">{{ b.k }}</span>
+            <div style="display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center">
+              <div style="display:flex;align-items:center;gap:20px;flex:1 1 380px;min-width:0">
+                <sc-if value="{{ b.photo }}" hint-placeholder-val="{{ false }}"><img src="{{ b.photo }}" alt="{{ b.photoAlt }}" style="width:128px;height:auto;flex:none;display:block"></sc-if>
+                <sc-if value="{{ b.noPhoto }}" hint-placeholder-val="{{ true }}"><div aria-hidden="true" style="width:88px;height:88px;flex:none;border-radius:50%;background:#0E2F56;color:#ffffff;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:600;letter-spacing:-0.02em">{{ b.initials }}</div></sc-if>
+                <div style="display:flex;flex-direction:column;gap:6px;min-width:0">
+                  <span style="font-size:clamp(26px,3vw,38px);font-weight:600;letter-spacing:-0.035em;line-height:1.05">{{ b.name }}</span>
+                  <span style="font-size:16px;line-height:1.45;color:rgba(var(--ink),0.72)">{{ b.role }}</span>
+                </div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:10px;flex:1 1 380px">
+                <sc-for list="{{ b.stats }}" as="st" hint-placeholder-count="4">
+                  <div style="flex:1 1 96px;padding:12px 14px;border-radius:18px;border:1px solid rgba(var(--ink),0.12);background:rgba(var(--glass),calc(0.05*var(--ga)));display:flex;flex-direction:column;gap:4px">
+                    <span style="font-size:22px;font-weight:600;letter-spacing:-0.02em">{{ st.v }}</span>
+                    <span style="font-size:13px;line-height:1.35;color:rgba(var(--ink),0.6)">{{ st.k }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+            <p style="margin:0;font-family:'Nanum Pen Script',Georgia,'Times New Roman',serif;font-size:clamp(30px,3.4vw,44px);line-height:1.1;letter-spacing:-0.01em;text-wrap:balance">{{ b.quote }}</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px">
+              <sc-for list="{{ b.cols }}" as="col" hint-placeholder-count="4">
+                <div style="padding:20px 22px;border-radius:24px;background:rgba(var(--glass),calc(0.05*var(--ga)));border:1px solid rgba(var(--ink),0.12);display:flex;flex-direction:column;gap:12px">
+                  <span style="font-family:'Geist Mono',ui-monospace,Menlo,Consolas,monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(var(--ink),0.55)">{{ col.title }}</span>
+                  <sc-for list="{{ col.items }}" as="li" hint-placeholder-count="3">
+                    <span style="font-size:15px;line-height:1.5;color:rgba(var(--ink),0.78);text-wrap:pretty">{{ li.t }}</span>
+                  </sc-for>
+                </div>
+              </sc-for>
+            </div>
+            <span style="font-size:13px;line-height:1.5;color:rgba(var(--ink),0.55)">{{ b.note }}</span>
           </div>
         </sc-if>
 
@@ -1169,6 +1220,7 @@ const CASES = {
   },
   abhealth: {
     badge: true,
+    banner: RES('assets/abhealth-mockup.jpg'), bannerAlt: 'The Account Health prototype on a laptop next to this case study on a desktop',
     title: 'Catch broken admin setup before a buyer gets stuck',
     project: 'Amazon Business · Account Health Concept', year: '2026',
     roleLine: 'Concept · Agentic admin UX · Enterprise B2B',
@@ -1207,7 +1259,7 @@ const CASES = {
     blocks: [
       img1(I('abhealth-02-health.jpg', 'Account health — overall score, health by area and issues ranked by buyer impact')),
       P('Amazon Business ', 'is the B2B side of Amazon. Organisations of every size use it to buy what they need, with admins controlling who can buy, what they can buy and who approves it. I explored the account management area, where configuration, analytics and the Business Assistant meet.'),
-      { isChallenge: true, text: 'Account owners at multi-group organisations configure Amazon Business once, but their organisation keeps changing. Users, approvers, groups, policies, payment methods and identity settings drift out of step with reality, spread across many settings pages. The admin has no single view of whether the account is healthy, so problems surface as blocked buyers, expired orders and off-policy spend, after the damage is done.' },
+      { isChallengeMix: true, pre: 'Account owners at multi-group organisations configure Amazon Business once, but their organisation keeps changing. Users, approvers, groups, policies, payment methods and identity settings drift out of step with reality, spread across many settings pages. ', bold: 'The admin has no single view of whether the account is healthy, so problems surface as blocked buyers, expired orders and off-policy spend', post: ', after the damage is done.' },
       SEC('01', 'Outside-in research', 'Every launch admits a pain.', true),
       P('No inside access, so I read the product from the outside. ', "Amazon Business's own release notes, help pages and blogs, analyst coverage of Reshape 2026, and the setup guides that universities and state agencies publish for their staff. Each recent launch fixes one symptom: approval insights, domain-wide account controls, a 75-column reconciliation report, a rebuilt user page. Read together, they point at one deeper problem."),
       SEC('02', 'Mapping the problem space', 'Six clusters, one root cause.', true),
@@ -1219,13 +1271,25 @@ const CASES = {
         ['Approver', 'Clears legitimate orders quickly and catches the odd risky one.'],
         ['Finance user', 'Reconciles charges to cards, invoices and GL codes every month.'],
         ['IT / identity admin', 'Makes access follow the company directory automatically.']]),
+      { isPersona: true, k: 'Primary persona · The account owner',
+        initials: 'AP', photo: RES('assets/persona-amit.png'), noPhoto: false, photoAlt: 'Sketch of Amit Patel, the account owner persona', name: 'Amit Patel',
+        role: 'Head of Procurement & Operations at Studio Suribbles. Owns the Amazon Business account on top of the day job.',
+        stats: [ { v: '1,284', k: 'buyers on the account' }, { v: '42', k: 'groups' }, { v: '37', k: 'buying policies' }, { v: '~3 h', k: 'a week on admin' } ],
+        quote: '"It worked when I set it up. I only find out it broke when someone’s order is stuck."',
+        cols: [
+          { title: 'Goals', items: [ { t: 'Keep buying fast for every team' }, { t: 'Keep spend inside company policy' }, { t: 'Answer finance and audit questions with confidence' } ] },
+          { title: 'Frustrations', items: [ { t: 'Setup is spread across many settings pages' }, { t: 'Leavers and reorgs quietly break approvals' }, { t: 'Problems surface as angry buyers, not alerts' } ] },
+          { title: 'How Amit works today', items: [ { t: 'Opens Business Settings only when something breaks' }, { t: 'Relies on Okta to sync people, and trusts it too much' }, { t: 'Keeps the reasons behind rules in his head' } ] },
+          { title: 'Success looks like', items: [ { t: 'Problems caught before buyers notice' }, { t: 'Fixes in minutes, with a way back' }, { t: 'An AI Assistant he can trust and govern' } ] }
+        ],
+        note: 'Proto-persona built from outside-in research: Amazon Business release notes, help pages and customer setup guides. To be validated with admin interviews.' },
       L('Design principles', 'What the solution had to respect before any screen was drawn.', [
         ['Find it before buyers do', 'Compare the setup with the directory and order history continuously, not when someone complains.'],
         ['Propose, don’t impose', 'The Assistant drafts; a person decides.'],
         ['Show the impact, not the rule', 'Explain changes in orders, people and waiting time.'],
         ['Everything is reversible', 'Every change is logged and can be undone for 7 days.']]),
       SEC('03', 'The flow', 'Detect → understand → fix → verify.', true),
-      img1(I('abhealth-01-nudge.jpg', 'Business Settings — the Assistant flags an approver who left; 14 orders are waiting')),
+      imgs(I('abhealth-00-wireframe.jpg', 'Wireframe — Business Settings layout with the Assistant alert'), I('abhealth-01-nudge.jpg', 'Final design — the Assistant flags an approver who left; 14 orders are waiting')),
       P('Detect. ', 'An approver leaves and the identity sync deactivates him, but his 6 policies keep routing orders to him. Instead of waiting for angry buyers, the Assistant raises it on Business Settings with the impact in plain words.'),
       imgs(I('abhealth-03-issue.jpg', 'Issue detail — what happened, affected policies and the Assistant offering a fix'), I('abhealth-04-fix.jpg', 'Proposed fix — a before-and-after list of changes the admin steers in chat')),
       P('Understand, then fix together. ', 'The issue page shows a timeline of how the setup broke and every affected policy. The Assistant drafts the fix as a list of changes. The admin pushes back in chat ("Kavya is overloaded"), and the draft updates, adding backup approvers so it cannot stall again.'),

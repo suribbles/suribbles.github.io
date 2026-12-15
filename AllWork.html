@@ -210,6 +210,17 @@ const L = (title, sub, items) => ({ isList: true, title, sub, items: items.map((
 const SEC = (k, title, sub) => ({ isSection: true, k, title, sub });
 const slots = (...list) => ({ isSlots: true, single: list.length === 1, multi: list.length > 1, list: list.map(([id, ph]) => ({ id, ph })) });
 const CASES = {
+  aictfast: {
+    href: 'AICTFastLane.html',
+    title: 'Make the governed path the fastest path',
+    project: 'ServiceNow AI Control Tower · Fast Lane AI Governance', year: '2026',
+    roleLine: 'Concept · AI governance UX · Enterprise B2B',
+    thumb: 'assets/work-aictfast.jpg',
+    scope: ['AI Governance', 'Agentic UX', 'Problem Framing', 'Prototyping'],
+    role: ['Product Designer', 'Researcher', 'Prototyper'],
+    blocks: [], tldr: [], impact: [], decisions: [],
+    quote: { pre: '', hl: '', post: '', name: '', role: '', img: '' }
+  },
   aict: {
     title: 'Measure, Govern, Secure AI across your enterprise',
     project: "ServiceNow's AI Control Tower", year: '2026',
@@ -445,7 +456,7 @@ class Component extends DCLogic {
   componentDidUpdate() { this.applyTheme(); this.setTitle(); }
   setTitle() { document.title = 'Case Studies · Suri Manekar, Lead Product Designer & UX Leader, Hyderabad'; }
   renderVals() {
-    const cases = Object.keys(CASES).map((k, i) => ({ ...CASES[k], thumb: CASES[k].noThumb ? '' : 'assets/work-' + k + '.jpg', hasThumb: !CASES[k].noThumb, noThumb: !!CASES[k].noThumb, slotId: 'work-' + k, slotPh: CASES[k].project + ' — wide thumbnail', n: String(i + 1).padStart(2, '0'), href: 'CaseStudy.html?p=' + k }));
+    const cases = Object.keys(CASES).map((k, i) => ({ ...CASES[k], thumb: CASES[k].noThumb ? '' : 'assets/work-' + k + '.jpg', hasThumb: !CASES[k].noThumb, noThumb: !!CASES[k].noThumb, slotId: 'work-' + k, slotPh: CASES[k].project + ' — wide thumbnail', n: String(i + 1).padStart(2, '0'), href: CASES[k].href || 'CaseStudy.html?p=' + k }));
     return { ...this.respVals(), ...this.themeVals(), word: ['design', 'build', 'create'][this.state.w || 0], wmBox: this.wmBox, wmText: this.wmText, cases };
   }
 }

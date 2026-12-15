@@ -1,0 +1,458 @@
+/* AI Control Tower — generated from tokens.json */
+:root, [data-theme="light"] {
+  --surface-page: #eeede9; /* Warm-grey canvas behind everything: page body and the sidebar. Cards sit on it. */
+  --surface-card: #ffffff; /* Widget cards, the search field, table rows. The only bright surface. */
+  --surface-sunken: #e4e3df; /* Suggestion chips, secondary split buttons, the active sidebar pill. */
+  --surface-search-frame: #f6f6f4; /* The soft outer ring around the Ask Otto search field. */
+  --line: #e2e1dd; /* Hairline rules between action items and table rows inside a card. */
+  --line-strong: #d6d5d1; /* Sidebar right edge, split-button divider, unselected tab baseline. */
+  --ink: #161616; /* Primary text and icons on surface-card and surface-page (≥15:1). */
+  --ink-muted: #5c5d5f; /* Card subtitles, inactive tabs, legend labels. 6.3:1 on card, 5.4:1 on page. */
+  --ink-subtle: #6f7072; /* Search placeholder and meta labels — on surface-card only (5.0:1); fails 4.5 on surface-page. */
+  --brand-wasabi: #62d84e; /* Brand green: the 'o' in the wordmark, the mic button, the insight-callout rule. Fill only — never text on light surfaces. Ink text on it. */
+  --primary: #0f4c5c; /* Deep petrol. The one primary action per card (Review with AI on the top item). White text on it (9.6:1). */
+  --on-primary: #ffffff; /* Text and chevrons on primary. */
+  --link: #1a5e78; /* Text links (See all in Activity Center, asset names) and inventory counts (247 / 38). 7.2:1 on card. */
+  --focus-ring: var(--link); /* Proposed — not visible in the source screens. 2px ring, 2px offset, on every focusable control. */
+  --critical: #d1242f; /* Critical severity label + triangle, overdue task counts. 5.5:1 on card. */
+  --high: #c05600; /* High severity label + circle icon. 4.8:1 on card. */
+  --positive: #22841c; /* Positive deltas (+2% since last week). 4.7:1 on card. */
+  --chart-blue: #0b6fd0; /* Gauge fill (managed assets) and the managed legend dot. */
+  --chart-track: #d5dee3; /* Gauge remainder (unmanaged assets) and its legend dot. */
+  --chart-red: #e3263a; /* Governance posture: Low score segment. */
+  --chart-orange: #f29a14; /* Governance posture: Medium score segment. */
+  --chart-green: #2c8a24; /* Governance posture: High score segment. */
+  --chart-grey: #c5c4c0; /* NA / unclassified in every chart (bars and donut). */
+  --chart-risk-low: #2a6ff2; /* Regulatory risk donut: Low risk. */
+  --chart-risk-medium: #ea6a1c; /* Regulatory risk donut: Medium risk. */
+  --chart-risk-high: #ec46e6; /* Regulatory risk donut: High risk. */
+  --chart-spark: #2e9a2a; /* AI value sparkline stroke. */
+  --chart-spark-fill: #dff2dc; /* AI value sparkline area, fading to surface-card. */
+  --shadow-search: 0 4px 16px rgba(22, 22, 22, 0.08); /* Only the floating search bar. Cards are flat: no shadow, no border. */
+}
+:root {
+  --space-1: 4px; /* Icon-to-label gap, legend dot gap. */
+  --space-2: 8px; /* Between chips; between meta line and item title. */
+  --space-3: 12px; /* Button horizontal padding; legend item gap. */
+  --space-4: 16px; /* Grid gutter between cards; action-item vertical padding. */
+  --space-5: 20px; /* Gap between card header and tabs. */
+  --space-6: 24px; /* Card inner padding on all sides; page side padding. */
+  --space-8: 32px; /* Greeting to search bar; hero to grid. */
+  --space-10: 40px; /* Top of page to greeting. */
+  --space-12: 48px; /* Section breaks inside long pages. */
+  --radius-sm: 6px; /* Buttons and split buttons. */
+  --radius-md: 10px; /* Suggestion chips, table hover rows. */
+  --radius-xl: 24px; /* Widget cards — the dominant shape of the product. */
+  --radius-full: 9999px; /* Search bar, active sidebar pill, mic button, avatar, legend dots. */
+  --sidebar-width: 220px; /* Expanded L1 navigation. */
+  --nav-item-height: 40px; /* Sidebar row height. */
+  --button-height: 28px; /* Inline card buttons. */
+  --chip-height: 40px; /* Suggestion chips under the search bar. */
+  --search-height: 64px; /* Inner search field height. */
+  --search-width: 760px; /* Max width of the Ask Otto bar. */
+  --content-max: 1172px; /* Card grid max width (3 columns + 2 gutters). */
+  --font-sans: "ServiceNow Sans", "Gilroy", "Lato", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --text-kpi-hero: 500 56px/60px var(--font-sans); /* The single headline value of a KPI card (AI value). */
+  --text-kpi-lg: 500 40px/44px var(--font-sans); /* Value centred inside a gauge. */
+  --text-page-title: 500 32px/40px var(--font-sans); /* Home greeting, centred above the search bar, preceded by the Otto mark. */
+  --text-kpi-md: 500 26px/30px var(--font-sans); /* Value inside a donut. */
+  --text-card-title: 400 20px/28px var(--font-sans); /* Widget card title. Sentence case, no punctuation. */
+  --text-stat: 500 20px/24px var(--font-sans); /* Secondary counts under a chart legend, in link colour. */
+  --text-item-title: 400 17px/24px var(--font-sans); /* Action-item headline, two lines max. */
+  --text-body: 400 15px/22px var(--font-sans); /* Sidebar items, table cells, search input. */
+  --text-body-sm: 400 13px/18px var(--font-sans); /* Card subtitles, tabs, chips, legends, callouts. */
+  --text-label: 500 12px/16px var(--font-sans); /* Button labels. */
+  --text-caption: 400 11px/14px var(--font-sans); /* Severity + category meta above an action item; chart legend values. */
+}
+.kpi-hero {
+  font-family: var(--font-sans);
+  font-size: 56px;
+  line-height: 60px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.kpi-lg {
+  font-family: var(--font-sans);
+  font-size: 40px;
+  line-height: 44px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.page-title {
+  font-family: var(--font-sans);
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.kpi-md {
+  font-family: var(--font-sans);
+  font-size: 26px;
+  line-height: 30px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.card-title {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.stat {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.item-title {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body-sm {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.caption {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+@font-face {
+  font-family: "ServiceNow Sans";
+  src: url("fonts/ServiceNowSans-Bold_3316267867.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ServiceNow Sans";
+  src: url("../_blob/9d5f807406f9cbf9cd59b1cacee92600") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ServiceNow Sans";
+  src: url("../_blob/9d5f807406f9cbf9cd59b1cacee92600") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ServiceNow Sans";
+  src: url("../_blob/65bda6d0dbad02da74c9d8c01270ca2d") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ServiceNow Sans";
+  src: url("../_blob/65bda6d0dbad02da74c9d8c01270ca2d") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ServiceNow Sans";
+  src: url("../_blob/65bda6d0dbad02da74c9d8c01270ca2d") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ServiceNow Sans";
+  src: url("../_blob/df07162d96d7ffa432554291d3022eca") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ServiceNow Sans";
+  src: url("../_blob/df07162d96d7ffa432554291d3022eca") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ServiceNow Sans";
+  src: url("../_blob/df07162d96d7ffa432554291d3022eca") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ServiceNow Sans";
+  src: url("../_blob/3306695286b2efe362927483d4607504") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ServiceNow Sans";
+  src: url("../_blob/3306695286b2efe362927483d4607504") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ServiceNow Sans";
+  src: url("../_blob/3306695286b2efe362927483d4607504") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Service Now Sans Display Bold 2386574392";
+  src: url("../_blob/8e6c2acc5941ba2a59eff7b6851bad61") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Service Now Sans Display Bold 2386574392";
+  src: url("../_blob/8e6c2acc5941ba2a59eff7b6851bad61") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Service Now Sans Display Bold 2386574392";
+  src: url("../_blob/8e6c2acc5941ba2a59eff7b6851bad61") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Service Now Sans Display Medium 3825490714";
+  src: url("../_blob/afb477766edaefb3a571af23d2c75595") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Service Now Sans Display Medium 3825490714";
+  src: url("../_blob/afb477766edaefb3a571af23d2c75595") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Service Now Sans Display Medium 3825490714";
+  src: url("../_blob/afb477766edaefb3a571af23d2c75595") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ServiceNow Sans";
+  src: url("../_blob/bd5b2d3fac901cda0bb3c2309b5067b7") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ServiceNow Sans";
+  src: url("../_blob/bd5b2d3fac901cda0bb3c2309b5067b7") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ServiceNow Sans";
+  src: url("../_blob/bd5b2d3fac901cda0bb3c2309b5067b7") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ServiceNow Sans";
+  src: url("../_blob/85d970fa2182d98f2c2b124e606a01d3") format("truetype");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ServiceNow Sans";
+  src: url("../_blob/85d970fa2182d98f2c2b124e606a01d3") format("truetype");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ServiceNow Sans";
+  src: url("../_blob/85d970fa2182d98f2c2b124e606a01d3") format("truetype");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ServiceNow Sans";
+  src: url("../_blob/b6ac1b3317e066dae67f585510c25fb9") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ServiceNow Sans";
+  src: url("../_blob/b6ac1b3317e066dae67f585510c25fb9") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ServiceNow Sans";
+  src: url("../_blob/b6ac1b3317e066dae67f585510c25fb9") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ServiceNow Sans";
+  src: url("../_blob/c1c0c354ccb7e76db6e80776a38eec17") format("truetype");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ServiceNow Sans";
+  src: url("../_blob/c1c0c354ccb7e76db6e80776a38eec17") format("truetype");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ServiceNow Sans";
+  src: url("../_blob/c1c0c354ccb7e76db6e80776a38eec17") format("truetype");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ServiceNow Sans";
+  src: url("../_blob/c858448042fee19cfbf4c51eea1b9f71") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ServiceNow Sans";
+  src: url("../_blob/c858448042fee19cfbf4c51eea1b9f71") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ServiceNow Sans";
+  src: url("../_blob/c858448042fee19cfbf4c51eea1b9f71") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ServiceNow Sans";
+  src: url("../_blob/9320722e3cb1427f4129c9964fc05611") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ServiceNow Sans";
+  src: url("../_blob/9320722e3cb1427f4129c9964fc05611") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ServiceNow Sans";
+  src: url("../_blob/9320722e3cb1427f4129c9964fc05611") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ServiceNow Sans";
+  src: url("../_blob/4792416898e7eec06edb4b656e5dc439") format("truetype");
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ServiceNow Sans";
+  src: url("../_blob/4792416898e7eec06edb4b656e5dc439") format("truetype");
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ServiceNow Sans";
+  src: url("../_blob/4792416898e7eec06edb4b656e5dc439") format("truetype");
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ServiceNow Sans";
+  src: url("../_blob/26ccfc9908620090268f14a4ee86bef3") format("truetype");
+  font-weight: 100;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ServiceNow Sans";
+  src: url("../_blob/26ccfc9908620090268f14a4ee86bef3") format("truetype");
+  font-weight: 100;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ServiceNow Sans";
+  src: url("../_blob/26ccfc9908620090268f14a4ee86bef3") format("truetype");
+  font-weight: 100;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Service Now Sans Mono 1413560908";
+  src: url("../_blob/942db131fd06f0e0ab82d9c0f0fecc36") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Service Now Sans Mono 1413560908";
+  src: url("../_blob/942db131fd06f0e0ab82d9c0f0fecc36") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Service Now Sans Mono 1413560908";
+  src: url("../_blob/942db131fd06f0e0ab82d9c0f0fecc36") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

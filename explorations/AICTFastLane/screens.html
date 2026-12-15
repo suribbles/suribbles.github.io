@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All screens · AI Control Tower Fast Lane concept</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap">
+<style>body{margin:0;font-family:Lato,system-ui,-apple-system,"Segoe UI",sans-serif;color:#161616;background:#eeede9}
+a{color:#1a5e78;text-decoration:none}a:hover{color:#0f4c5c;text-decoration:underline}
+.top{background:#03334a;padding:14px 24px;display:flex;align-items:center;gap:12px}
+.brand{font-size:20px;font-weight:700}
+.tag{font-size:11px;border:1px solid #8fb0c2;color:#d8e3ea;border-radius:4px;padding:1px 6px;font-weight:700;letter-spacing:.04em}
+main{max-width:1160px;margin:0 auto;padding:32px 24px 64px;display:flex;flex-direction:column;gap:32px}
+h1{margin:0;font-size:32px;line-height:40px;font-weight:500}
+.byline{margin:-6px 0 0;font-size:15px;color:#5c5d5f}
+.lead{font-size:17px;line-height:1.6;max-width:800px;margin:0}
+h2{margin:0 0 6px;font-size:20px;font-weight:400}
+.sub{margin:0 0 14px;font-size:14px;color:#5c5d5f}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{background:#fff;border-radius:24px;padding:20px 22px;display:flex;flex-direction:column;gap:8px}
+.n{font-size:12px;color:#5c5d5f;font-weight:700;letter-spacing:.04em}
+.t{font-size:17px;font-weight:700;color:#161616}
+.d{font-size:14px;line-height:1.5;color:#3c4043;flex:1}
+.links{display:flex;gap:16px;font-size:13px;font-weight:700;border-top:1px solid #e2e1dd;padding-top:10px}
+.note{font-size:13px;color:#5c5d5f;line-height:1.6;border-top:1px solid #d6d5d1;padding-top:16px;margin:0}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+.cta{background:#0f4c5c;color:#fff;border-radius:6px;padding:12px 20px;font-size:15px;font-weight:700}
+.cta:hover{color:#fff;text-decoration:none;background:#0b3a46}
+.cta2{background:#e4e3df;color:#161616}.cta2:hover{color:#161616;background:#d6d5d1}
+.who{display:flex;gap:24px;flex-wrap:wrap;font-size:14px;color:#3c4043}.who b{color:#161616}</style></head><body>
+<div class="top"><a href="screens.html" style="display:flex;align-items:center;gap:12px;text-decoration:none"><img src="assets/company-logo.png" alt="Company Logo" style="height:30px;width:auto;display:block"></a></div>
+<main>
+<div style="display:flex;flex-direction:column;gap:14px">
+<h1>Fast Lane: make the governed path the fastest path</h1>
+<p class="byline"><a href="https://suribbles.github.io/" target="_blank" rel="noopener">Created by Suri Manekar</a>, Sr Staff Product Designer, ServiceNow.</p>
+<p class="lead">Builders can make an AI agent in an afternoon, but getting it approved takes weeks, so they ship first and register later. This prototype starts in AI Agent Studio and shows registration inside the builder tool, a risk-tiered fast lane where Otto pre-assesses each agent, a steward triage queue in AI Control Tower, and a claim-not-blame path for agents found running without a registration.</p>
+<div class="who"><span><b>Meera Iyer</b> · agent builder, Claims</span><span><b>Anika Rao</b> · AI Steward</span><span><b>Tom Becker, Priya Shah</b> · agent owners</span></div>
+<div class="ctas"><a class="cta" href="index.html">Start the prototype</a><a class="cta cta2" href="wireframes/index.html">Start the wireframes</a></div>
+</div>
+<section><h2>Start · AI Agent Studio</h2><p class="sub">The flow begins where builders already work. Click the first agent in the table.</p><div class="grid"><div class="card"><span class="n">START · BUILDER</span><a class="t" href="index.html">AI Agent Studio home</a><span class="d">Meera’s studio home. Her Claims triage agent is built and tested; clicking it starts the flow.</span><span class="links"><a href="index.html">Open screen</a><a href="wireframes/index.html">Wireframe</a></span></div></div></section>
+<section><h2>Core flow · Build → register → review → live</h2><p class="sub">The builder registers where she builds; the steward reviews only what needs a person.</p><div class="grid"><div class="card"><span class="n">SCREEN 1 · BUILDER</span><a class="t" href="Agent.html">Agent Studio: ready to go live</a><span class="d">Meera’s claims agent passed its tests. Registration starts right here, with 35 of 38 details read from the agent.</span><span class="links"><a href="Agent.html">Open screen</a><a href="wireframes/Agent.html">Wireframe</a></span></div><div class="card"><span class="n">SCREEN 2 · BUILDER</span><a class="t" href="Register.html">Register in three questions</a><span class="d">She answers only what the tool can’t know. Otto estimates the risk live and explains why.</span><span class="links"><a href="Register.html">Open screen</a><a href="wireframes/Register.html">Wireframe</a></span></div><div class="card"><span class="n">SCREEN 3 · BUILDER</span><a class="t" href="Status.html">Review status</a><span class="d">A tracker like a parcel delivery: who has it, what passed, when it will be decided.</span><span class="links"><a href="Status.html">Open screen</a><a href="wireframes/Status.html">Wireframe</a></span></div><div class="card"><span class="n">SCREEN 4 · STEWARD</span><a class="t" href="Queue.html">Steward triage queue</a><span class="d">Only the agents that need a person, ranked by risk and reach, with fast-lane metrics.</span><span class="links"><a href="Queue.html">Open screen</a><a href="wireframes/Queue.html">Wireframe</a></span></div><div class="card"><span class="n">SCREEN 5 · STEWARD</span><a class="t" href="Review.html">Review with an AI-drafted assessment</a><span class="d">Otto drafts the assessment and proposes conditions. Anika decides in one step.</span><span class="links"><a href="Review.html">Open screen</a><a href="wireframes/Review.html">Wireframe</a></span></div><div class="card"><span class="n">SCREEN 6 · BUILDER</span><a class="t" href="Live.html">Approved and live</a><span class="d">Live in 3 h 12 min. Conditions applied automatically; owner, contact and steward named.</span><span class="links"><a href="Live.html">Open screen</a><a href="wireframes/Live.html">Wireframe</a></span></div></div></section>
+<section><h2>Core flow · Discover → claim → set the rules</h2><p class="sub">Agents found running without a registration come in without blame, under rules stewards set.</p><div class="grid"><div class="card"><span class="n">SCREEN 7 · STEWARD</span><a class="t" href="Discovered.html">Discovered agents</a><span class="d">9 unregistered agents, each matched to a likely owner with the signals behind the match.</span><span class="links"><a href="Discovered.html">Open screen</a><a href="wireframes/Discovered.html">Wireframe</a></span></div><div class="card"><span class="n">SCREEN 8 · OWNER</span><a class="t" href="Claim.html">Claim, not blame</a><span class="d">A friendly card: register in two minutes, say it’s not yours, or retire it.</span><span class="links"><a href="Claim.html">Open screen</a><a href="wireframes/Claim.html">Wireframe</a></span></div><div class="card"><span class="n">SCREEN 9 · STEWARD</span><a class="t" href="FastLane.html">Fast-lane rules</a><span class="d">What each risk level means, what Otto may do at each, and a replay on the last 90 days.</span><span class="links"><a href="FastLane.html">Open screen</a><a href="wireframes/FastLane.html">Wireframe</a></span></div></div></section>
+<section><h2>Bonus · Ownership that moves with people</h2><p class="sub">An owner field is only true on the day it is filled in.</p><div class="grid"><div class="card"><span class="n">BONUS A · OWNER</span><a class="t" href="Handover.html">Owner moving on</a><span class="d">When an owner changes role, each agent gets a successor and notes in the owner’s words.</span><span class="links"><a href="Handover.html">Open screen</a><a href="wireframes/Handover.html">Wireframe</a></span></div><div class="card"><span class="n">BONUS B · STEWARD</span><a class="t" href="Passport.html">Agent passport</a><span class="d">Purpose, owners, conditions and why. A change that breaks a condition is held for review.</span><span class="links"><a href="Passport.html">Open screen</a><a href="wireframes/Passport.html">Wireframe</a></span></div></div></section>
+<p class="note"><a href="https://suribbles.github.io/" target="_blank" rel="noopener">Created by Suri Manekar</a>, © 2026 ServiceNow. All rights reserved.</p>
+</main></body></html>

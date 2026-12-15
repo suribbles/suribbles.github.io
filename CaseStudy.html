@@ -1235,7 +1235,7 @@ class Component extends DCLogic {
       lbClose: () => this.setState({ lb: null }), lbStop: (e) => e.stopPropagation(),
       lbPrev: (e) => { e && e.stopPropagation(); this.step(-1); }, lbNext: (e) => { e && e.stopPropagation(); this.step(1); }
     };
-    const fastLane = { href: 'AICTFastLane.html', project: 'ServiceNow AI Control Tower · Fast Lane AI Governance', roleLine: 'Concept · AI governance UX · Enterprise B2B', thumb: 'assets/thumb-aictfast.jpg', hasThumb: true, noThumb: false };
+    const fastLane = { href: 'AICTFastLane.html', project: 'ServiceNow AI Control Tower · Fast Lane AI Governance', roleLine: 'AI governance UX · Enterprise B2B', thumb: 'assets/thumb-aictfast.jpg', hasThumb: true, noThumb: false };
     const more = [fastLane].concat(Object.keys(CASES).filter(k => k !== key).map(k => ({ ...CASES[k], hasThumb: !CASES[k].noThumb, noThumb: !!CASES[k].noThumb, href: 'CaseStudy.html?p=' + k, slotId: 'thumb-' + k, slotPh: CASES[k].project + ' — thumbnail' })));
     const qa = c.quote && c.quote.img ? React.createElement('img', { src: c.quote.img, alt: c.quote.name, style: { width: 52, height: 52, flex: 'none', borderRadius: '50%', objectFit: 'cover', border: '1px solid rgba(var(--ink),0.25)' } }) : null;
     return { ...lbVals, quoteAvatar: qa, ...this.respVals(), ...this.themeVals(), word: ['design', 'build', 'create'][this.state.w || 0], wmBox: this.wmBox, wmText: this.wmText, c: { hasContext: false, ...c, showTldr: !c.noTldr, showDecisions: !c.noDecisions, showQuote: !c.noQuote, quoteImgs: c.quote && c.quote.img ? [{ src: c.quote.img, alt: c.quote.name }] : [] }, more };

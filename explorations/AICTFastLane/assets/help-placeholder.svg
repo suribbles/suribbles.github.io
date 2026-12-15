@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1014" height="584" viewBox="0 0 1014 584" role="img" aria-labelledby="title desc">
+  <title id="title">Placeholder for help content</title>
+  <desc id="desc">A bordered help content panel placeholder with diagonal guides and centered label.</desc>
+  <rect x="0" y="0" width="1014" height="584" rx="62" fill="#fff" stroke="none"/>
+  <g stroke="#8c929b" stroke-width="1">
+    <path d="M50 42 982 549"/>
+    <path d="M980 38 37 555"/>
+  </g>
+  <text x="511" y="494" text-anchor="middle" fill="#111" font-family="Arial, Helvetica, sans-serif" font-size="32">Placeholder for help content</text>
+</svg>

@@ -10,6 +10,19 @@ body{margin:0}
 a{color:#1558BC}a:hover{color:#123263}
 a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #1868DB;outline-offset:2px}
 </style>
+
+
+
+
+
+<style id="pnav-css">
+.pnav{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;align-items:center;gap:2px;max-width:calc(100vw - 32px);box-sizing:border-box;background:#1e1f21;color:#fff;border-radius:999px;padding:5px;font:500 13px/18px Inter,Arial,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.pnav a,.pnav .off{color:#fff;text-decoration:none;padding:8px 12px;border-radius:999px;white-space:nowrap}.pnav a:hover{background:#44464b;text-decoration:none}.pnav a:focus-visible{outline:2px solid #8fb8f6;outline-offset:-2px}
+.pnav .off{color:#8c8f97}.pnav .lbl{padding:0 8px;color:#dddee1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.pnav .all{background:#44464b}
+body{padding-bottom:76px!important}
+@media(max-width:700px){.pnav .nm{display:none}.pnav{left:16px;justify-content:space-between}[role=status]{bottom:84px!important}}
+@media print{.pnav{display:none}}
+</style>
 </head>
 <body>
 <div style="font-family: Inter, 'Helvetica Neue', Arial, sans-serif; color: #1E1F21; background: #FFFFFF; min-height: 100vh; display: flex; flex-direction: column">
@@ -34,7 +47,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 
 </div>
 </div>
-<footer style="font-family: Inter, Arial, sans-serif; font-size: 13px; line-height: 20px; color: #505258; padding: 16px 24px; border-top: 1px solid #DDDEE1">Concept by Suri Manekar. Not affiliated with or endorsed by Atlassian. Company, people and figures are fictional.</footer>
+<footer style="font-family: Inter, Arial, sans-serif; font-size: 13px; line-height: 20px; color: #505258; padding: 16px 24px; border-top: 1px solid #DDDEE1"><a href="https://suribbles.github.io/" target="_blank" rel="noopener" style="color:#1868db;text-decoration:underline">Concept by Suri Manekar</a>. Not affiliated with or endorsed by Atlassian. Company, people and figures are fictional.</footer>
 
+
+
+
+
+
+
+<nav class="pnav" aria-label="Prototype navigation"><a href="index.html">‹ Prev</a><span class="lbl">2 / 12<span class="nm"> · Handback queue</span></span><a href="RovoStart.html">Next ›</a><a class="all" href="screens.html">All screens</a></nav>
 </body>
 </html>

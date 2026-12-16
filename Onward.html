@@ -102,6 +102,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
 <style>
+.reelrow{display:grid;grid-template-columns:minmax(0,1183fr) minmax(0,877fr);gap:16px}
+.reel{position:relative;width:100%;height:100%;border-radius:24px;overflow:hidden;background:#FDFDFD}
+.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;cursor:pointer}
+.reel:fullscreen{border-radius:0;background:#000}.reel:fullscreen video{object-fit:contain}
+.reelbar{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;gap:4px;padding:4px 6px;border-radius:999px;background:rgba(20,20,24,0.86);color:#fff;opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s;pointer-events:none}
+.reel.on .reelbar,.reel:focus-within .reelbar{opacity:1;transform:none;pointer-events:auto}
+@media(hover:hover){.reel:hover .reelbar{opacity:1;transform:none;pointer-events:auto}}
+.reelbar button{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:transparent;color:inherit;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.reelbar button:hover{background:rgba(255,255,255,0.16)}
+.reelbar button:focus-visible,.reelbar input:focus-visible{outline:2px solid #ACFF4E;outline-offset:1px}
+.reelbar input{flex:1;min-width:0;height:44px;margin:0 6px;accent-color:#ACFF4E;cursor:pointer}
+@media(max-width:700px){.reelrow{grid-template-columns:minmax(0,1fr)}.reelrow .reel{height:auto;aspect-ratio:4/5}}
+@media(prefers-reduced-motion:reduce){.reelbar{transition:none}}
+
 :root{--mapacc:#ACFF4E;--brand:oklch(0.52 0.2 260);--bg:#FAFAFA;--ink:20,20,24;--fg:#141418;--glass:255,255,255;--ga:9;--sa:0.22;--hl:255,255,255;--btn:#a9d1f9;--btnfg:#141418;--accent:#a9d1f9;--logo:brightness(0);--good:oklch(0.5 0.14 150);--ring:#FAFAFA;--navbg:rgba(255,255,255,0.82);--navbg2:rgba(255,255,255,0.96);--navdesk:rgba(var(--glass),calc(0.07*var(--ga)))}
 :root[data-theme=dark]{--brand:oklch(0.74 0.14 250);--bg:#2C2C2C;--ink:255,255,255;--fg:#FFFFFF;--glass:255,255,255;--ga:1;--sa:1;--hl:255,255,255;--btn:#a9d1f9;--btnfg:#141418;--accent:#a9d1f9;--logo:brightness(0) invert(1);--good:oklch(0.85 0.15 150);--ring:#2C2C2C;--navbg:rgba(18,18,20,0.8);--navbg2:rgba(18,18,20,0.9);--navdesk:rgba(18,18,20,0.8)}
 html{scroll-padding-top:104px}
@@ -334,6 +348,17 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
             <sc-for list="{{ b.list }}" as="im">
               <img src="{{ im.src }}" alt="{{ im.alt }}" loading="lazy" onClick="{{ im.open }}" style="width:100%;height:auto;display:block;border-radius:24px;cursor:zoom-in">
             </sc-for>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ b.isReel }}">
+          <div class="reelrow">
+            <div style="padding:8px;border-radius:32px;background:rgba(var(--glass),calc(0.06*var(--ga)));backdrop-filter:blur(28px) saturate(170%);border:1px solid rgba(var(--ink),0.13);box-shadow:inset 0 1px 0 rgba(var(--hl),0.2),0 30px 80px rgba(0,0,0,calc(0.35*var(--sa)));box-sizing:border-box;min-width:0">
+              <sc-for list="{{ b.list }}" as="im">
+                <img src="{{ im.src }}" alt="{{ im.alt }}" loading="lazy" onClick="{{ im.open }}" style="width:100%;height:auto;aspect-ratio:1167/832;display:block;border-radius:24px;cursor:zoom-in">
+              </sc-for>
+            </div>
+            <div style="padding:8px;border-radius:32px;background:rgba(var(--glass),calc(0.06*var(--ga)));backdrop-filter:blur(28px) saturate(170%);border:1px solid rgba(var(--ink),0.13);box-shadow:inset 0 1px 0 rgba(var(--hl),0.2),0 30px 80px rgba(0,0,0,calc(0.35*var(--sa)));box-sizing:border-box;min-width:0">{{ b.reel }}</div>
           </div>
         </sc-if>
 
@@ -1317,7 +1342,7 @@ const CASES = {
       img1(I('onward-mobile.jpg', 'The board, the agents’ conversation, the knot and the decision, redrawn for a phone')),
       P('Redrawn, not shrunk. ', 'The board columns swipe sideways, starting with the cases where rules collide. The knot becomes a short stack with one line looping back to the top. The main button sits at the end, so people read before they act.'),
       SEC('06', 'The logo', 'A path cut through four blocks.', true),
-      img1(I('onward-logo.jpg', 'The space between four blocks forms an arrow. The green piece is the way out')),
+      { isReel: true, list: [I('onward-logo-light.jpg', 'The space between four blocks forms an arrow. The green piece is the way out')], src: RES('assets/onward-logo-reel.mp4'), poster: RES('assets/onward-logo-reel-poster.jpg'), alt: 'Short showreel of the Onward logo moving through scenes and resting on the full logo' },
       img1(I('onward-logo-mockups.jpg', 'The logo in use. These are imagined mockups, not a real Inception42 product or event')),
       SEC('07', 'What could break it', 'A clear picture is not good judgement.', true),
       P('The weakest point is the moment of decision. ', 'Even without a recommendation, an official may take the neatest option. So I would not only measure speed. I would measure how often officials question an agent or add a fact. If that falls to zero, the concept has failed.'),
@@ -1337,6 +1362,56 @@ const CASES = {
 };
 
 const TITLES = { aict: 'AI Control Tower', dct: 'Digital Control Tower', gestalt: 'Project Gestalt', beyond: 'Beyond Screens', mascot: 'AI Agent Mascots', onward: 'Onward' };
+// Logo showreel: plays once, muted, when scrolled into view, and rests on its last frame. Controls on hover, focus or tap.
+class Reel extends React.Component {
+  box = React.createRef(); vid = React.createRef();
+  state = { playing: false, ended: false, muted: true, t: 0, d: 0, on: false };
+  componentDidMount() {
+    const v = this.vid.current; if (!v) return;
+    v.muted = true; v.defaultMuted = true;
+    if (this.props.modal) {
+      const st = this.props.start, go = () => { if (st && st.t < v.duration - 0.1) v.currentTime = st.t; this.play(); };
+      if (st) v.muted = st.muted;
+      this.setState({ on: true, muted: v.muted });
+      if (!st && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (v.readyState > 0) go(); else v.addEventListener('loadedmetadata', go, { once: true });
+      return;
+    }
+    this.calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (this.calm || !('IntersectionObserver' in window)) { this.setState({ on: true }); return; }
+    this.near = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { v.preload = 'auto'; this.near.disconnect(); } }, { rootMargin: '900px 0px' });
+    this.near.observe(v);
+    this.io = new IntersectionObserver(es => {
+      const e = es[es.length - 1];
+      if (e.intersectionRatio >= 0.6) { if (!this.started || this.held) { this.started = true; this.held = false; this.play(); } }
+      else if (!e.isIntersecting && !v.paused) { this.held = true; v.pause(); }
+    }, { threshold: [0, 0.6] });
+    this.io.observe(v);
+  }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); if (this.io) this.io.disconnect(); if (this.near) this.near.disconnect(); }
+  play = () => { const p = this.vid.current.play(); if (p && p.catch) p.catch(() => { if (!this.held) this.setState({ on: true }); }); };
+  toggle = () => { const v = this.vid.current; this.started = true; this.held = false; if (v.paused || v.ended) this.play(); else v.pause(); };
+  tap = () => { if (window.matchMedia('(hover: none)').matches && !this.state.on) this.setState({ on: true }); else this.toggle(); };
+  tick = () => { const v = this.vid.current; if (!v) return; this.setState({ t: v.currentTime }); if (!v.paused && !v.ended) this.raf = requestAnimationFrame(this.tick); };
+  sound = () => { const v = this.vid.current; v.muted = !v.muted; };
+  seek = e => { const v = this.vid.current; v.currentTime = +e.target.value; this.setState({ t: v.currentTime, ended: false }); };
+  expand = () => { const v = this.vid.current, st = { t: v.ended ? 0 : v.currentTime, muted: v.muted }; this.started = true; this.held = false; v.pause(); this.props.expand(st); };
+  full = () => { const b = this.box.current, v = this.vid.current; if (document.fullscreenElement) document.exitFullscreen(); else if (b.requestFullscreen) b.requestFullscreen(); else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen(); };
+  render() {
+    const h = React.createElement, s = this.state;
+    const ico = d => h('svg', { width: 20, height: 20, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true }, h('path', { d }));
+    const btn = (label, fn, d) => h('button', { type: 'button', 'aria-label': label, title: label, onClick: fn }, ico(d));
+    return h('div', { ref: this.box, className: 'reel' + (s.on ? ' on' : ''), role: 'group', 'aria-label': 'Onward logo showreel' },
+      h('video', { ref: this.vid, src: this.props.src, poster: this.props.poster, playsInline: true, preload: 'metadata', 'aria-label': this.props.alt, onClick: this.tap,
+        onPlay: () => { this.setState({ playing: true, ended: false }); cancelAnimationFrame(this.raf); this.tick(); }, onPause: () => this.setState({ playing: false }),
+        onEnded: () => this.setState({ playing: false, ended: true, on: window.matchMedia('(hover: none)').matches || s.on }), onVolumeChange: e => this.setState({ muted: e.target.muted }), onLoadedMetadata: e => this.setState({ d: e.target.duration }) }),
+      h('div', { className: 'reelbar' },
+        s.playing ? btn('Pause', this.toggle, 'M8 5v14M16 5v14') : s.ended ? btn('Play again', this.toggle, 'M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5') : btn('Play', this.toggle, 'M7 4.5v15l12-7.5z'),
+        h('input', { type: 'range', min: 0, max: s.d || 1, step: 0.01, value: Math.min(s.t, s.d || 1), onChange: this.seek, onKeyDown: e => { if (/^Arrow/.test(e.key)) e.stopPropagation(); }, 'aria-label': 'Position in the video', 'aria-valuetext': Math.round(s.t) + ' of ' + Math.round(s.d) + ' seconds' }),
+        btn(s.muted ? 'Turn sound on' : 'Turn sound off', this.sound, s.muted ? 'M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5' : 'M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.5a8 8 0 0 1 0 11'),
+        btn(this.props.modal ? 'Fill the whole screen' : 'Open in the showcase', this.props.modal ? this.full : this.expand, 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5')));
+  }
+}
 class Component extends DCLogic {
   wmPanelRef = React.createRef();
   wmTrigRef = React.createRef();
@@ -1372,7 +1447,7 @@ class Component extends DCLogic {
     else if (e.key === 'ArrowRight') this.step(1);
     else if (e.key === 'ArrowLeft') this.step(-1);
   };
-  step = (d) => { const n = this.galleryLen || 1; this.setState(s => ({ lb: ((s.lb || 0) + d + n) % n })); };
+  step = (d) => { this.lbStart = null; const n = this.galleryLen || 1; this.setState(s => ({ lb: ((s.lb || 0) + d + n) % n })); };
   componentDidMount() { document.addEventListener('mousedown', this.onWmDown); document.addEventListener('keydown', this.onWmKey); window.addEventListener('keydown', this.onKey); this.wt = setInterval(() => this.setState(s => ({ w: ((s.w || 0) + 1) % 3 })), 2200); this.fitWordmark(); window.addEventListener('resize', this.fitWordmark); if (document.fonts) document.fonts.ready.then(this.fitWordmark); this.applyTheme(); this.setTitle(); window.addEventListener('resize', this.onResize); }
   componentWillUnmount() { document.removeEventListener('mousedown', this.onWmDown); document.removeEventListener('keydown', this.onWmKey); window.removeEventListener('keydown', this.onKey); document.body.style.overflow = ''; clearInterval(this.wt); window.removeEventListener('resize', this.fitWordmark); window.removeEventListener('resize', this.onResize); }
   componentDidUpdate() { this.applyTheme(); this.setTitle(); document.body.style.overflow = this.state.lb != null ? 'hidden' : ''; }
@@ -1390,16 +1465,23 @@ class Component extends DCLogic {
     this.key = key;
     const c0 = CASES[key] || CASES.onward;
     const gallery = [];
-    const blocks = c0.blocks.map(b => (b.isImgsTall || b.isImgs1 || b.isImgsGrid || b.isImgBare || b.isSlots || b.isImgs4 || b.isImgs2) ? { ...b, list: b.list.map(im => { if (b.isSlots && !im.src) return im; const idx = gallery.length; gallery.push(im); return { ...im, open: () => this.setState({ lb: idx }) }; }) } : b);
+    const blocks = c0.blocks.map(b => {
+      if (!b.isReel) return b;
+      return { ...b, mk: () => {
+        const list = b.list.map(im => { const idx = gallery.length; gallery.push(im); return { ...im, open: () => this.setState({ lb: idx }) }; });
+        const vi = gallery.length; gallery.push({ src: b.src, poster: b.poster, alt: b.alt, video: true });
+        return { ...b, list, reel: h(Reel, { key: b.src, src: b.src, poster: b.poster, alt: b.alt, expand: st => { this.lbStart = st; this.setState({ lb: vi }); } }) };
+      } };
+    }).map(b => b.mk ? b.mk() : (b.isImgsTall || b.isImgs1 || b.isImgsGrid || b.isImgBare || b.isSlots || b.isImgs4 || b.isImgs2) ? { ...b, list: b.list.map(im => { if (b.isSlots && !im.src) return im; const idx = gallery.length; gallery.push(im); return { ...im, open: () => this.setState({ lb: idx }) }; }) } : b);
     this.galleryLen = gallery.length;
-    const isImgB = x => x && (x.isStyles || x.isImgsTall || x.isImgs1 || x.isImgsGrid || x.isImgBare || x.isSlots || x.isImgs4 || x.isImgs2);
+    const isImgB = x => x && (x.isReel || x.isStyles || x.isImgsTall || x.isImgs1 || x.isImgsGrid || x.isImgBare || x.isSlots || x.isImgs4 || x.isImgs2);
     blocks.forEach((x, i) => { x.pull = i > 0 && x.tight && blocks[i - 1].tight ? 'calc(-0.5 * clamp(56px,8vw,96px))' : i > 0 && isImgB(x) && isImgB(blocks[i - 1]) ? 'calc(16px - clamp(56px,8vw,96px))' : '0px'; });
     const c = { ...c0, blocks, roleItems: (c0.role || []).map((name, i) => ({ name, sep: i > 0 })) };
     const lbi = this.state.lb, cur = lbi != null ? gallery[lbi] : null;
     const lbVals = {
       lbOpen: !!cur, lbProject: c0.project, lbHeader: c0.title,
       lbCaption: cur ? (cur.alt || c0.project) : '', lbCount: cur ? (lbi + 1) + ' / ' + gallery.length : '',
-      lbImg: cur ? React.createElement('img', { key: cur.src, src: cur.src, alt: cur.alt, style: { maxWidth: '100%', maxHeight: 'calc(100vh - 220px)', objectFit: 'contain', borderRadius: 16, display: 'block', boxShadow: '0 30px 80px rgba(0,0,0,0.5)' } }) : null,
+      lbImg: cur && cur.video ? h('div', { style: { width: 'min(100%, calc((100vh - 220px) * 0.8))', aspectRatio: '4/5', borderRadius: 16, boxShadow: '0 30px 80px rgba(0,0,0,0.5)' } }, h(Reel, { key: 'lb' + cur.src, modal: true, start: this.lbStart, src: cur.src, poster: cur.poster, alt: cur.alt })) : cur ? React.createElement('img', { key: cur.src, src: cur.src, alt: cur.alt, style: { maxWidth: '100%', maxHeight: 'calc(100vh - 220px)', objectFit: 'contain', borderRadius: 16, display: 'block', boxShadow: '0 30px 80px rgba(0,0,0,0.5)' } }) : null,
       lbClose: () => this.setState({ lb: null }), lbStop: (e) => e.stopPropagation(),
       lbPrev: (e) => { e && e.stopPropagation(); this.step(-1); }, lbNext: (e) => { e && e.stopPropagation(); this.step(1); }
     };

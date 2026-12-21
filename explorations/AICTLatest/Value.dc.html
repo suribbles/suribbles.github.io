@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Alectri value</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;family=Urbanist:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#EDECE9}
+a{color:#3730A3}a:hover{color:#1E1B4B}
+@media (max-width: 760px){.side{position:relative !important}}
+</style>
+</helmet>
+<div style="min-height: 1320px; display: flex; flex-wrap: wrap; position: relative; align-items: flex-start; background: #EDECE9; font-family: Lato, system-ui, sans-serif; color: #0E1726">
+<div class="side" style="position: sticky; top: 0; z-index: 5; flex: none; padding: 0 0 16px 16px; display: flex">
+<dc-import name="Sidebar" active="value" hint-size="252px,860px"></dc-import>
+</div>
+
+<main style="position: relative; z-index: 1; flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px 32px 48px">
+<div style="max-width: 1140px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
+
+<header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #4B5565"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 18 H15 M10 21 H14 M12 3 a6 6 0 0 1 3.6 10.8 C14.6 14.6 14.5 15.4 14.5 16 H9.5 C9.5 15.4 9.4 14.6 8.4 13.8 A6 6 0 0 1 12 3 Z"></path></svg>Insights</span>
+<h1 style="margin: 0; font-family: Urbanist, sans-serif; font-size: 34px; line-height: 40px; font-weight: 600; letter-spacing: -0.015em">Value</h1>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<label for="period" style="font-size: 12px; color: #4B5565">Period</label>
+<select id="period" onChange="{{setPeriod}}" style="min-height: 44px; padding: 0 14px; border: 1px solid #E3E1DC; border-radius: 12px; background: #FFFFFF; font: 700 14px Lato, sans-serif; color: #0E1726">
+<option value="30">Last 30 days</option>
+<option value="90">Last quarter</option>
+<option value="365">Last 12 months</option>
+</select>
+</div>
+</header>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+
+<section style="padding: 24px; border-radius: 24px; background: #FFFFFF; border: 1px solid #E6E4DF; display: flex; flex-direction: column; gap: 18px">
+<div>
+<h2 style="margin: 0; font-family: Urbanist, sans-serif; font-size: 20px; font-weight: 600">Productivity gains</h2>
+<p style="margin: 4px 0 0; font-size: 13px; color: #4B5565">Time and money returned by AI systems, {{periodLabel}}</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px">
+<div style="padding: 16px; border-radius: 18px; background: #F6F5F2; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; color: #4B5565">Hours saved</span>
+<span style="font-family: Urbanist, sans-serif; font-size: 40px; line-height: 44px; font-weight: 600">{{hours}}</span>
+<span style="font-size: 12px; color: #067647">{{hoursDelta}}</span>
+<svg viewBox="0 0 240 56" style="width: 100%; height: 56px" role="img" aria-label="Hours saved trending up"><path d="M0 46 L20 42 L40 44 L60 38 L80 40 L100 33 L120 35 L140 27 L160 29 L180 21 L200 18 L220 14 L240 9 L240 56 L0 56 Z" fill="rgba(74,174,155,0.18)"></path><path d="M0 46 L20 42 L40 44 L60 38 L80 40 L100 33 L120 35 L140 27 L160 29 L180 21 L200 18 L220 14 L240 9" fill="none" stroke="#4AAE9B" stroke-width="2.2"></path></svg>
+</div>
+<div style="padding: 16px; border-radius: 18px; background: #F6F5F2; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; color: #4B5565">Money saved</span>
+<span style="font-family: Urbanist, sans-serif; font-size: 40px; line-height: 44px; font-weight: 600">{{money}}</span>
+<span style="font-size: 12px; color: #067647">{{moneyDelta}}</span>
+<svg viewBox="0 0 240 56" style="width: 100%; height: 56px" role="img" aria-label="Money saved trending up"><path d="M0 48 L20 45 L40 46 L60 40 L80 37 L100 39 L120 31 L140 30 L160 24 L180 25 L200 17 L220 15 L240 10 L240 56 L0 56 Z" fill="rgba(161,94,219,0.18)"></path><path d="M0 48 L20 45 L40 46 L60 40 L80 37 L100 39 L120 31 L140 30 L160 24 L180 25 L200 17 L220 15 L240 10" fill="none" stroke="#A15EDB" stroke-width="2.2"></path></svg>
+</div>
+</div>
+</section>
+
+<section style="padding: 24px; border-radius: 24px; background: #FFFFFF; border: 1px solid #E6E4DF; display: flex; flex-direction: column; gap: 16px">
+<div>
+<h2 style="margin: 0; font-family: Urbanist, sans-serif; font-size: 20px; font-weight: 600">Return on AI spend</h2>
+<p style="margin: 4px 0 0; font-size: 13px; color: #4B5565">Money saved minus what AI cost to run</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; align-items: end">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; color: #4B5565">Net return</span><span style="font-family: Urbanist, sans-serif; font-size: 40px; line-height: 44px; font-weight: 600; color: #067647">{{net}}</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; color: #4B5565">Total AI cost</span><span style="font-family: Urbanist, sans-serif; font-size: 26px; line-height: 32px; font-weight: 600">{{cost}}</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; color: #4B5565">Return per $1 spent</span><span style="font-family: Urbanist, sans-serif; font-size: 26px; line-height: 32px; font-weight: 600">{{ratio}}</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; font-size: 12px; color: #4B5565"><span>Cost</span><span>Net return</span></div>
+<div style="display: flex; height: 14px; border-radius: 7px; overflow: hidden; background: rgba(17,24,39,0.07)"><div style="width: 20%; background: #F08033"></div><div style="width: 80%; background: #4AAE9B"></div></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding-top: 4px">
+<span style="font-size: 13px; font-weight: 700">Where the cost goes</span>
+<sc-for list="{{costs}}" as="c" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 12px; font-size: 14px">
+<span style="flex: 0 0 150px">{{c.name}}</span>
+<div style="flex: 1; height: 8px; border-radius: 4px; background: rgba(17,24,39,0.07)"><div style="width: {{c.pct}}; height: 8px; border-radius: 4px; background: #F08033"></div></div>
+<span style="flex: 0 0 64px; text-align: right; font-variant-numeric: tabular-nums">{{c.val}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+</div>
+
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+
+<section style="padding: 24px; border-radius: 24px; background: #FFFFFF; border: 1px solid #E6E4DF; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: flex-start">
+<div>
+<h2 style="margin: 0; font-family: Urbanist, sans-serif; font-size: 20px; font-weight: 600">Top AI systems by value</h2>
+<p style="margin: 4px 0 0; font-size: 13px; color: #4B5565">Change vs previous period</p>
+</div>
+<div role="group" aria-label="Measure" style="display: flex; padding: 4px; border-radius: 12px; background: rgba(17,24,39,0.06)">
+<button type="button" onClick="{{showHours}}" aria-pressed="{{hoursOn}}" style="min-height: 36px; padding: 0 12px; border: 0; border-radius: 9px; background: {{hoursBg}}; color: #0E1726; font: 700 13px Lato, sans-serif">Hours</button>
+<button type="button" onClick="{{showMoney}}" aria-pressed="{{moneyOn}}" style="min-height: 36px; padding: 0 12px; border: 0; border-radius: 9px; background: {{moneyBg}}; color: #0E1726; font: 700 13px Lato, sans-serif">Money</button>
+</div>
+</div>
+<sc-for list="{{systems}}" as="s" hint-placeholder-count="5">
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 10px 0; border-top: 1px solid rgba(17,24,39,0.07)">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px">
+<a href="Inventory.dc.html" style="text-decoration: none; font-weight: 700">{{s.name}}</a>
+<span style="font-variant-numeric: tabular-nums"><b style="font-weight: 600">{{s.val}}</b> <span style="color: #067647">{{s.delta}}</span></span>
+</div>
+<div style="height: 6px; border-radius: 3px; background: rgba(17,24,39,0.07)"><div style="width: {{s.pct}}; height: 6px; border-radius: 3px; background: #4AAE9B"></div></div>
+</div>
+</sc-for>
+</section>
+
+<section style="padding: 24px; border-radius: 24px; background: #FFFFFF; border: 1px solid #E6E4DF; display: flex; flex-direction: column; gap: 16px">
+<div>
+<h2 style="margin: 0; font-family: Urbanist, sans-serif; font-size: 20px; font-weight: 600">Savings by AI provider</h2>
+<p style="margin: 4px 0 0; font-size: 13px; color: #4B5565">Which platforms the money saved comes from</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px">
+<div style="position: relative; width: 200px; height: 200px; flex: none">
+<svg width="200" height="200" viewBox="0 0 200 200" role="img" aria-label="Savings by provider: native platform 52%, Azure 24%, AWS 15%, Google 9%">
+<circle cx="100" cy="100" r="80" fill="none" stroke="rgba(17,24,39,0.06)" stroke-width="22"></circle>
+<circle cx="100" cy="100" r="80" fill="none" stroke="#4AAE9B" stroke-width="22" stroke-dasharray="259.4 243.3" stroke-dashoffset="0" transform="rotate(-90 100 100)"></circle>
+<circle cx="100" cy="100" r="80" fill="none" stroke="#A15EDB" stroke-width="22" stroke-dasharray="118.6 384.1" stroke-dashoffset="-261.4" transform="rotate(-90 100 100)"></circle>
+<circle cx="100" cy="100" r="80" fill="none" stroke="#F08033" stroke-width="22" stroke-dasharray="73.4 429.3" stroke-dashoffset="-382" transform="rotate(-90 100 100)"></circle>
+<circle cx="100" cy="100" r="80" fill="none" stroke="#E5609E" stroke-width="22" stroke-dasharray="43.3 459.4" stroke-dashoffset="-457.4" transform="rotate(-90 100 100)"></circle>
+</svg>
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center"><span style="font-family: Urbanist, sans-serif; font-size: 26px; font-weight: 600">{{money}}</span><span style="font-size: 12px; color: #4B5565">saved</span></div>
+</div>
+<div style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 12px; font-size: 14px">
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #4AAE9B"></span><span style="flex: 1">Native platform</span><b style="font-weight: 600">52%</b></div>
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #A15EDB"></span><span style="flex: 1">Azure AI</span><b style="font-weight: 600">24%</b></div>
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #F08033"></span><span style="flex: 1">AWS Bedrock</span><b style="font-weight: 600">15%</b></div>
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #E5609E"></span><span style="flex: 1">Google Vertex</span><b style="font-weight: 600">9%</b></div>
+</div>
+</div>
+<div style="display: flex; gap: 12px; padding: 14px; border-radius: 16px; background: rgba(238,242,255,0.75)">
+<svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="M8 1 L9.6 6.4 L15 8 L9.6 9.6 L8 15 L6.4 9.6 L1 8 L6.4 6.4 Z" fill="none" stroke="#4338CA" stroke-width="1.4"></path></svg>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 13px; font-weight: 600">Who benefits most</span>
+<span style="font-size: 13px; line-height: 19px; color: #2B3445">Service agents get 58% of the time saved. Knowledge workers use AI more often but save less per task. Scout suggests looking at summarisation skills for them next.</span>
+</div>
+</div>
+</section>
+</div>
+
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1320}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { period: '30', measure: 'hours' }; }
+  renderVals() {
+    const P = {
+      '30': { label: 'last 30 days', hours: '6,480 hrs', money: '$214K', hd: '+18% vs previous 30 days', md: '+21% vs previous 30 days', net: '$171K', cost: '$43K', ratio: '$4.98', k: 1 },
+      '90': { label: 'last quarter', hours: '18,900 hrs', money: '$627K', hd: '+12% vs previous quarter', md: '+15% vs previous quarter', net: '$498K', cost: '$129K', ratio: '$4.86', k: 3 },
+      '365': { label: 'last 12 months', hours: '64,300 hrs', money: '$2.1M', hd: '+64% vs previous year', md: '+71% vs previous year', net: '$1.6M', cost: '$480K', ratio: '$4.38', k: 11 }
+    }[this.state.period];
+    const base = [
+      ['Incident summariser', 1210, 39.8, '+24%'],
+      ['Case auto-resolution', 1040, 34.5, '+31%'],
+      ['Meeting notes assistant', 880, 27.1, '+9%'],
+      ['Ticket routing agent', 720, 21.6, '+14%'],
+      ['Developer code helper', 610, 19.4, '+6%']
+    ];
+    const hrs = this.state.measure === 'hours';
+    const max = hrs ? base[0][1] : base[0][2];
+    const systems = base.map(([name, h, m, delta]) => {
+      const v = hrs ? h * P.k : m * P.k;
+      return { name, delta, pct: Math.round(((hrs ? h : m) / max) * 100) + '%', val: hrs ? v.toLocaleString('en-US') + ' hrs' : '$' + (v >= 100 ? Math.round(v) : v.toFixed(1)) + 'K' };
+    });
+    const costs = [
+      { name: 'Model tokens', pct: '58%', val: '58%' },
+      { name: 'Platform licences', pct: '31%', val: '31%' },
+      { name: 'Gateway and hosting', pct: '11%', val: '11%' }
+    ];
+    return {
+      periodLabel: P.label, hours: P.hours, money: P.money, hoursDelta: P.hd, moneyDelta: P.md, net: P.net, cost: P.cost, ratio: P.ratio,
+      systems, costs,
+      hoursOn: String(hrs), moneyOn: String(!hrs),
+      hoursBg: hrs ? '#FFFFFF' : 'transparent', moneyBg: hrs ? 'transparent' : '#FFFFFF',
+      showHours: () => this.setState({ measure: 'hours' }), showMoney: () => this.setState({ measure: 'money' }),
+      setPeriod: (e) => this.setState({ period: e.target.value })
+    };
+  }
+}
+</script>
+</body>
+</html>

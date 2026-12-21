@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Alectri home overview</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F2F4F7}
+a{color:#3730A3}a:hover{color:#1E1B4B}
+</style>
+</helmet>
+<div style="min-height: 1240px; display: flex; flex-wrap: wrap; background: #F2F4F7; font-family: Inter, system-ui, sans-serif; color: #0E1726">
+
+<nav aria-label="Main" style="flex: 1 1 232px; max-width: 232px; min-width: 200px; box-sizing: border-box; padding: 24px 16px; display: flex; flex-direction: column; gap: 4px; background: #0E1726; color: #E6E9EF">
+<div style="display: flex; align-items: center; gap: 10px; padding: 0 8px 24px">
+<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 3 L25 23 H3 Z" fill="none" stroke="#A5B4FC" stroke-width="2" stroke-linejoin="round"></path><path d="M14 11 L19 20 H9 Z" fill="#A5B4FC"></path></svg>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600; letter-spacing: -0.01em">Alectri</span>
+</div>
+<a href="V1Main.dc.html" style="display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border-radius: 10px; background: #1F2A3D; color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 500">Home</a>
+<a href="V1Inventory.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 10px; color: #C7CDD8; text-decoration: none; font-size: 14px">AI inventory</a>
+<a href="#value" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 10px; color: #C7CDD8; text-decoration: none; font-size: 14px">Value and adoption</a>
+<a href="#posture" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 10px; color: #C7CDD8; text-decoration: none; font-size: 14px">Risk and compliance</a>
+<a href="V1Security.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 10px; color: #C7CDD8; text-decoration: none; font-size: 14px">Security and access</a>
+<a href="#" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 10px; color: #C7CDD8; text-decoration: none; font-size: 14px">Playbooks</a>
+<a href="#" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 10px; color: #C7CDD8; text-decoration: none; font-size: 14px">Settings</a>
+<div style="margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 16px 8px 0; border-top: 1px solid #26324A">
+<div style="width: 36px; height: 36px; border-radius: 50%; background: #A5B4FC; color: #0E1726; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600">RO</div>
+<div style="display: flex; flex-direction: column"><span style="font-size: 13px; font-weight: 500">Renee Ortiz</span><span style="font-size: 12px; color: #AEB6C4">AI steward</span></div>
+</div>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px 32px 48px">
+<div style="max-width: 1140px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
+
+<header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; color: #4B5565">Friday, 10 July · All business units</span>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 34px; line-height: 40px; font-weight: 600; letter-spacing: -0.015em">Good morning, Renee</h1>
+</div>
+<div style="display: flex; gap: 8px">
+<button type="button" style="min-height: 40px; padding: 0 16px; border: 1px solid #D0D5DD; border-radius: 10px; background: #FFFFFF; color: #0E1726; font: 500 13px Inter, sans-serif">Register AI asset</button>
+<button type="button" style="min-height: 40px; padding: 0 16px; border: 0; border-radius: 10px; background: {{accent}}; color: #FFFFFF; font: 500 13px Inter, sans-serif">Run discovery</button>
+</div>
+</header>
+
+<form role="search" style="display: flex; flex-direction: column; gap: 12px; padding: 20px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E3E6EC">
+<label for="ask" style="font-size: 13px; font-weight: 500; color: #4B5565">Ask Scout, your governance assistant</label>
+<div style="display: flex; gap: 8px; align-items: center">
+<input id="ask" type="text" placeholder="Which agents touch customer PII and haven't been assessed?" style="flex: 1; min-width: 0; height: 48px; box-sizing: border-box; padding: 0 16px; border: 1px solid #D0D5DD; border-radius: 12px; font: 400 15px Inter, sans-serif; color: #0E1726">
+<button type="submit" style="height: 48px; padding: 0 20px; border: 0; border-radius: 12px; background: #0E1726; color: #FFFFFF; font: 500 14px Inter, sans-serif">Ask</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" style="min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: #EEF0F4; color: #2B3445; font: 400 13px Inter, sans-serif">Show assets discovered this week</button>
+<button type="button" style="min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: #EEF0F4; color: #2B3445; font: 400 13px Inter, sans-serif">Summarise EU AI Act gaps</button>
+<button type="button" style="min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: #EEF0F4; color: #2B3445; font: 400 13px Inter, sans-serif">Which agents are dormant?</button>
+</div>
+</form>
+
+<section aria-label="Key figures" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<div style="padding: 20px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E3E6EC; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; color: #4B5565">AI assets in inventory</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 36px; line-height: 40px; font-weight: 600">1,284</span>
+<span style="font-size: 12px; color: #067647">+38 discovered this week</span>
+</div>
+<div style="padding: 20px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E3E6EC; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; color: #4B5565">Under governance</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 36px; line-height: 40px; font-weight: 600">82%</span>
+<div style="height: 6px; border-radius: 3px; background: #E3E6EC"><div style="width: 82%; height: 6px; border-radius: 3px; background: {{accent}}"></div></div>
+</div>
+<div style="padding: 20px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E3E6EC; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; color: #4B5565">Hours saved this quarter</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 36px; line-height: 40px; font-weight: 600">41,200</span>
+<span style="font-size: 12px; color: #067647">+6% vs last quarter</span>
+</div>
+<div style="padding: 20px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E3E6EC; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; color: #4B5565">Open risks</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 36px; line-height: 40px; font-weight: 600">17</span>
+<span style="font-size: 12px; color: #B42318">4 critical · 2 overdue</span>
+</div>
+</section>
+
+<section style="display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 2 1 460px; min-width: 0; padding: 24px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E3E6EC; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Needs your attention</h2>
+<a href="#" style="font-size: 13px">See all 17</a>
+</div>
+<p style="margin: 0 0 8px; font-size: 13px; color: #4B5565">Ranked by Scout. Check each recommendation before acting.</p>
+<sc-for list="{{items}}" as="item" hint-placeholder-count="4">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 0; border-top: 1px solid #EEF0F4">
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; font-weight: 500; color: {{item.sevColor}}">{{item.sev}} · {{item.cat}}</span>
+<span style="font-size: 15px; line-height: 22px">{{item.title}}</span>
+</div>
+<button type="button" style="min-height: 36px; padding: 0 14px; border: 1px solid #D0D5DD; border-radius: 10px; background: #FFFFFF; color: #0E1726; font: 500 13px Inter, sans-serif">{{item.action}}</button>
+</div>
+</sc-for>
+</div>
+
+<div style="flex: 1 1 300px; min-width: 0; padding: 24px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E3E6EC; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Inventory by type</h2>
+<p style="margin: -10px 0 0; font-size: 13px; color: #4B5565">Across 6 platforms and 2 clouds</p>
+<sc-for list="{{types}}" as="t" hint-placeholder-count="5">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; font-size: 14px"><span>{{t.name}}</span><span style="font-weight: 600">{{t.count}}</span></div>
+<div style="height: 8px; border-radius: 4px; background: #EEF0F4"><div style="width: {{t.pct}}; height: 8px; border-radius: 4px; background: {{accent}}"></div></div>
+</div>
+</sc-for>
+<a href="V1Inventory.dc.html" style="font-size: 13px; margin-top: auto">Open inventory</a>
+</div>
+</section>
+
+<section style="display: flex; flex-wrap: wrap; gap: 16px">
+<div id="posture" style="flex: 1 1 380px; min-width: 0; padding: 24px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E3E6EC; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Compliance by framework</h2>
+<p style="margin: -10px 0 0; font-size: 13px; color: #4B5565">Share of in-scope assets with every control met</p>
+<sc-for list="{{frameworks}}" as="f" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; font-size: 14px"><span>{{f.name}}</span><span style="font-weight: 600">{{f.label}}</span></div>
+<div style="display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: #EEF0F4"><div style="width: {{f.met}}; background: #1D4ED8"></div><div style="width: {{f.partial}}; background: #F59E0B"></div></div>
+</div>
+</sc-for>
+<div style="display: flex; gap: 16px; font-size: 12px; color: #4B5565"><span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #1D4ED8"></span>All controls met</span><span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #F59E0B"></span>Partially met</span><span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #D0D5DD"></span>Not assessed</span></div>
+</div>
+
+<div id="value" style="flex: 1 1 380px; min-width: 0; padding: 24px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E3E6EC; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Value realised</h2>
+<p style="margin: -8px 0 0; font-size: 13px; color: #4B5565">Estimated savings from AI actions, last 12 weeks</p>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 44px; line-height: 48px; font-weight: 600">$2.4M</span>
+<svg viewBox="0 0 400 90" style="width: 100%; height: 90px" role="img" aria-label="Savings trend rising steadily over 12 weeks"><path d="M0 78 L36 72 L72 74 L109 62 L145 60 L181 52 L218 54 L254 40 L290 36 L327 28 L363 22 L400 12 L400 90 L0 90 Z" fill="#E0E7FF"></path><path d="M0 78 L36 72 L72 74 L109 62 L145 60 L181 52 L218 54 L254 40 L290 36 L327 28 L363 22 L400 12" fill="none" stroke="#4338CA" stroke-width="2.5"></path></svg>
+<div style="display: flex; gap: 10px; padding: 12px 14px; border-radius: 12px; background: #F5F3FF">
+<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M8 1 L9.6 6.4 L15 8 L9.6 9.6 L8 15 L6.4 9.6 L1 8 L6.4 6.4 Z" fill="none" stroke="#4338CA" stroke-width="1.4"></path></svg>
+<span style="font-size: 13px; line-height: 19px; color: #2B3445">Scout insight: incident summarisation drives 38% of savings. Rolling it out to HR could add about $180K a quarter.</span>
+</div>
+</div>
+</section>
+
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#4338CA","options":["#4338CA","#0F766E","#1D4ED8","#9333EA"]},"$preview":{"width":1440,"height":1240}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const sev = { Critical: '#B42318', High: '#B54708', Medium: '#4B5565' };
+    const items = [
+      { sev: 'Critical', cat: 'Quality', title: 'Response accuracy for the Pricing agent fell 42% overnight', action: 'Investigate' },
+      { sev: 'Critical', cat: 'Security', title: '3 agents have write access to payroll records they have never used', action: 'Review access' },
+      { sev: 'High', cat: 'Compliance', title: '12 high-risk assets have no EU AI Act classification', action: 'Classify with AI' },
+      { sev: 'Medium', cat: 'Lifecycle', title: '5 models are stuck in assessment for more than 30 days', action: 'Nudge owners' }
+    ].map((i) => ({ ...i, sevColor: sev[i.sev] }));
+    const types = [
+      { name: 'AI agents', count: 412, pct: '100%' },
+      { name: 'Models', count: 318, pct: '77%' },
+      { name: 'Prompts and skills', count: 297, pct: '72%' },
+      { name: 'Datasets', count: 196, pct: '48%' },
+      { name: 'MCP servers', count: 61, pct: '15%' }
+    ];
+    const frameworks = [
+      { name: 'EU AI Act', label: '64%', met: '64%', partial: '22%' },
+      { name: 'NIST AI RMF', label: '78%', met: '78%', partial: '14%' },
+      { name: 'ISO/IEC 42001', label: '51%', met: '51%', partial: '30%' }
+    ];
+    return { accent: this.props.accent ?? '#4338CA', items, types, frameworks };
+  }
+}
+</script>
+</body>
+</html>

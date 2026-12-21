@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Alectri mobile lock screen notification</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;family=Urbanist:wght@300;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#D9D7D2}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #0B3442; font-family: Lato, system-ui, sans-serif; color: #FFFFFF">
+<img src="images/lock-wallpaper.jpg" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<div style="position: relative; height: 844px; box-sizing: border-box; padding: 72px 14px 28px; display: flex; flex-direction: column; align-items: center">
+<span style="font-size: 18px; font-weight: 700; color: rgba(255,255,255,0.85)">Friday, 10 July</span>
+<span style="font-family: Urbanist, sans-serif; font-size: 96px; line-height: 104px; font-weight: 300; letter-spacing: -0.02em">8:14</span>
+
+<a href="MAlert.dc.html" aria-label="Open Alectri alert" style="margin-top: auto; align-self: stretch; display: flex; gap: 12px; padding: 14px; border-radius: 24px; background: #FFFFFF; border: 0; color: #0E1726; text-decoration: none; box-shadow: 0 12px 32px rgba(0,0,0,0.25)">
+<div style="flex: none; width: 40px; height: 40px; border-radius: 11px; background: #EDECE9; display: flex; align-items: center; justify-content: center"><img src="images/alectri-mark.png" alt="" style="height: 28px; width: auto"></div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<div style="display: flex; justify-content: space-between; font-size: 13px"><b>Alectri</b><span style="color: #4B5565">now</span></div>
+<span style="display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 700"><span style="width: 8px; height: 8px; border-radius: 50%; background: #E5609E"></span>Critical: Travel and expense agent</span>
+<span style="font-size: 14px; line-height: 19px; color: #2B3445">It doesn't know the new per-diem rates for Germany, Japan and Brazil. Scout can fix it in about 2 minutes.</span>
+</div>
+</a>
+<div aria-hidden="true" style="align-self: stretch; margin: 8px 10px 0; height: 14px; border-radius: 0 0 18px 18px; background: rgba(255,255,255,0.35)"></div>
+<span style="margin-top: 18px; font-size: 13px; font-weight: 700; color: #FFFFFF; text-shadow: 0 1px 3px rgba(0,0,0,0.45)">Tap the notification to open</span>
+<div aria-hidden="true" style="margin-top: 22px; width: 134px; height: 5px; border-radius: 3px; background: rgba(255,255,255,0.85)"></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

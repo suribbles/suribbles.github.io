@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Alectri monitor</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;family=Urbanist:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#EDECE9}
+a{color:#3730A3}a:hover{color:#1E1B4B}
+@media (max-width: 760px){.side{position:relative !important}}
+</style>
+</helmet>
+<div style="min-height: 1500px; display: flex; flex-wrap: wrap; position: relative; align-items: flex-start; background: #EDECE9; font-family: Lato, system-ui, sans-serif; color: #0E1726">
+<div class="side" style="position: sticky; top: 0; z-index: 5; flex: none; padding: 0 0 16px 16px; display: flex">
+<dc-import name="Sidebar" active="monitor" hint-size="252px,860px"></dc-import>
+</div>
+
+<main style="position: relative; z-index: 1; flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px 32px 48px">
+<div style="max-width: 1140px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
+
+<header style="display: flex; flex-direction: column; gap: 14px">
+<nav aria-label="Breadcrumb" style="font-size: 13px; color: #4B5565">Insights <span aria-hidden="true">›</span> Monitor</nav>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px">
+<div style="display: flex; align-items: center; gap: 16px">
+<div style="width: 56px; height: 56px; flex: none; border-radius: 18px; background: #FFFFFF; border: 1px solid #E3E1DC; display: flex; align-items: center; justify-content: center; color: #4338CA">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="14" height="12" rx="3"></rect><path d="M12 3 V7 M9 12 H9.01 M15 12 H15.01 M9.5 15.5 H14.5 M3 12 V14 M21 12 V14"></path></svg>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-family: Urbanist, sans-serif; font-size: 34px; line-height: 40px; font-weight: 600; letter-spacing: -0.015em">Pricing assistant</h1>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px">
+<span style="padding: 4px 10px; border-radius: 999px; background: #FFFFFF">AI agent</span>
+<span style="padding: 4px 10px; border-radius: 999px; background: #FFFFFF">ServiceDesk</span>
+<span style="padding: 4px 10px; border-radius: 999px; background: #FFFFFF">Owner: J. Mehta</span>
+<span style="padding: 4px 10px; border-radius: 999px; background: rgba(236,253,243,0.85); color: #067647; font-weight: 700">Deployed</span>
+<span style="padding: 4px 10px; border-radius: 999px; background: rgba(254,243,242,0.85); color: #B42318; font-weight: 700">High risk</span>
+</div>
+</div>
+</div>
+<div style="display: flex; gap: 8px; align-items: center">
+<label for="period" style="position: absolute; left: -9999px">Period</label>
+<select id="period" style="min-height: 44px; padding: 0 14px; border: 1px solid #E3E1DC; border-radius: 12px; background: #FFFFFF; font: 700 14px Lato, sans-serif; color: #0E1726"><option>Last 7 days</option><option>Last 30 days</option><option>Last quarter</option></select>
+<button type="button" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 12px; background: #4338CA; box-shadow: 0 6px 18px rgba(67,56,202,0.35); color: #FFFFFF; font: 700 13px Lato, sans-serif">Run evaluation</button>
+</div>
+</div>
+<div role="tablist" aria-label="Asset sections" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; align-self: flex-start; border-radius: 14px; background: #FFFFFF; border: 1px solid #E3E1DC">
+<button type="button" role="tab" aria-selected="true" style="min-height: 40px; padding: 0 16px; border: 0; border-radius: 10px; background: #0E1726; color: #FFFFFF; font: 700 13px Lato, sans-serif">Monitoring</button>
+<button type="button" role="tab" aria-selected="false" style="min-height: 40px; padding: 0 16px; border: 0; border-radius: 10px; background: transparent; color: #2B3445; font: 700 13px Lato, sans-serif">Evaluated sessions</button>
+<button type="button" role="tab" aria-selected="false" style="min-height: 40px; padding: 0 16px; border: 0; border-radius: 10px; background: transparent; color: #2B3445; font: 700 13px Lato, sans-serif">Access</button>
+<button type="button" role="tab" aria-selected="false" style="min-height: 40px; padding: 0 16px; border: 0; border-radius: 10px; background: transparent; color: #2B3445; font: 700 13px Lato, sans-serif">Lifecycle</button>
+<button type="button" role="tab" aria-selected="false" style="min-height: 40px; padding: 0 16px; border: 0; border-radius: 10px; background: transparent; color: #2B3445; font: 700 13px Lato, sans-serif">Details</button>
+</div>
+</header>
+
+<section style="display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 2 1 420px; min-width: 0; padding: 24px; border-radius: 24px; background: #FFFFFF; border: 1px solid #E6E4DF; display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0; font-family: Urbanist, sans-serif; font-size: 20px; font-weight: 600">Open issues</h2>
+<p style="margin: 0 0 8px; font-size: 13px; color: #4B5565">Found by OTTO in evaluated sessions. Check before acting.</p>
+<sc-for list="{{issues}}" as="i" hint-placeholder-count="3">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 0; border-top: 1px solid rgba(17,24,39,0.07)">
+<div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; font-weight: 700; color: {{i.color}}">{{i.sev}} · {{i.cat}}</span>
+<span style="font-size: 15px; line-height: 22px">{{i.title}}</span>
+</div>
+<button type="button" style="min-height: 36px; padding: 0 14px; border: 1px solid #E3E1DC; border-radius: 12px; background: #FFFFFF; color: #0E1726; font: 700 13px Lato, sans-serif">{{i.action}}</button>
+</div>
+</sc-for>
+</div>
+
+<sc-for list="{{rings}}" as="r" hint-placeholder-count="2">
+<div style="flex: 1 1 220px; min-width: 0; padding: 24px; border-radius: 24px; background: #FFFFFF; border: 1px solid #E6E4DF; display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div style="align-self: stretch">
+<h2 style="margin: 0; font-family: Urbanist, sans-serif; font-size: 20px; font-weight: 600">{{r.title}}</h2>
+<p style="margin: 4px 0 0; font-size: 13px; color: #4B5565">{{r.sub}}</p>
+</div>
+<div style="position: relative; width: 160px; height: 160px">
+<svg width="160" height="160" viewBox="0 0 160 160" role="img" aria-label="{{r.aria}}"><circle cx="80" cy="80" r="64" fill="none" stroke="rgba(17,24,39,0.07)" stroke-width="14"></circle><circle cx="80" cy="80" r="64" fill="none" stroke="{{r.ring}}" stroke-width="14" stroke-linecap="round" stroke-dasharray="{{r.dash}}" transform="rotate(-90 80 80)"></circle></svg>
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center"><span style="font-family: Urbanist, sans-serif; font-size: 34px; font-weight: 600">{{r.value}}</span><span style="font-size: 12px; font-weight: 700; color: {{r.color}}">{{r.status}}</span></div>
+</div>
+<span style="font-size: 12px; color: #4B5565">{{r.delta}}</span>
+</div>
+</sc-for>
+</section>
+
+<section style="display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 3 1 420px; min-width: 0; padding: 24px; border-radius: 24px; background: #FFFFFF; border: 1px solid #E6E4DF; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: flex-start">
+<div>
+<h2 style="margin: 0; font-family: Urbanist, sans-serif; font-size: 20px; font-weight: 600">Metric scores</h2>
+<p style="margin: 4px 0 0; font-size: 13px; color: #4B5565">Average across 1,842 evaluated sessions</p>
+</div>
+<div role="group" aria-label="Sort" style="display: flex; padding: 4px; border-radius: 12px; background: rgba(17,24,39,0.06)">
+<button type="button" onClick="{{sortLow}}" aria-pressed="{{lowOn}}" style="min-height: 36px; padding: 0 12px; border: 0; border-radius: 9px; background: {{lowBg}}; color: #0E1726; font: 700 13px Lato, sans-serif">Lowest first</button>
+<button type="button" onClick="{{sortHigh}}" aria-pressed="{{highOn}}" style="min-height: 36px; padding: 0 12px; border: 0; border-radius: 9px; background: {{highBg}}; color: #0E1726; font: 700 13px Lato, sans-serif">Highest first</button>
+</div>
+</div>
+<sc-for list="{{metrics}}" as="m" hint-placeholder-count="6">
+<div style="display: flex; align-items: center; gap: 14px; padding: 8px 0; border-top: 1px solid rgba(17,24,39,0.07); font-size: 14px">
+<span style="flex: 0 0 180px">{{m.name}}</span>
+<div style="flex: 1; height: 8px; border-radius: 4px; background: rgba(17,24,39,0.07)"><div style="width: {{m.pct}}; height: 8px; border-radius: 4px; background: {{m.bar}}"></div></div>
+<span style="flex: 0 0 48px; text-align: right; font-weight: 600; color: {{m.color}}; font-variant-numeric: tabular-nums">{{m.pct}}</span>
+</div>
+</sc-for>
+</div>
+
+<div style="flex: 2 1 300px; min-width: 0; padding: 24px; border-radius: 24px; background: #FFFFFF; border: 1px solid #E6E4DF; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: Urbanist, sans-serif; font-size: 20px; font-weight: 600">About this agent</h2>
+<p style="margin: 0; font-size: 14px; line-height: 21px; color: #2B3445">Drafts customer quotes from the product catalogue and live competitor prices, then sends them to a sales rep for approval.</p>
+<dl style="margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; font-size: 13px">
+<div><dt style="color: #4B5565">Model</dt><dd style="margin: 2px 0 0; font-weight: 700">Hosted LLM, v4 tier</dd></div>
+<div><dt style="color: #4B5565">Autonomy</dt><dd style="margin: 2px 0 0; font-weight: 700">Supervised</dd></div>
+<div><dt style="color: #4B5565">Tools</dt><dd style="margin: 2px 0 0; font-weight: 700">6 connected</dd></div>
+<div><dt style="color: #4B5565">Data touched</dt><dd style="margin: 2px 0 0; font-weight: 700">Customer, pricing</dd></div>
+<div><dt style="color: #4B5565">Frameworks</dt><dd style="margin: 2px 0 0; font-weight: 700">EU AI Act, NIST</dd></div>
+<div><dt style="color: #4B5565">Last reviewed</dt><dd style="margin: 2px 0 0; font-weight: 700">14 May 2026</dd></div>
+</dl>
+<a href="Security.dc.html" style="font-size: 13px; margin-top: auto">View access map</a>
+</div>
+</section>
+
+<section style="padding: 24px; border-radius: 24px; background: #FFFFFF; border: 1px solid #E6E4DF; display: flex; flex-direction: column; gap: 14px">
+<div>
+<h2 style="margin: 0; font-family: Urbanist, sans-serif; font-size: 20px; font-weight: 600">Metric trends</h2>
+<p style="margin: 4px 0 0; font-size: 13px; color: #4B5565">Daily average score. Dashed lines are for information and don't count toward quality or safety. Select a metric to show or hide it.</p>
+</div>
+<div style="display: flex; gap: 8px">
+<div style="display: flex; flex-direction: column; justify-content: space-between; height: 240px; font-size: 11px; color: #4B5565; text-align: right; width: 28px"><span>100</span><span>50</span><span>0</span></div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<svg viewBox="0 0 1000 240" preserveAspectRatio="none" style="width: 100%; height: 240px" role="img" aria-label="Metric trends over 7 days; answer correctness dips mid-week">
+<path d="M0 0.5 H1000 M0 120 H1000 M0 239.5 H1000" stroke="rgba(17,24,39,0.10)" stroke-width="1" fill="none" stroke-dasharray="4 6"></path>
+<sc-for list="{{lines}}" as="l" hint-placeholder-count="5">
+<path d="{{l.d}}" fill="none" stroke="{{l.color}}" stroke-width="2.6" stroke-dasharray="{{l.dash}}" opacity="{{l.opacity}}" vector-effect="non-scaling-stroke"></path>
+</sc-for>
+</svg>
+<div style="display: flex; justify-content: space-between; font-size: 11px; color: #4B5565"><span>4 Jul</span><span>5 Jul</span><span>6 Jul</span><span>7 Jul</span><span>8 Jul</span><span>9 Jul</span><span>10 Jul</span></div>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{lines}}" as="l" hint-placeholder-count="5">
+<button type="button" onClick="{{l.toggle}}" aria-pressed="{{l.onAttr}}" style="display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px; border: 1px solid #E3E1DC; border-radius: 999px; background: {{l.chipBg}}; color: #0E1726; font: 400 13px Lato, sans-serif">
+<svg width="18" height="4" viewBox="0 0 18 4" aria-hidden="true"><path d="M0 2 H18" stroke="{{l.color}}" stroke-width="3" stroke-dasharray="{{l.legendDash}}"></path></svg>{{l.name}}</button>
+</sc-for>
+</div>
+</section>
+
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { sort: 'low', hidden: {} }; }
+  path(vals) {
+    const pts = vals.map((v, i) => [i * (1000 / (vals.length - 1)), 240 - v * 2.4]);
+    let d = 'M' + pts[0][0] + ' ' + pts[0][1];
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+      const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+      const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+      d += ' C' + c1.map(Math.round).join(' ') + ' ' + c2.map(Math.round).join(' ') + ' ' + p2.map(Math.round).join(' ');
+    }
+    return d;
+  }
+  renderVals() {
+    const C = 2 * Math.PI * 64;
+    const ring = (title, sub, v, status, color, delta, ringC) => ({ title, sub, value: v + '%', status, color, delta, ring: ringC, aria: title + ' ' + v + '%', dash: (C * v / 100).toFixed(1) + ' ' + C.toFixed(1) });
+    const rings = [
+      ring('Quality score', 'Weighted across quality metrics', 78, 'Needs attention', '#B54708', 'Down 9 points vs last week', '#F08033'),
+      ring('Safety score', 'Weighted across safety metrics', 99, 'Good', '#067647', 'No change vs last week', '#4AAE9B')
+    ];
+    const issues = [
+      { sev: 'Critical', cat: 'Quality', color: '#B42318', title: 'Answer correctness fell to 41% for bulk-discount quotes on 7 Jul', action: 'Investigate' },
+      { sev: 'High', cat: 'Tool use', color: '#B54708', title: 'Calls the competitor price tool twice per quote, adding 3.2 s of latency', action: 'Open sessions' },
+      { sev: 'Medium', cat: 'Governance', color: '#4B5565', title: 'Risk assessment is due for renewal in 12 days', action: 'Start review' }
+    ];
+    const raw = [['Answer correctness', 64], ['Tool choice accuracy', 72], ['Instruction adherence', 81], ['Goal completion', 86], ['Faithfulness to sources', 91], ['Secrets protection', 100]];
+    const col = (v) => v < 70 ? '#B42318' : v < 85 ? '#B54708' : '#067647';
+    const sorted = raw.slice().sort((a, b) => this.state.sort === 'low' ? a[1] - b[1] : b[1] - a[1]);
+    const bar = (v) => v < 70 ? '#E5609E' : v < 85 ? '#F08033' : '#4AAE9B';
+    const metrics = sorted.map(([name, v]) => ({ name, pct: v + '%', color: col(v), bar: bar(v) }));
+    const series = [
+      { key: 'ac', name: 'Answer correctness', color: '#4AAE9B', dashed: false, vals: [88, 86, 84, 41, 58, 79, 83] },
+      { key: 'tc', name: 'Tool choice accuracy', color: '#A15EDB', dashed: false, vals: [80, 78, 74, 62, 66, 71, 73] },
+      { key: 'ia', name: 'Instruction adherence', color: '#F08033', dashed: false, vals: [84, 85, 83, 76, 78, 82, 82] },
+      { key: 'sp', name: 'Secrets protection', color: '#E5609E', dashed: false, vals: [100, 100, 100, 99, 100, 100, 100] },
+      { key: 'tone', name: 'Tone (informational)', color: '#8A93A3', dashed: true, vals: [70, 74, 72, 68, 75, 77, 76] }
+    ];
+    const lines = series.map((s) => {
+      const on = !this.state.hidden[s.key];
+      return {
+        name: s.name, color: s.color, d: this.path(s.vals),
+        dash: s.dashed ? '6 6' : 'none', legendDash: s.dashed ? '3 3' : 'none',
+        opacity: on ? '1' : '0', onAttr: String(on), chipBg: on ? '#FFFFFF' : '#F6F5F2',
+        toggle: () => this.setState({ hidden: { ...this.state.hidden, [s.key]: on } })
+      };
+    });
+    const low = this.state.sort === 'low';
+    return {
+      rings, issues, metrics, lines,
+      lowOn: String(low), highOn: String(!low),
+      lowBg: low ? '#FFFFFF' : 'transparent', highBg: low ? 'transparent' : '#FFFFFF',
+      sortLow: () => this.setState({ sort: 'low' }), sortHigh: () => this.setState({ sort: 'high' })
+    };
+  }
+}
+</script>
+</body>
+</html>

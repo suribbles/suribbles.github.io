@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alectri · AI Control Tower prototype · Suri Manekar</title>
+<meta name="description" content="Clickable HTML prototype of Alectri, an AI Control Tower concept by Suri Manekar: v2 web flows, the mobile flow for agent owners, and the original v1 screens.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Urbanist:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#EDECE9;color:#0E1726;font-family:Lato,system-ui,sans-serif;line-height:1.5}
+  main{max-width:1080px;margin:0 auto;padding:56px 24px 80px}
+  header{display:flex;flex-direction:column;gap:14px;margin-bottom:40px}
+  header img{height:36px;width:auto;align-self:flex-start}
+  h1{font-family:Urbanist,sans-serif;font-weight:600;font-size:clamp(30px,4vw,44px);letter-spacing:-0.02em;margin:8px 0 0;line-height:1.1}
+  .lead{font-size:17px;color:#4B5563;max-width:680px;margin:0}
+  section{margin-top:40px}
+  h2{font-family:Urbanist,sans-serif;font-weight:600;font-size:22px;margin:0 0 4px}
+  .sub{margin:0 0 16px;color:#6B7280;font-size:15px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+  a.card{display:flex;flex-direction:column;gap:4px;padding:16px 18px;background:#fff;border:1px solid #E6E4DF;border-radius:18px;color:inherit;text-decoration:none;transition:border-color .2s,transform .2s}
+  a.card:hover{border-color:#4AAE9B;transform:translateY(-2px)}
+  .n{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#4AAE9B;font-weight:700}
+  .t{font-family:Urbanist,sans-serif;font-weight:600;font-size:18px}
+  .d{font-size:14px;color:#6B7280}
+  .start{display:inline-flex;align-items:center;gap:8px;margin-top:6px;padding:12px 20px;border-radius:999px;background:#3F3AD0;color:#fff;text-decoration:none;font-weight:700;align-self:flex-start}
+  footer{margin-top:56px;font-size:14px;color:#6B7280}
+  footer a{color:#3730A3}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="images/alectri-logo.png" alt="Alectri">
+    <h1>AI Control Tower: clickable prototype</h1>
+    <p class="lead">One place to see every AI agent, model and dataset, check whether it is safe, and prove what it is worth. Built for the AI steward on the web (Renee Ortiz) and the agent owner on the go (Arjun Shah). The screens are live HTML: the menu collapses, tabs switch, and rows open their detail pages.</p>
+    <a class="start" href="Main.dc.html">Start on the home screen →</a>
+  </header>
+
+  <section>
+    <h2>Web · v2</h2>
+    <p class="sub">Renee, the AI steward: overview, inventory, governance and insights.</p>
+    <div class="grid">
+      <a class="card" href="Main.dc.html"><span class="n">Home</span><span class="t">Overview</span><span class="d">What needs attention, compliance and value</span></a>
+      <a class="card" href="Inventory.dc.html"><span class="n">Inventory</span><span class="t">AI asset inventory</span><span class="d">Every agent, model, prompt and dataset</span></a>
+      <a class="card" href="Security.dc.html"><span class="n">Govern</span><span class="t">Security and access</span><span class="d">What agents can reach, and what they use</span></a>
+      <a class="card" href="AssetDetail.dc.html"><span class="n">Insights</span><span class="t">Monitor</span><span class="d">Quality and safety scores, metric trends</span></a>
+      <a class="card" href="Value.dc.html"><span class="n">Insights</span><span class="t">Value</span><span class="d">Hours and money saved, return on AI spend</span></a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Web · Ask the assistant, then open the agent</h2>
+    <p class="sub">A question from Home becomes a ranked list, then the top agent's tabs.</p>
+    <div class="grid">
+      <a class="card" href="AskResults.dc.html"><span class="n">Step 1</span><span class="t">Top agents by value</span><span class="d">The answer, next to the inventory</span></a>
+      <a class="card" href="AgentOverview.dc.html"><span class="n">Step 2</span><span class="t">Agent overview</span><span class="d">Travel and expense agent</span></a>
+      <a class="card" href="AgentDetails.dc.html"><span class="n">Step 3</span><span class="t">Details</span><span class="d">Use, purpose and relationship map</span></a>
+      <a class="card" href="AgentMonitor.dc.html"><span class="n">Step 4</span><span class="t">Monitor</span><span class="d">Scores and evaluated sessions</span></a>
+      <a class="card" href="AgentRisk.dc.html"><span class="n">Step 5</span><span class="t">Risk &amp; compliance</span><span class="d">Risk tier, controls and risk matrix</span></a>
+      <a class="card" href="AgentValue.dc.html"><span class="n">Step 6</span><span class="t">Value &amp; engagement</span><span class="d">Hours saved, cost and comparisons</span></a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Mobile · Arjun on the go</h2>
+    <p class="sub">From a lock-screen alert to an approved fix in about two minutes.</p>
+    <div class="grid">
+      <a class="card" href="MNotify.dc.html"><span class="n">1</span><span class="t">Notification</span><span class="d">Critical alert on the lock screen</span></a>
+      <a class="card" href="MHome.dc.html"><span class="n">2</span><span class="t">Home</span><span class="d">What needs Arjun today</span></a>
+      <a class="card" href="MAlert.dc.html"><span class="n">3</span><span class="t">Alert</span><span class="d">What changed and what it costs</span></a>
+      <a class="card" href="MScout.dc.html"><span class="n">4</span><span class="t">Fix with the assistant</span><span class="d">Plan and test preview</span></a>
+      <a class="card" href="MDone.dc.html"><span class="n">5</span><span class="t">Done</span><span class="d">Update applied, scores up</span></a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Web · v1 (original)</h2>
+    <p class="sub">The first version, kept for comparison.</p>
+    <div class="grid">
+      <a class="card" href="V1Main.dc.html"><span class="n">v1</span><span class="t">Home</span><span class="d">The first overview</span></a>
+      <a class="card" href="V1Inventory.dc.html"><span class="n">v1</span><span class="t">AI asset inventory</span><span class="d">The first inventory</span></a>
+      <a class="card" href="V1Security.dc.html"><span class="n">v1</span><span class="t">Security and access</span><span class="d">The first access map</span></a>
+    </div>
+  </section>
+
+  <footer>A concept by Suri Manekar · <a href="https://suribbles.github.io/Alectri.html">Read the case study</a> · <a href="https://suribbles.github.io/">suribbles.github.io</a></footer>
+</main>
+</body>
+</html>

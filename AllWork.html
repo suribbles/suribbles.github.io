@@ -210,6 +210,17 @@ const L = (title, sub, items) => ({ isList: true, title, sub, items: items.map((
 const SEC = (k, title, sub) => ({ isSection: true, k, title, sub });
 const slots = (...list) => ({ isSlots: true, single: list.length === 1, multi: list.length > 1, list: list.map(([id, ph]) => ({ id, ph })) });
 const CASES = {
+  alectri: {
+    href: 'Alectri.html',
+    title: 'From scattered dashboards to one AI Control Tower',
+    project: 'Alectri · AI governance workspace', year: '2026',
+    roleLine: 'Concept · Enterprise AI governance · Conversational AI · Mobile',
+    thumb: 'assets/work-alectri.jpg',
+    scope: ['AI governance', 'Conversational AI', 'Data visualisation', 'Mobile'],
+    role: ['Product Designer', 'Interaction Designer', 'Prototyper'],
+    blocks: [], tldr: [], impact: [], decisions: [],
+    quote: { pre: '', hl: '', post: '', name: '', role: '', img: '' }
+  },
   aictfast: {
     href: 'AICTFastLane.html',
     title: 'Make the governed path the fastest path',

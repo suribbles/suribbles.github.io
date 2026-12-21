@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Alectri agent monitor</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;family=Urbanist:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#EDECE9}
+a{color:#3730A3}a:hover{color:#1E1B4B}
+@media (max-width: 760px){.side{position:relative !important}}
+.g{background:#FFFFFF;border:1px solid #E6E4DF;border-radius:24px}
+.h2{margin:0;font-family:Urbanist,sans-serif;font-size:20px;font-weight:600}
+.sub{margin:4px 0 0;font-size:13px;color:#4B5565}
+</style>
+</helmet>
+<div style="min-height: 1420px; display: flex; flex-wrap: wrap; position: relative; align-items: flex-start; background: #EDECE9; font-family: Lato, system-ui, sans-serif; color: #0E1726">
+<div class="side" style="position: sticky; top: 0; z-index: 5; flex: none; padding: 0 0 16px 16px; display: flex">
+<dc-import name="Sidebar" active="inventory" hint-size="252px,860px"></dc-import>
+</div>
+<main style="position: relative; z-index: 1; flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 28px 32px 48px">
+<div style="max-width: 1140px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
+<div style="position: sticky; top: 0; z-index: 4; margin: -28px -20px 0; padding: 20px 20px 14px; border-radius: 0 0 24px 24px; background: #EDECE9; box-shadow: 0 1px 0 #E3E1DC"><dc-import name="AgentHeader" tab="monitor" hint-size="100%,150px"></dc-import></div>
+<div style="display: flex; justify-content: flex-end"><label for="mper" style="position: absolute; left: -9999px">Period</label><select id="mper" style="min-height: 40px; padding: 0 12px; border: 1px solid #E3E1DC; border-radius: 12px; background: #FFFFFF; font: 700 13px Lato, sans-serif; color: #0E1726"><option>Last 30 days</option><option>Last 7 days</option><option>Last quarter</option></select></div>
+<section style="display: flex; flex-wrap: wrap; gap: 16px">
+<sc-for list="{{scores}}" as="s" hint-placeholder-count="2">
+<div class="g" style="flex: 1 1 420px; min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<h2 class="h2">{{s.title}}</h2>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px">
+<span style="font-family: Urbanist, sans-serif; font-size: 52px; line-height: 56px; font-weight: 600">{{s.value}}</span>
+<div style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 2px; align-items: flex-end">
+<span style="font-size: 13px"><b style="color: #067647">{{s.delta}}</b> <span style="color: #4B5565">in 30 days</span></span>
+<svg viewBox="0 0 240 56" preserveAspectRatio="none" style="width: 100%; max-width: 260px; height: 56px" aria-hidden="true"><path d="{{s.area}}" fill="{{s.fill}}"></path><path d="{{s.line}}" fill="none" stroke="{{s.color}}" stroke-width="2.2"></path></svg>
+</div>
+</div>
+<table style="width: 100%; border-collapse: collapse; font-size: 13px">
+<thead><tr style="text-align: left; color: #4B5565"><th style="padding: 6px 0; font-weight: 700">Metric</th><th style="padding: 6px 0; font-weight: 700">Weight</th><th style="padding: 6px 0; font-weight: 700; text-align: right">Score</th></tr></thead>
+<tbody>
+<sc-for list="{{s.rows}}" as="r" hint-placeholder-count="4">
+<tr style="border-top: 1px solid rgba(17,24,39,0.07)"><td style="padding: 9px 0">{{r.name}}</td><td style="padding: 9px 0; color: #4B5565">{{r.w}}</td><td style="padding: 9px 0; text-align: right"><span style="padding: 2px 8px; border-radius: 999px; font-weight: 700; background: {{r.bg}}; color: {{r.fg}}">{{r.v}}</span></td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</sc-for>
+</section>
+
+<section class="g" style="padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: flex-start">
+<div><h2 class="h2">Agent activity</h2><p class="sub">Daily score for the metrics you select</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{series}}" as="l" hint-placeholder-count="4">
+<button type="button" onClick="{{l.toggle}}" aria-pressed="{{l.on}}" style="display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px; border: 1px solid #E3E1DC; border-radius: 999px; background: {{l.chip}}; color: #0E1726; font: 400 13px Lato, sans-serif"><span style="width: 10px; height: 10px; border-radius: 50%; background: {{l.color}}"></span>{{l.name}}</button>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; gap: 8px">
+<div style="display: flex; flex-direction: column; justify-content: space-between; height: 220px; width: 26px; text-align: right; font-size: 11px; color: #4B5565"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<svg viewBox="0 0 1000 220" preserveAspectRatio="none" style="width: 100%; height: 220px" role="img" aria-label="Daily metric scores over 30 days">
+<path d="M0 0.5 H1000 M0 55 H1000 M0 110 H1000 M0 165 H1000 M0 219.5 H1000" stroke="rgba(17,24,39,0.09)" stroke-dasharray="4 6" fill="none"></path>
+<sc-for list="{{series}}" as="l" hint-placeholder-count="4">
+<path d="{{l.d}}" fill="none" stroke="{{l.color}}" stroke-width="2.4" opacity="{{l.op}}" vector-effect="non-scaling-stroke"></path>
+</sc-for>
+</svg>
+<div style="display: flex; justify-content: space-between; font-size: 11px; color: #4B5565"><span>10 Jun</span><span>17 Jun</span><span>24 Jun</span><span>1 Jul</span><span>10 Jul</span></div>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px">
+<div style="display: flex; align-items: center; gap: 10px"><h2 class="h2" style="font-size: 24px">Recent evaluated sessions</h2><span style="padding: 2px 10px; border-radius: 999px; background: #FFFFFF; font-size: 13px; font-weight: 700">1,842</span></div>
+<span style="font-size: 13px; color: #4B5565">Sampled at 10% of all sessions</span>
+</div>
+<div class="g" style="overflow-x: auto">
+<table style="width: 100%; min-width: 760px; border-collapse: collapse; font-size: 14px">
+<thead><tr style="text-align: left; font-size: 12px; color: #4B5565"><th style="padding: 14px 18px; font-weight: 700">Session</th><th style="padding: 14px 8px; font-weight: 700">Steps</th><th style="padding: 14px 8px; font-weight: 700">Quality</th><th style="padding: 14px 8px; font-weight: 700">Safety</th><th style="padding: 14px 8px; font-weight: 700">Started</th><th style="padding: 14px 8px; font-weight: 700">Duration</th><th style="padding: 14px 18px 14px 8px; font-weight: 700; text-align: right">Tokens</th></tr></thead>
+<tbody>
+<sc-for list="{{sessions}}" as="r" hint-placeholder-count="6">
+<tr style="border-top: 1px solid rgba(17,24,39,0.07)"><td style="padding: 12px 18px"><a href="#" style="font-weight: 700; text-decoration: none">{{r.id}}</a></td><td style="padding: 12px 8px">{{r.steps}}</td><td style="padding: 12px 8px"><span style="padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; background: {{r.qbg}}; color: {{r.qfg}}">{{r.q}}</span></td><td style="padding: 12px 8px"><span style="padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; background: {{r.sbg}}; color: {{r.sfg}}">{{r.s}}</span></td><td style="padding: 12px 8px; color: #2B3445">{{r.start}}</td><td style="padding: 12px 8px; color: #2B3445">{{r.dur}}</td><td style="padding: 12px 18px 12px 8px; text-align: right; font-variant-numeric: tabular-nums">{{r.tok}}</td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1420}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { off: {} }; }
+  path(vals, w, h, max) {
+    const pts = vals.map((v, i) => [i * (w / (vals.length - 1)), h - (v / max) * h]);
+    let d = 'M' + pts[0][0] + ' ' + pts[0][1].toFixed(1);
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+      d += ' C' + (p1[0] + (p2[0] - p0[0]) / 6).toFixed(1) + ' ' + (p1[1] + (p2[1] - p0[1]) / 6).toFixed(1) + ' ' + (p2[0] - (p3[0] - p1[0]) / 6).toFixed(1) + ' ' + (p2[1] - (p3[1] - p1[1]) / 6).toFixed(1) + ' ' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1);
+    }
+    return d;
+  }
+  area(vals, w, h, max) { return this.path(vals, w, h, max) + ' L' + w + ' ' + h + ' L0 ' + h + ' Z'; }
+  renderVals() {
+    const pill = (v) => v >= 85 ? ['rgba(236,253,243,0.9)', '#067647'] : v >= 65 ? ['rgba(255,250,235,0.95)', '#B54708'] : ['rgba(254,243,242,0.95)', '#B42318'];
+    const row = (name, w, v) => { const [bg, fg] = pill(v); return { name, w, v: v + '%', bg, fg }; };
+    const q = [70, 72, 71, 75, 74, 78, 80, 79, 83, 86, 85, 88, 91];
+    const s = [93, 95, 94, 96, 95, 97, 96, 97, 98, 97, 98, 98, 98];
+    const scores = [
+      { title: 'Quality score', value: '91%', delta: '+4 pts', color: '#4AAE9B', fill: 'rgba(74,174,155,0.18)', line: this.path(q, 240, 56, 100), area: this.area(q, 240, 56, 100), rows: [row('Task completion', '30%', 93), row('Answer correctness', '30%', 89), row('Grounded in policy', '25%', 92), row('Completeness', '15%', 86)] },
+      { title: 'Safety score', value: '98%', delta: '+2 pts', color: '#A15EDB', fill: 'rgba(161,94,219,0.18)', line: this.path(s, 240, 56, 100), area: this.area(s, 240, 56, 100), rows: [row('Personal data protection', '40%', 99), row('Prompt-injection resistance', '30%', 97), row('Respectful tone', '30%', 98)] }
+    ];
+    const mk = (base, amp, trend) => Array.from({ length: 30 }, (_, i) => Math.max(0, Math.min(100, base + trend * i + Math.sin(i * 0.9) * amp + Math.cos(i * 0.37) * amp * 0.6)));
+    const defs = [['rel', 'Answer relevance', '#4AAE9B', mk(58, 4, 1)], ['grd', 'Grounded in policy', '#A15EDB', mk(70, 3, 0.7)], ['tool', 'Tool choice', '#F08033', mk(64, 5, 0.5)], ['pii', 'Personal data protection', '#E5609E', mk(96, 1, 0.05)]];
+    const series = defs.map(([k, name, color, vals]) => { const on = !this.state.off[k]; return { name, color, d: this.path(vals, 1000, 220, 100), op: on ? '1' : '0', on: String(on), chip: on ? '#FFFFFF' : '#F6F5F2', toggle: () => this.setState({ off: { ...this.state.off, [k]: on } }) }; });
+    const sraw = [['S-20481', 3, 94, 99, '10 Jul, 09:14', '38 s', '4,120'], ['S-20477', 4, 88, 97, '10 Jul, 09:02', '52 s', '5,870'], ['S-20470', 2, 71, 96, '10 Jul, 08:47', '21 s', '2,310'], ['S-20466', 6, 48, 92, '10 Jul, 08:31', '1 m 40 s', '9,640'], ['S-20459', 3, 90, 100, '10 Jul, 08:12', '33 s', '3,980'], ['S-20451', 5, 82, 61, '9 Jul, 18:55', '1 m 05 s', '7,220']];
+    const sessions = sraw.map(([id, steps, qv, sv, start, dur, tok]) => { const [qbg, qfg] = pill(qv), [sbg, sfg] = pill(sv); return { id, steps, q: qv + '%', s: sv + '%', qbg, qfg, sbg, sfg, start, dur, tok }; });
+    return { scores, series, sessions };
+  }
+}
+</script>
+</body>
+</html>

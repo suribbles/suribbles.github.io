@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Alectri AI asset inventory</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;family=Urbanist:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#EDECE9}
+a{color:#3730A3}a:hover{color:#1E1B4B}
+@media (max-width: 760px){.side{position:relative !important}}
+</style>
+</helmet>
+<div style="min-height: 1080px; display: flex; flex-wrap: wrap; position: relative; align-items: flex-start; background: #EDECE9; font-family: Lato, system-ui, sans-serif; color: #0E1726">
+<div class="side" style="position: sticky; top: 0; z-index: 5; flex: none; padding: 0 0 16px 16px; display: flex">
+<dc-import name="Sidebar" active="inventory" hint-size="252px,860px"></dc-import>
+</div>
+
+<main style="position: relative; z-index: 1; flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px 32px 48px">
+<div style="max-width: 1140px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
+
+<header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<a href="Main.dc.html" style="font-size: 13px">Home</a>
+<h1 style="margin: 0; font-family: Urbanist, sans-serif; font-size: 34px; line-height: 40px; font-weight: 600; letter-spacing: -0.015em">AI asset inventory</h1>
+<span style="font-size: 14px; color: #4B5565">1,284 assets from ServiceDesk, Azure AI, AWS Bedrock, Vertex AI and 2 more · synced 12 min ago</span>
+</div>
+<button type="button" style="min-height: 40px; padding: 0 16px; border: 0; border-radius: 12px; background: #4338CA; box-shadow: 0 6px 18px rgba(67,56,202,0.35); color: #FFFFFF; font: 700 13px Lato, sans-serif">Register AI asset</button>
+</header>
+
+<div role="tablist" aria-label="Asset type" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="6">
+<button type="button" role="tab" aria-selected="{{t.selected}}" onClick="{{t.pick}}" style="min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid {{t.border}}; background: {{t.bg}}; color: {{t.fg}}; font: 700 13px Lato, sans-serif">{{t.label}}</button>
+</sc-for>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<label for="filter" style="position: absolute; left: -9999px">Filter assets</label>
+<input id="filter" type="text" placeholder="Filter by name, owner or platform" style="flex: 1 1 280px; height: 44px; box-sizing: border-box; padding: 0 14px; border: 1px solid #E3E1DC; border-radius: 12px; background: #FFFFFF; font: 400 14px Lato, sans-serif">
+<button type="button" style="min-height: 44px; padding: 0 14px; border: 1px solid #E3E1DC; border-radius: 12px; background: #FFFFFF; font: 700 13px Lato, sans-serif; color: #0E1726">Lifecycle: all</button>
+<button type="button" style="min-height: 44px; padding: 0 14px; border: 1px solid #E3E1DC; border-radius: 12px; background: #FFFFFF; font: 700 13px Lato, sans-serif; color: #0E1726">Risk tier: all</button>
+<button type="button" style="min-height: 44px; padding: 0 14px; border: 1px solid #E3E1DC; border-radius: 12px; background: #FFFFFF; font: 700 13px Lato, sans-serif; color: #0E1726">Unmanaged only</button>
+</div>
+
+<div style="overflow-x: auto; border-radius: 24px; background: #FFFFFF; border: 1px solid #E6E4DF">
+<table style="width: 100%; min-width: 860px; border-collapse: collapse; font-size: 14px">
+<thead>
+<tr style="text-align: left; color: #4B5565; font-size: 12px">
+<th style="padding: 14px 20px; font-weight: 700">Asset</th>
+<th style="padding: 14px 12px; font-weight: 700">Type</th>
+<th style="padding: 14px 12px; font-weight: 700">Platform</th>
+<th style="padding: 14px 12px; font-weight: 700">Owner</th>
+<th style="padding: 14px 12px; font-weight: 700">Lifecycle</th>
+<th style="padding: 14px 12px; font-weight: 700">Risk tier</th>
+<th style="padding: 14px 20px 14px 12px; font-weight: 700; text-align: right">Monthly actions</th>
+</tr>
+</thead>
+<tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="10">
+<tr style="border-top: 1px solid rgba(17,24,39,0.07)">
+<td style="padding: 14px 20px"><a href="{{r.href}}" style="font-weight: 700; text-decoration: none">{{r.name}}</a></td>
+<td style="padding: 14px 12px; color: #2B3445">{{r.type}}</td>
+<td style="padding: 14px 12px; color: #2B3445">{{r.platform}}</td>
+<td style="padding: 14px 12px; color: #2B3445">{{r.owner}}</td>
+<td style="padding: 14px 12px"><span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 50%; background: {{r.stageColor}}"></span>{{r.stage}}</span></td>
+<td style="padding: 14px 12px; font-weight: 700; color: {{r.riskColor}}">{{r.risk}}</td>
+<td style="padding: 14px 20px 14px 12px; text-align: right; font-variant-numeric: tabular-nums">{{r.actions}}</td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<span style="font-size: 13px; color: #4B5565">Showing {{count}} of 1,284</span>
+
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { tab: 'All' }; }
+  renderVals() {
+    const all = [
+      ['Travel and expense agent', 'Agent', 'ServiceDesk', 'A. Shah', 'Deployed', 'Limited', '61,530'],
+      ['Pricing assistant', 'Agent', 'ServiceDesk', 'J. Mehta', 'Deployed', 'High', '48,210'],
+      ['Claims triage', 'Agent', 'Azure AI', 'L. Fischer', 'Testing', 'High', '—'],
+      ['Incident summariser', 'Prompt', 'ServiceDesk', 'A. Rao', 'Deployed', 'Limited', '112,904'],
+      ['Contract clause extractor', 'Model', 'AWS Bedrock', 'M. Okafor', 'Assessment', 'High', '—'],
+      ['HR policy Q&amp;A', 'Agent', 'ServiceDesk', 'S. Kim', 'Deployed', 'Limited', '9,876'],
+      ['Customer tickets 2025', 'Dataset', 'Snowflake', 'D. Iyer', 'Deployed', 'Minimal', '—'],
+      ['Finance tools gateway', 'MCP server', 'Self-hosted', 'R. Ortiz', 'Intake', 'Unclassified', '—'],
+      ['Churn forecaster', 'Model', 'Vertex AI', 'P. Novak', 'Deployed', 'Limited', '3,420'],
+      ['Legacy FAQ bot', 'Agent', 'Azure AI', 'Unassigned', 'Retiring', 'Minimal', '14']
+    ].map(([name, type, platform, owner, stage, risk, actions]) => ({ name: name.replace('&amp;', '&'), type, platform, owner, stage, risk, actions, href: name === 'Travel and expense agent' ? 'AgentOverview.dc.html' : '#' }));
+    const stageC = { Deployed: '#067647', Testing: '#1D4ED8', Assessment: '#B54708', Intake: '#6B7280', Retiring: '#9CA3AF' };
+    const riskC = { High: '#B42318', Limited: '#B54708', Minimal: '#2B3445', Unclassified: '#4B5565' };
+    const map = { 'All': null, 'Agents': 'Agent', 'Models': 'Model', 'Prompts': 'Prompt', 'Datasets': 'Dataset', 'MCP servers': 'MCP server' };
+    const counts = { 'All': '1,284', 'Agents': '412', 'Models': '318', 'Prompts': '297', 'Datasets': '196', 'MCP servers': '61' };
+    const tab = this.state.tab;
+    const tabs = Object.keys(map).map((k) => ({
+      label: k + ' (' + counts[k] + ')', selected: k === tab ? 'true' : 'false',
+      bg: k === tab ? '#0E1726' : '#FFFFFF', fg: k === tab ? '#FFFFFF' : '#0E1726', border: k === tab ? '#0E1726' : '#E3E1DC',
+      pick: () => this.setState({ tab: k })
+    }));
+    const rows = all.filter((r) => !map[tab] || r.type === map[tab]).map((r) => ({ ...r, stageColor: stageC[r.stage], riskColor: riskC[r.risk] }));
+    return { tabs, rows, count: rows.length };
+  }
+}
+</script>
+</body>
+</html>

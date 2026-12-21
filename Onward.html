@@ -324,6 +324,18 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
     </figure>
   </section>
   </sc-if>
+  <sc-for list="{{ c.protoTop }}" as="b" hint-placeholder-count="0">
+  <section data-screen-label="Prototype Link" style="padding:0 0 clamp(48px,7vw,88px)">
+    <a href="{{ b.url }}" target="_blank" rel="noopener" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;padding:clamp(24px,4vw,40px);border-radius:32px;color:var(--fg);background:rgba(var(--glass),calc(0.08*var(--ga)));backdrop-filter:blur(30px) saturate(180%);border:1px solid rgba(var(--ink),0.16);box-shadow:inset 0 1px 0 rgba(var(--hl),0.26),0 30px 80px rgba(0,0,0,calc(0.32*var(--sa)));transition:transform .3s" style-hover="transform:translateY(-4px);opacity:1">
+      <div style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:8px">
+        <span style="font-family:'Geist Mono',ui-monospace,Menlo,Consolas,monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(var(--ink),0.55)">{{ b.k }}</span>
+        <span style="font-size:clamp(24px,2.8vw,34px);font-weight:600;letter-spacing:-0.03em;line-height:1.15;text-wrap:balance">{{ b.title }}</span>
+        <span style="font-size:15px;color:rgba(var(--ink),0.65)">{{ b.text }}</span>
+      </div>
+      <span style="display:flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--btn);color:var(--btnfg);font-size:15px;font-weight:600">{{ b.label }}</span>
+    </a>
+  </section>
+  </sc-for>
 
   <section data-screen-label="TLDR" style="padding:0 0 clamp(56px,8vw,96px)">
     <div style="padding:clamp(24px,4vw,40px);border-radius:32px;background:rgba(var(--glass),calc(0.07*var(--ga)));backdrop-filter:blur(32px) saturate(180%);border:1px solid rgba(var(--ink),0.16);box-shadow:inset 0 1px 0 rgba(var(--hl),0.28),0 30px 80px rgba(0,0,0,calc(0.35*var(--sa)));display:flex;flex-direction:column">
@@ -1484,6 +1496,7 @@ class Component extends DCLogic {
     const isImgB = x => x && (x.isReel || x.isStyles || x.isImgsTall || x.isImgs1 || x.isImgsGrid || x.isImgBare || x.isSlots || x.isImgs4 || x.isImgs2);
     blocks.forEach((x, i) => { x.pull = i > 0 && x.tight && blocks[i - 1].tight ? 'calc(-0.5 * clamp(56px,8vw,96px))' : i > 0 && isImgB(x) && isImgB(blocks[i - 1]) ? 'calc(16px - clamp(56px,8vw,96px))' : '0px'; });
     const c = { ...c0, blocks, roleItems: (c0.role || []).map((name, i) => ({ name, sep: i > 0 })) };
+    c.protoTop = (c.blocks || []).filter(b => b && b.isLink && /suribbles\.github\.io\/explorations\/[^.]+\/?$/.test(b.url || '')).slice(0, 1);
     const lbi = this.state.lb, cur = lbi != null ? gallery[lbi] : null;
     const lbVals = {
       lbOpen: !!cur, lbProject: c0.project, lbHeader: c0.title,

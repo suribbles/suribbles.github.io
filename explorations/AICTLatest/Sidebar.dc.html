@@ -17,10 +17,10 @@ body{margin:0}
 
 <div style="display: flex; flex-direction: {{headDir}}; align-items: center; justify-content: {{headJustify}}; gap: 10px; padding: 2px 2px 18px">
 <sc-if value="{{expanded}}" hint-placeholder-val="{{ true }}">
-<img src="images/alectri-logo.png" alt="Alectri" style="height: 30px; width: auto; margin-left: 8px">
+<a href="index.html" title="All screens" aria-label="Alectri: go to all screens" style="display: flex; align-items: center; color: inherit; text-decoration: none"><img src="images/alectri-logo.png" alt="" style="height: 30px; width: auto; margin-left: 8px"></a>
 </sc-if>
 <sc-if value="{{collapsedV}}" hint-placeholder-val="{{ false }}">
-<img src="images/alectri-mark.png" alt="Alectri" style="height: 34px; width: auto">
+<a href="index.html" title="All screens" aria-label="Alectri: go to all screens" style="display: flex; align-items: center; color: inherit; text-decoration: none"><img src="images/alectri-mark.png" alt="" style="height: 34px; width: auto"></a>
 </sc-if>
 <button type="button" onClick="{{toggle}}" aria-label="{{toggleLabel}}" aria-expanded="{{expandedAttr}}" style="width: 44px; height: 44px; flex: none; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 12px; background: #EDECE9; color: #111827; cursor: pointer">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3"></rect><path d="M9.5 4.5 V19.5"></path><path d="{{toggleArrow}}"></path></svg>

@@ -16,10 +16,7 @@
     ['MHome', 'Mobile · Home'],
     ['MAlert', 'Mobile · Alert'],
     ['MScout', 'Mobile · Fix it'],
-    ['MDone', 'Mobile · Done'],
-    ['V1Main', 'v1 · Home'],
-    ['V1Inventory', 'v1 · AI asset inventory'],
-    ['V1Security', 'v1 · Security and access']
+    ['MDone', 'Mobile · Done']
   ];
   var file = decodeURIComponent(location.pathname.split('/').pop() || '');
   var name = file.replace(/\.dc\.html$/, '');

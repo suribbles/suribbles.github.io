@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>About me</title>
+<script src="./support.js"></script>
+<script src="assets/assistant.js"></script>
+<link rel="stylesheet" href="assets/store.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#007185}a:hover{color:#C7511F}
+.hv{position:relative}
+.hvt{all:unset;cursor:help;display:inline-flex;align-items:center;gap:8px;font:inherit;color:#0F1111;border-bottom:2px dotted #007185;padding-bottom:2px}
+.hvt:focus-visible{outline:3px solid #007185;outline-offset:3px;border-radius:4px}
+.hvp{position:absolute;left:0;bottom:calc(100% + 6px);width:min(380px,100%);background:#fff;border:1px solid #D5D9D9;border-radius:10px;box-shadow:0 14px 34px rgba(15,17,17,.22);padding:10px;z-index:5;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s;pointer-events:none}
+.hvp img{width:100%;display:block}
+.hv:hover .hvp,.hv:focus-within .hvp{opacity:1;visibility:visible;transform:none}
+@media (prefers-reduced-motion: reduce){.hvp{transition:none}}
+
+.msg.hello b{font-size:16px;color:#0E2F56}
+.msg.hello .ps{color:#565959;font-style:italic}
+.bot{display:flex;flex-direction:column;gap:6px;align-self:start;max-width:92%}
+.bot .msg{max-width:100%}
+.bcard{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1px solid #D5D9D9;border-radius:8px;padding:9px 12px;font-weight:700;color:#007185;text-decoration:none;font-size:14px}
+.bcard:hover{border-color:#007185;color:#C7511F}
+.bcard b{font-weight:400;color:#0F1111;white-space:nowrap}
+#askTop{cursor:pointer}
+</style>
+</helmet>
+<div style="font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif; color: #0F1111; background: #EAEDED; position: relative; min-height: 2713px">
+<header id="top">
+ <div class="bar">
+  <a class="logo" href="Main.dc.html" aria-label="surix portfolio, home"><img src="img/logo-surix-2.png" alt="surix portfolio" style="height: 34px; width: 132px; display: block"></a>
+  <p class="loc"><small>Delivering to:</small>Interview Panel at Amazon</p>
+  <form id="search" role="search"><label class="sr" for="q">Search case studies</label><input id="q" type="search" autocomplete="off" placeholder="Search case studies, skills, roles"><button aria-label="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F1111" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></button><div id="sugg" hidden=""></div></form>
+  <div class="who"><button id="acct"><img id="me" alt="" src="img/profile-main.webp"><span><small>Hello, visitor</small>Suri’s Account &amp; Lists</span></button>
+   <nav id="menu" hidden=""><a href="Resume.dc.html">Your orders (my career)</a><a href="About.dc.html">About the maker</a><a href="Recommendations.dc.html">What colleagues say</a><a href="Shortlist.dc.html">Your shortlist</a><a href="Contact.dc.html">Contact desk</a></nav></div>
+  <a class="hl" href="Resume.dc.html"><small>Career</small>&amp; Orders</a>
+  <a class="bag" href="Shortlist.dc.html" aria-label="Shortlist"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><path d="M3 4h2l2.4 11h11l2-8H6.2"></path><circle cx="9" cy="19" r="1.5"></circle><circle cx="17" cy="19" r="1.5"></circle></svg><b id="count">4</b><span>Shortlist</span></a>
+ </div>
+ <nav class="aisles scroll" aria-label="Sections"><a href="Shop.dc.html"><b>All</b></a><a href="Shop.dc.html">Case studies</a><a href="About.dc.html" class="on">About me</a><a href="Resume.dc.html">Resume</a><a href="Recommendations.dc.html">Recommendations</a><a href="Contact.dc.html">Contact</a><button type="button" id="askTop" onClick="{{ openBuddy }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FEBD69" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path></svg>Portfolio Assistant</button></nav>
+</header>
+<main id="main-start"><section class="wrap"><div class="ab" style="background-color: #FAFAFA"><img src="img/about-me-v3.webp" alt="Suri, half photograph and half sketch of his world"><div><h1>Meet the maker</h1><p>Every career story needs a plot twist. Mine happened at IIT Bombay.</p><p>I arrived there as an engineer, as any good small-town kid was expected to. Back then, Engineering and Medicine were the only two “real” careers, and my love for sketching was always considered as a hobby. Then I found out the campus had a Design school. Plot twist accepted. I switched lanes and have happily stayed there since.</p><p>That was 2008. Since then I’ve designed at HP, Microsoft, ADP and ServiceNow, moved between Mumbai and Hyderabad, and filled more sketchbooks than I can count.</p><p>Outside of work, I sketch, teach, and talk to anyone who will listen about why investing in design at the right time, pays for itself. Home is its own creative studio: my wife is a chef, and our 10-year-old son and 5-year-old daughter make sure no idea goes unquestioned.</p><p>These days AI has me as excited as a kid with a new box of crayons. I’m looking for roles where I can bridge design and technology, using the latest AI tools to build things that are smart and feel human.</p><p><b>The small-town kid with the sketchbook is still here. He just has better tools now.</b></p></div></div></section>
+<section class="say"><div class="wrap"><h2>What I bring</h2><div class="g3" style="margin-top:20px"><div><h3>Design Leader</h3><p>I build teams that think boldly, learn continuously, and move forward together.</p></div><div><h3>UX Strategist</h3><p>I put Design at the decision-making table, turning user insight and design thinking into strategic influence.</p></div><div><h3>Agentic UX</h3><p>I combine design expertise with AI to reinvent how teams work, accelerating the journey from insight to impact.</p></div></div></div></section>
+<section class="wrap"><div class="g3"><div class="hv"><h3 style="margin: 0 0 6px"><button type="button" class="hvt" aria-describedby="tip-doodle-systems">Systems and strategy<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#007185" stroke-width="2" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></h3><span class="hvp" id="tip-doodle-systems" role="tooltip"><img src="img/doodle-systems.webp" alt="Sketchnote: Systems and strategy"></span><p>Product conceptual models. Enterprise UX strategy. Information architecture for data-dense products. Design systems at scale.</p></div><div class="hv"><h3 style="margin: 0 0 6px"><button type="button" class="hvt" aria-describedby="tip-doodle-ai">AI experience<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#007185" stroke-width="2" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></h3><span class="hvp" id="tip-doodle-ai" role="tooltip"><img src="img/doodle-ai.webp" alt="Sketchnote: AI experience"></span><p>Agentic UX. Human-AI trust, transparency and governance. AI-accelerated design workflows. Prototyping with real and synthetic data.</p></div><div class="hv"><h3 style="margin: 0 0 6px"><button type="button" class="hvt" aria-describedby="tip-doodle-influence">Influence<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#007185" stroke-width="2" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></h3><span class="hvp" id="tip-doodle-influence" role="tooltip"><img src="img/doodle-influence.webp" alt="Sketchnote: Influence"></span><p>Executive storytelling. Cross-functional workshop facilitation. Mentoring and critique. Customer-facing presentation.</p></div></div></section>
+<section class="wrap"><h2>How I design with AI</h2><div class="g3" style="margin-top:20px"><div><img src="img/ai-01.webp" alt="Sketch: Research synthesis"><h3 style="margin:12px 0 4px">Research synthesis</h3><p>I use AI to cluster hundreds of interview transcripts into themes in minutes, then apply human judgement to validate, merge and name them.</p></div><div><img src="img/ai-02.webp" alt="Sketch: Production-real prototypes"><h3 style="margin:12px 0 4px">Production-real prototypes</h3><p>I generate complex, realistic synthetic data so usability tests reveal real density and edge-case problems, not lorem-ipsum illusions.</p></div><div><img src="img/ai-03.webp" alt="Sketch: Specs that ship"><h3 style="margin:12px 0 4px">Specs that ship</h3><p>I build AI tooling that turns design-system specs into component logic, as I did in Project Gestalt, closing the gap between design intent and what ships.</p></div></div></section>
+<section class="wrap"><h2>My world on one page</h2><div style="max-width:760px;margin-top:18px"><figure><button data-zoom="img/hero-sketch-v4.webp"><img src="img/hero-sketch-v4.webp" alt="Sketchnote portrait: 18 years of UX, from 2008 to 2026"></button></figure></div></section></main>
+<footer>
+ <a class="totop" href="#top" onClick="{{ toTop }}">Back to top</a>
+ <div class="wrap foot"><div><h2>Let’s build something good together.</h2><p>Open to Senior UX roles in AI and enterprise products.</p></div><div><h3>Get in touch</h3><p><a href="mailto:surendra.manekar@gmail.com">surendra.manekar@gmail.com</a><br><a href="tel:+917032904279">+91 70329 04279</a></p></div><div><h3>Follow</h3><p><a target="_blank" rel="noopener" href="https://linkedin.com/in/suribbles">LinkedIn</a><br><a target="_blank" rel="noopener" href="https://x.com/suribbles">X</a><br><a target="_blank" rel="noopener" href="https://instagram.com/suribbles">Instagram</a></p></div><div><h3>Browse</h3><p><a href="Shop.dc.html">Case studies</a><br><a href="About.dc.html">About me</a><br><a href="Resume.dc.html">Resume</a></p></div></div>
+ <p class="wrap fine">© 2026 Suri Manekar. A portfolio dressed as an online store. Nothing here is for sale, except the designer’s time.</p>
+</footer>
+<sc-if value="{{ fabShow }}" hint-placeholder-val="{{ true }}"><button type="button" id="fab" aria-label="Open the Portfolio Assistant" onClick="{{ openBuddy }}"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="30" fill="#0E2F56"></circle><path d="M30 13l4.2 12.3L46.5 30l-12.3 4.7L30 47l-4.2-12.3L13.5 30l12.3-4.7z" fill="#FEBD69"></path></svg></button></sc-if><sc-if value="{{ buddyOpen }}" hint-placeholder-val="{{ false }}"><aside id="buddy" aria-label="Portfolio Assistant"><div class="bh"><span id="bface"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="30" fill="#0E2F56"></circle><path d="M30 13l4.2 12.3L46.5 30l-12.3 4.7L30 47l-4.2-12.3L13.5 30l12.3-4.7z" fill="#FEBD69"></path></svg></span><div><h2>Portfolio Assistant</h2><p id="bmode">Knows every case study in the store</p></div><button type="button" id="bx" aria-label="Close the Portfolio Assistant" onClick="{{ closeBuddy }}">✕</button></div><div id="log" aria-live="polite" ref="{{ logRef }}"><p class="msg hello"><b>Hello, Amazon Interview Panel!</b><br>Welcome aboard. I’m Suri’s little AI sidekick, here to make your experience a little more interesting.<br>How can I help you today? Ask me anything about Suri’s work, projects, or creative adventures.<br><span class="ps">P.S. I’m happy to answer, but the real intelligence behind all this is available for hire! :)</span></p><sc-for list="{{ bMsgs }}" as="m" hint-placeholder-count="0"><sc-if value="{{ m.u }}" hint-placeholder-val="{{ false }}"><p class="msg u">{{ m.t }}</p></sc-if><sc-if value="{{ m.bot }}" hint-placeholder-val="{{ false }}"><div class="bot"><p class="msg">{{ m.t }}</p><sc-for list="{{ m.cards }}" as="c" hint-placeholder-count="0"><a class="bcard" href="{{ c.href }}"><span>{{ c.name }}</span><b aria-hidden="true">View ›</b></a></sc-for><sc-if value="{{ m.inLink }}" hint-placeholder-val="{{ false }}"><a class="bcard" href="{{ m.link.href }}"><span>{{ m.link.label }}</span><b aria-hidden="true">›</b></a></sc-if><sc-if value="{{ m.extLink }}" hint-placeholder-val="{{ false }}"><a class="bcard" target="_blank" rel="noopener" href="{{ m.link.href }}"><span>{{ m.link.label }}</span><b aria-hidden="true">↗</b></a></sc-if></div></sc-if></sc-for></div><div id="chips" class="scroll"><sc-for list="{{ chips }}" as="c" hint-placeholder-count="4"><button type="button" onClick="{{ c.go }}">{{ c.t }}</button></sc-for></div><form id="ask" onSubmit="{{ onAsk }}"><input id="bq" autocomplete="off" placeholder="Ask about Suri’s work" aria-label="Message the Portfolio Assistant" value="{{ bQ }}" onChange="{{ onBQ }}"><button type="submit">Send</button></form></aside></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2713}}'>
+class Component extends DCLogic {
+
+logRef = React.createRef();
+componentDidUpdate() { const l = this.logRef.current; if (l) l.scrollTop = l.scrollHeight; }
+buddyVals() {
+const st = this.state || {};
+const open = st.bOpen ?? false;
+const msgs = st.bMsgs || [];
+const q = st.bQ || '';
+const send = (t) => {
+t = String(t || '').trim(); if (!t || this.bBusy) return;
+const base = [...msgs, { u: true, bot: false, t: t }];
+const idx = base.length;
+const hist = msgs.filter((m) => m.t).map((m) => ({ role: m.u ? 'user' : 'assistant', content: m.t }));
+this.bBusy = true;
+this.setState({ bOpen: true, bQ: '', bMsgs: [...base, { u: false, bot: true, t: 'Looking through the shelves…', cards: [], inLink: false, extLink: false, link: {} }] });
+const upd = (patch) => this.setState((s) => { const a = [...(s.bMsgs || [])]; a[idx] = { ...a[idx], ...patch }; return { bMsgs: a }; });
+const A = window.SuriAssistant;
+if (!A) { upd({ t: 'I’m still waking up. Please ask again in a moment.' }); this.bBusy = false; return; }
+A.ask(t, hist, (txt) => upd({ t: txt })).then((r) => {
+const l = r.link || null;
+upd({ t: r.text, cards: r.cards || [], link: l || {}, inLink: !!(l && !l.ext), extLink: !!(l && l.ext) });
+this.bBusy = false;
+}).catch(() => { upd({ t: 'Sorry, something went wrong. Please try asking again.' }); this.bBusy = false; });
+};
+const chipText = ['Pick work for an AI role', 'I only have 5 minutes', 'Which work shipped?', 'How do I reach Suri?'];
+return { toTop: (e) => { if (e && e.preventDefault) e.preventDefault(); let el = document.getElementById('top'); while (el) { if (el.scrollTop > 0) { try { el.scrollTo({ top: 0, behavior: 'smooth' }); } catch (x) { el.scrollTop = 0; } } el = el.parentElement; } try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (x) { window.scrollTo(0, 0); } }, buddyOpen: open, fabShow: !open, openBuddy: () => this.setState({ bOpen: true }), closeBuddy: () => this.setState({ bOpen: false }), bMsgs: msgs, bQ: q, logRef: this.logRef, onBQ: (e) => this.setState({ bQ: e.target.value }), onAsk: (e) => { e.preventDefault(); send(q); }, chips: chipText.map((c) => ({ t: c, go: () => send(c) })) };
+}
+renderVals() { return this.buddyVals(); }
+}
+</script>
+</body>
+</html>

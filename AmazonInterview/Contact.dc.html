@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Contact desk</title>
+<script src="./support.js"></script>
+<script src="assets/assistant.js"></script>
+<link rel="stylesheet" href="assets/store.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#007185}a:hover{color:#C7511F}
+
+.msg.hello b{font-size:16px;color:#0E2F56}
+.msg.hello .ps{color:#565959;font-style:italic}
+.bot{display:flex;flex-direction:column;gap:6px;align-self:start;max-width:92%}
+.bot .msg{max-width:100%}
+.bcard{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1px solid #D5D9D9;border-radius:8px;padding:9px 12px;font-weight:700;color:#007185;text-decoration:none;font-size:14px}
+.bcard:hover{border-color:#007185;color:#C7511F}
+.bcard b{font-weight:400;color:#0F1111;white-space:nowrap}
+#askTop{cursor:pointer}
+</style>
+</helmet>
+<div style="font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif; color: #0F1111; background: #EAEDED; position: relative; min-height: 1108px">
+<header id="top">
+ <div class="bar">
+  <a class="logo" href="Main.dc.html" aria-label="surix portfolio, home"><img src="img/logo-surix-2.png" alt="surix portfolio" style="height: 34px; width: 132px; display: block"></a>
+  <p class="loc"><small>Delivering to:</small>Interview Panel at Amazon</p>
+  <form id="search" role="search"><label class="sr" for="q">Search case studies</label><input id="q" type="search" autocomplete="off" placeholder="Search case studies, skills, roles"><button aria-label="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F1111" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></button><div id="sugg" hidden=""></div></form>
+  <div class="who"><button id="acct"><img id="me" alt="" src="img/profile-main.webp"><span><small>Hello, visitor</small>Suri’s Account &amp; Lists</span></button>
+   <nav id="menu" hidden=""><a href="Resume.dc.html">Your orders (my career)</a><a href="About.dc.html">About the maker</a><a href="Recommendations.dc.html">What colleagues say</a><a href="Shortlist.dc.html">Your shortlist</a><a href="Contact.dc.html">Contact desk</a></nav></div>
+  <a class="hl" href="Resume.dc.html"><small>Career</small>&amp; Orders</a>
+  <a class="bag" href="Shortlist.dc.html" aria-label="Shortlist"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><path d="M3 4h2l2.4 11h11l2-8H6.2"></path><circle cx="9" cy="19" r="1.5"></circle><circle cx="17" cy="19" r="1.5"></circle></svg><b id="count">4</b><span>Shortlist</span></a>
+ </div>
+ <nav class="aisles scroll" aria-label="Sections"><a href="Shop.dc.html"><b>All</b></a><a href="Shop.dc.html">Case studies</a><a href="About.dc.html">About me</a><a href="Resume.dc.html">Resume</a><a href="Recommendations.dc.html">Recommendations</a><a href="Contact.dc.html" class="on">Contact</a><button type="button" id="askTop" onClick="{{ openBuddy }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FEBD69" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path></svg>Portfolio Assistant</button></nav>
+</header>
+<main id="main-start"><section class="wrap"><h1>Contact desk</h1><p style="margin-top:10px;max-width:60ch">Have a hard problem in AI or enterprise UX? Let’s talk. I’m open to Senior UX roles, and lead design for AI products.</p><div class="desk"><a target="_blank" rel="noopener" href="mailto:surendra.manekar@gmail.com">Email<strong>surendra.manekar@gmail.com</strong></a><a target="_blank" rel="noopener" href="tel:+917032904279">Call me<strong>+91 70329 04279</strong></a><a target="_blank" rel="noopener" href="https://linkedin.com/in/suribbles">LinkedIn<strong>linkedin.com/in/suribbles</strong></a><a target="_blank" rel="noopener" href="https://x.com/suribbles">X<strong>x.com/suribbles</strong></a><a target="_blank" rel="noopener" href="https://instagram.com/suribbles">Instagram<strong>instagram.com/suribbles</strong></a><a target="_blank" rel="noopener" href="assets/Suri_Manekar_CV2026_AmazonBusiness.pdf">Resume<strong>Suri Manekar CV, PDF</strong></a></div><p style="margin-top:20px"><button class="btn alt" data-copy="surendra.manekar@gmail.com">Copy email address</button></p></section></main>
+<footer>
+ <a class="totop" href="#top" onClick="{{ toTop }}">Back to top</a>
+ <div class="wrap foot"><div><h2>Let’s build something good together.</h2><p>Open to Senior UX roles in AI and enterprise products.</p></div><div><h3>Get in touch</h3><p><a href="mailto:surendra.manekar@gmail.com">surendra.manekar@gmail.com</a><br><a href="tel:+917032904279">+91 70329 04279</a></p></div><div><h3>Follow</h3><p><a target="_blank" rel="noopener" href="https://linkedin.com/in/suribbles">LinkedIn</a><br><a target="_blank" rel="noopener" href="https://x.com/suribbles">X</a><br><a target="_blank" rel="noopener" href="https://instagram.com/suribbles">Instagram</a></p></div><div><h3>Browse</h3><p><a href="Shop.dc.html">Case studies</a><br><a href="About.dc.html">About me</a><br><a href="Resume.dc.html">Resume</a></p></div></div>
+ <p class="wrap fine">© 2026 Suri Manekar. A portfolio dressed as an online store. Nothing here is for sale, except the designer’s time.</p>
+</footer>
+<sc-if value="{{ fabShow }}" hint-placeholder-val="{{ true }}"><button type="button" id="fab" aria-label="Open the Portfolio Assistant" onClick="{{ openBuddy }}"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="30" fill="#0E2F56"></circle><path d="M30 13l4.2 12.3L46.5 30l-12.3 4.7L30 47l-4.2-12.3L13.5 30l12.3-4.7z" fill="#FEBD69"></path></svg></button></sc-if><sc-if value="{{ buddyOpen }}" hint-placeholder-val="{{ false }}"><aside id="buddy" aria-label="Portfolio Assistant"><div class="bh"><span id="bface"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="30" fill="#0E2F56"></circle><path d="M30 13l4.2 12.3L46.5 30l-12.3 4.7L30 47l-4.2-12.3L13.5 30l12.3-4.7z" fill="#FEBD69"></path></svg></span><div><h2>Portfolio Assistant</h2><p id="bmode">Knows every case study in the store</p></div><button type="button" id="bx" aria-label="Close the Portfolio Assistant" onClick="{{ closeBuddy }}">✕</button></div><div id="log" aria-live="polite" ref="{{ logRef }}"><p class="msg hello"><b>Hello, Amazon Interview Panel!</b><br>Welcome aboard. I’m Suri’s little AI sidekick, here to make your experience a little more interesting.<br>How can I help you today? Ask me anything about Suri’s work, projects, or creative adventures.<br><span class="ps">P.S. I’m happy to answer, but the real intelligence behind all this is available for hire! :)</span></p><sc-for list="{{ bMsgs }}" as="m" hint-placeholder-count="0"><sc-if value="{{ m.u }}" hint-placeholder-val="{{ false }}"><p class="msg u">{{ m.t }}</p></sc-if><sc-if value="{{ m.bot }}" hint-placeholder-val="{{ false }}"><div class="bot"><p class="msg">{{ m.t }}</p><sc-for list="{{ m.cards }}" as="c" hint-placeholder-count="0"><a class="bcard" href="{{ c.href }}"><span>{{ c.name }}</span><b aria-hidden="true">View ›</b></a></sc-for><sc-if value="{{ m.inLink }}" hint-placeholder-val="{{ false }}"><a class="bcard" href="{{ m.link.href }}"><span>{{ m.link.label }}</span><b aria-hidden="true">›</b></a></sc-if><sc-if value="{{ m.extLink }}" hint-placeholder-val="{{ false }}"><a class="bcard" target="_blank" rel="noopener" href="{{ m.link.href }}"><span>{{ m.link.label }}</span><b aria-hidden="true">↗</b></a></sc-if></div></sc-if></sc-for></div><div id="chips" class="scroll"><sc-for list="{{ chips }}" as="c" hint-placeholder-count="4"><button type="button" onClick="{{ c.go }}">{{ c.t }}</button></sc-for></div><form id="ask" onSubmit="{{ onAsk }}"><input id="bq" autocomplete="off" placeholder="Ask about Suri’s work" aria-label="Message the Portfolio Assistant" value="{{ bQ }}" onChange="{{ onBQ }}"><button type="submit">Send</button></form></aside></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1108}}'>
+class Component extends DCLogic {
+
+logRef = React.createRef();
+componentDidUpdate() { const l = this.logRef.current; if (l) l.scrollTop = l.scrollHeight; }
+buddyVals() {
+const st = this.state || {};
+const open = st.bOpen ?? false;
+const msgs = st.bMsgs || [];
+const q = st.bQ || '';
+const send = (t) => {
+t = String(t || '').trim(); if (!t || this.bBusy) return;
+const base = [...msgs, { u: true, bot: false, t: t }];
+const idx = base.length;
+const hist = msgs.filter((m) => m.t).map((m) => ({ role: m.u ? 'user' : 'assistant', content: m.t }));
+this.bBusy = true;
+this.setState({ bOpen: true, bQ: '', bMsgs: [...base, { u: false, bot: true, t: 'Looking through the shelves…', cards: [], inLink: false, extLink: false, link: {} }] });
+const upd = (patch) => this.setState((s) => { const a = [...(s.bMsgs || [])]; a[idx] = { ...a[idx], ...patch }; return { bMsgs: a }; });
+const A = window.SuriAssistant;
+if (!A) { upd({ t: 'I’m still waking up. Please ask again in a moment.' }); this.bBusy = false; return; }
+A.ask(t, hist, (txt) => upd({ t: txt })).then((r) => {
+const l = r.link || null;
+upd({ t: r.text, cards: r.cards || [], link: l || {}, inLink: !!(l && !l.ext), extLink: !!(l && l.ext) });
+this.bBusy = false;
+}).catch(() => { upd({ t: 'Sorry, something went wrong. Please try asking again.' }); this.bBusy = false; });
+};
+const chipText = ['Pick work for an AI role', 'I only have 5 minutes', 'Which work shipped?', 'How do I reach Suri?'];
+return { toTop: (e) => { if (e && e.preventDefault) e.preventDefault(); let el = document.getElementById('top'); while (el) { if (el.scrollTop > 0) { try { el.scrollTo({ top: 0, behavior: 'smooth' }); } catch (x) { el.scrollTop = 0; } } el = el.parentElement; } try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (x) { window.scrollTo(0, 0); } }, buddyOpen: open, fabShow: !open, openBuddy: () => this.setState({ bOpen: true }), closeBuddy: () => this.setState({ bOpen: false }), bMsgs: msgs, bQ: q, logRef: this.logRef, onBQ: (e) => this.setState({ bQ: e.target.value }), onAsk: (e) => { e.preventDefault(); send(q); }, chips: chipText.map((c) => ({ t: c, go: () => send(c) })) };
+}
+renderVals() { return this.buddyVals(); }
+}
+</script>
+</body>
+</html>

@@ -7,6 +7,7 @@
 <link rel="apple-touch-icon" href="assets/favicon-black.png">
 <title>About me</title>
 <script src="./support.js"></script>
+<script src="assets/search.js"></script>
 <script src="assets/assistant.js"></script>
 <link rel="stylesheet" href="assets/store.css">
 </head>
@@ -32,6 +33,16 @@ a{color:#007185}a:hover{color:#C7511F}
 .bcard:hover{border-color:#007185;color:#C7511F}
 .bcard b{font-weight:400;color:#0F1111;white-space:nowrap}
 #askTop{cursor:pointer}
+
+#sugg{max-height:min(70vh,560px);overflow-y:auto;padding:4px 0 8px}
+#sugg .sg{margin:0;padding:12px 14px 4px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#565959;border-top:1px solid #EAEDED}
+#sugg .sg:first-child{border-top:0}
+#sugg a{padding:8px 14px}
+#sugg .sl{display:flex;flex-direction:column;line-height:1.3}
+#sugg .sl b{font-weight:700;color:#007185}
+#sugg a:hover .sl b{color:#C7511F}
+#sugg .sl small{font-size:13px;color:#565959}
+#sugg .sn{margin:0;padding:14px;color:#565959;font-size:14px}
 </style>
 </helmet>
 <div style="font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif; color: #0F1111; background: #EAEDED; position: relative; min-height: 2713px">
@@ -39,7 +50,7 @@ a{color:#007185}a:hover{color:#C7511F}
  <div class="bar">
   <a class="logo" href="Main.dc.html" aria-label="surix portfolio, home"><img src="img/logo-surix-2.png" alt="surix portfolio" style="height: 34px; width: 132px; display: block"></a>
   <p class="loc"><small>Delivering to:</small>Interview Panel at Amazon</p>
-  <form id="search" role="search"><label class="sr" for="q">Search case studies</label><input id="q" type="search" autocomplete="off" placeholder="Search case studies, skills, roles"><button aria-label="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F1111" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></button><div id="sugg" hidden=""></div></form>
+  <form id="search" role="search" onSubmit="{{ onSSubmit }}"><label class="sr" for="q">Search case studies</label><input id="q" type="search" autocomplete="off" placeholder="Search case studies, skills, companies" aria-autocomplete="list" aria-controls="sugg" value="{{ sQ }}" onChange="{{ onSQ }}" onFocus="{{ onSFocus }}" onBlur="{{ onSBlur }}" onKeyDown="{{ onSKey }}"><button aria-label="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F1111" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></button><sc-if value="{{ sOpen }}" hint-placeholder-val="{{ false }}"><div id="sugg" role="region" aria-label="Search results"><sc-for list="{{ sGroups }}" as="g" hint-placeholder-count="0"><p class="sg">{{ g.title }}</p><sc-for list="{{ g.items }}" as="it" hint-placeholder-count="0"><a href="{{ it.href }}" onMouseDown="{{ it.keep }}"><span class="sl"><b>{{ it.label }}</b><small>{{ it.sub }}</small></span></a></sc-for></sc-for><sc-if value="{{ sEmpty }}" hint-placeholder-val="{{ false }}"><p class="sn">No matches for “{{ sQ }}”. Try a skill, a company or a product name.</p></sc-if></div></sc-if></form>
   <div class="who"><button id="acct"><img id="me" alt="" src="img/profile-main.webp"><span><small>Hello, visitor</small>Suri’s Account &amp; Lists</span></button>
    <nav id="menu" hidden=""><a href="Resume.dc.html">Your orders (my career)</a><a href="About.dc.html">About the maker</a><a href="Recommendations.dc.html">What colleagues say</a><a href="Shortlist.dc.html">Your shortlist</a><a href="Contact.dc.html">Contact desk</a></nav></div>
   <a class="hl" href="Resume.dc.html"><small>Career</small>&amp; Orders</a>
@@ -70,6 +81,10 @@ const st = this.state || {};
 const open = st.bOpen ?? false;
 const msgs = st.bMsgs || [];
 const q = st.bQ || '';
+const sq = st.sQ || '';
+const sres = (sq.trim().length > 1 && window.SuriSearch) ? window.SuriSearch.search(sq) : [];
+const keep = () => { this.sKeep = true; };
+
 const send = (t) => {
 t = String(t || '').trim(); if (!t || this.bBusy) return;
 const base = [...msgs, { u: true, bot: false, t: t }];
@@ -87,7 +102,7 @@ this.bBusy = false;
 }).catch(() => { upd({ t: 'Sorry, something went wrong. Please try asking again.' }); this.bBusy = false; });
 };
 const chipText = ['Pick work for an AI role', 'I only have 5 minutes', 'Which work shipped?', 'How do I reach Suri?'];
-return { toTop: (e) => { if (e && e.preventDefault) e.preventDefault(); let el = document.getElementById('top'); while (el) { if (el.scrollTop > 0) { try { el.scrollTo({ top: 0, behavior: 'smooth' }); } catch (x) { el.scrollTop = 0; } } el = el.parentElement; } try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (x) { window.scrollTo(0, 0); } }, buddyOpen: open, fabShow: !open, openBuddy: () => this.setState({ bOpen: true }), closeBuddy: () => this.setState({ bOpen: false }), bMsgs: msgs, bQ: q, logRef: this.logRef, onBQ: (e) => this.setState({ bQ: e.target.value }), onAsk: (e) => { e.preventDefault(); send(q); }, chips: chipText.map((c) => ({ t: c, go: () => send(c) })) };
+return { sQ: sq, sOpen: !!st.sFocus && sq.trim().length > 1, sEmpty: sq.trim().length > 1 && sres.length === 0, sGroups: sres.map((g) => ({ title: g.title, items: g.items.map((it) => ({ label: it.label, sub: it.sub, href: it.href, keep: keep })) })), onSQ: (e) => this.setState({ sQ: e.target.value, sFocus: true }), onSFocus: () => this.setState({ sFocus: true }), onSBlur: () => { setTimeout(() => { if (!this.sKeep) this.setState({ sFocus: false }); this.sKeep = false; }, 200); }, onSKey: (e) => { if (e.key === 'Escape') this.setState({ sFocus: false }); else if (e.key === 'Enter') { e.preventDefault(); } }, onSSubmit: (e) => { e.preventDefault(); this.setState({ sFocus: true }); }, toTop: (e) => { if (e && e.preventDefault) e.preventDefault(); let el = document.getElementById('top'); while (el) { if (el.scrollTop > 0) { try { el.scrollTo({ top: 0, behavior: 'smooth' }); } catch (x) { el.scrollTop = 0; } } el = el.parentElement; } try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (x) { window.scrollTo(0, 0); } }, buddyOpen: open, fabShow: !open, openBuddy: () => this.setState({ bOpen: true }), closeBuddy: () => this.setState({ bOpen: false }), bMsgs: msgs, bQ: q, logRef: this.logRef, onBQ: (e) => this.setState({ bQ: e.target.value }), onAsk: (e) => { e.preventDefault(); send(q); }, chips: chipText.map((c) => ({ t: c, go: () => send(c) })) };
 }
 renderVals() { return this.buddyVals(); }
 }

@@ -323,6 +323,19 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   </section>
   </sc-if>
 
+  <sc-for list="{{ c.figma }}" as="b" hint-placeholder-count="0">
+  <section data-screen-label="Figma Link" style="margin-top:calc(-1*clamp(24px,4vw,56px));padding:0 0 clamp(56px,8vw,96px)">
+    <a href="{{ b.url }}" target="_blank" rel="noopener" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;padding:clamp(24px,4vw,40px);border-radius:32px;color:var(--fg);background:rgba(var(--glass),calc(0.08*var(--ga)));backdrop-filter:blur(30px) saturate(180%);border:1px solid rgba(var(--ink),0.16);box-shadow:inset 0 1px 0 rgba(var(--hl),0.26),0 30px 80px rgba(0,0,0,calc(0.32*var(--sa)));transition:transform .3s" style-hover="transform:translateY(-4px);opacity:1">
+      <div style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:8px">
+        <span style="font-family:'Geist Mono',ui-monospace,Menlo,Consolas,monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(var(--ink),0.55)">{{ b.k }}</span>
+        <span style="font-size:clamp(24px,2.8vw,34px);font-weight:600;letter-spacing:-0.03em;line-height:1.15;text-wrap:balance">{{ b.title }}</span>
+        <span style="font-size:15px;color:rgba(var(--ink),0.65)">{{ b.text }}</span>
+      </div>
+      <span style="display:flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--btn);color:var(--btnfg);font-size:15px;font-weight:600">{{ b.label }}</span>
+    </a>
+  </section>
+  </sc-for>
+
   <section data-screen-label="Case Body" style="padding:0 0 120px;display:flex;flex-direction:column;gap:clamp(56px,8vw,96px)">
     <sc-for list="{{ c.blocks }}" as="b" hint-placeholder-count="4">
       <div style="display:flex;flex-direction:column;margin-top:{{ b.pull }}">
@@ -675,6 +688,16 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
     </div>
 
     </sc-if>
+    <sc-for list="{{ c.figma }}" as="b" hint-placeholder-count="0">
+    <a href="{{ b.url }}" target="_blank" rel="noopener" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;padding:clamp(24px,4vw,40px);border-radius:32px;color:var(--fg);background:rgba(var(--glass),calc(0.08*var(--ga)));backdrop-filter:blur(30px) saturate(180%);border:1px solid rgba(var(--ink),0.16);box-shadow:inset 0 1px 0 rgba(var(--hl),0.26),0 30px 80px rgba(0,0,0,calc(0.32*var(--sa)));transition:transform .3s" style-hover="transform:translateY(-4px);opacity:1">
+      <div style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:8px">
+        <span style="font-family:'Geist Mono',ui-monospace,Menlo,Consolas,monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(var(--ink),0.55)">{{ b.k }}</span>
+        <span style="font-size:clamp(24px,2.8vw,34px);font-weight:600;letter-spacing:-0.03em;line-height:1.15;text-wrap:balance">{{ b.title }}</span>
+        <span style="font-size:15px;color:rgba(var(--ink),0.65)">{{ b.text }}</span>
+      </div>
+      <span style="display:flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--btn);color:var(--btnfg);font-size:15px;font-weight:600">{{ b.label }}</span>
+    </a>
+    </sc-for>
     <sc-if value="{{ c.showQuote }}" hint-placeholder-val="{{ true }}">
     <figure style="margin:0;padding:clamp(32px,5vw,64px);border-radius:36px;background:rgba(var(--glass),calc(0.05*var(--ga)));backdrop-filter:blur(30px) saturate(170%);border:1px solid rgba(var(--ink),0.12);box-shadow:inset 0 1px 0 rgba(var(--hl),0.2),0 30px 80px rgba(0,0,0,calc(0.3*var(--sa)));display:flex;flex-direction:column;gap:32px">
       <blockquote style="margin:0;font-size:clamp(24px,3vw,38px);line-height:1.3;letter-spacing:-0.02em;color:rgba(var(--ink),0.72);text-wrap:pretty">“{{ c.quote.pre }}<span style="color:var(--fg)">{{ c.quote.hl }}</span>{{ c.quote.post }}”</blockquote>
@@ -930,6 +953,7 @@ const CASES = {
     quote: { pre: 'Suri has been a key design force behind many of the CxO dashboards and ', hl: 'AI governance applications, including AI Control Tower (AICT)', post: ', that we have built.', name: 'Kartik Sabat', role: 'Data & Analytics Leadership, ServiceNow', img: RES(F + 'avatar-kartik-04.png') }
   },
   dct: {
+    figma: [{ k: 'Figma Prototype', title: 'Click through the Digital Control Tower.', text: 'The ServiceNow original, plus concept versions for FedEx, Singapore Airlines, Walmart and Coca-Cola.', url: 'https://www.figma.com/proto/3rs0uRJXt0E8896NFMnreb/Digital-Control-Tower-%E2%80%93-All-brand-versions?node-id=13-7702&viewport=63%2C236%2C0.44&t=aIipP5u9meAaOtam-1&scaling=scale-down-width&content-scaling=fixed&starting-point-node-id=13%3A7702&page-id=0%3A1', label: 'Open in Figma ↗' }],
     title: 'C-Suite Visibility of Workflows across Functions',
     project: 'Digital Control Tower', year: '2024',
     roleLine: 'UX Lead, EBC Enabler / Presenter',
@@ -1245,7 +1269,7 @@ class Component extends DCLogic {
     const fastLane = { href: 'AICTFastLane.html', project: 'ServiceNow AI Control Tower · Fast Lane AI Governance', roleLine: 'AI governance UX · Enterprise B2B', thumb: 'assets/thumb-aictfast.jpg', hasThumb: true, noThumb: false };
     const more = [fastLane].concat(Object.keys(CASES).filter(k => k !== key).map(k => ({ ...CASES[k], hasThumb: !CASES[k].noThumb, noThumb: !!CASES[k].noThumb, href: 'CaseStudy.html?p=' + k, slotId: 'thumb-' + k, slotPh: CASES[k].project + ' — thumbnail' })));
     const qa = c.quote && c.quote.img ? React.createElement('img', { src: c.quote.img, alt: c.quote.name, style: { width: 52, height: 52, flex: 'none', borderRadius: '50%', objectFit: 'cover', border: '1px solid rgba(var(--ink),0.25)' } }) : null;
-    return { ...lbVals, quoteAvatar: qa, ...this.respVals(), ...this.themeVals(), word: ['design', 'build', 'create'][this.state.w || 0], wmBox: this.wmBox, wmText: this.wmText, c: { hasContext: false, ...c, showTldr: !c.noTldr, showDecisions: !c.noDecisions, showQuote: !c.noQuote, quoteImgs: c.quote && c.quote.img ? [{ src: c.quote.img, alt: c.quote.name }] : [] }, more };
+    return { ...lbVals, quoteAvatar: qa, ...this.respVals(), ...this.themeVals(), word: ['design', 'build', 'create'][this.state.w || 0], wmBox: this.wmBox, wmText: this.wmText, c: { hasContext: false, figma: [], ...c, showTldr: !c.noTldr, showDecisions: !c.noDecisions, showQuote: !c.noQuote, quoteImgs: c.quote && c.quote.img ? [{ src: c.quote.img, alt: c.quote.name }] : [] }, more };
   }
 }
 </script>

@@ -107,6 +107,12 @@
 :root{--brand:oklch(0.52 0.2 260);--bg:#FAFAFA;--ink:20,20,24;--fg:#141418;--glass:255,255,255;--ga:9;--sa:0.22;--hl:255,255,255;--btn:#a9d1f9;--btnfg:#141418;--accent:#a9d1f9;--logo:brightness(0);--good:oklch(0.5 0.14 150);--ring:#FAFAFA;--navbg:rgba(255,255,255,0.82);--navbg2:rgba(255,255,255,0.96);--navdesk:rgba(var(--glass),calc(0.07*var(--ga)))}
 :root[data-theme=dark]{--brand:oklch(0.74 0.14 250);--bg:#2C2C2C;--ink:255,255,255;--fg:#FFFFFF;--glass:255,255,255;--ga:1;--sa:1;--hl:255,255,255;--btn:#a9d1f9;--btnfg:#141418;--accent:#a9d1f9;--logo:brightness(0) invert(1);--good:oklch(0.85 0.15 150);--ring:#2C2C2C;--navbg:rgba(18,18,20,0.8);--navbg2:rgba(18,18,20,0.9);--navdesk:rgba(18,18,20,0.8)}
 html{scroll-padding-top:104px}
+.totop{position:fixed;right:max(24px,env(safe-area-inset-right));bottom:calc(24px + env(safe-area-inset-bottom));z-index:90;width:52px;height:52px;padding:0;border:1px solid rgba(var(--ink),0.16);border-radius:50%;background:var(--btn);color:var(--btnfg);box-shadow:0 10px 30px rgba(0,0,0,0.22);display:grid;place-items:center;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s}
+html[data-scrolled] .totop{opacity:1;visibility:visible;transform:none}
+html[data-scrolled] .totop:hover{transform:translateY(-3px)}
+@media(max-width:760px){.totop{right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));width:48px;height:48px}}
+@media(prefers-reduced-motion:reduce){.totop{transition:none}}
+@media print{.totop{display:none}}
 html,body{margin:0;background:var(--bg);color:var(--fg);transition:background .3s,color .3s;font-family:'Geist',system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
 a{color:var(--fg);text-decoration:none}
 a:hover{color:var(--fg);opacity:.85}
@@ -851,6 +857,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   </footer>
   </div>
 </main>
+<button type="button" class="totop" onClick="{{ toTop }}" aria-label="Scroll to top" title="Scroll to top"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4M5 11l7-7 7 7"></path></svg></button>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;project&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;aict&quot;,&quot;dct&quot;,&quot;gestalt&quot;,&quot;beyond&quot;,&quot;mascot&quot;,&quot;jirahb&quot;,&quot;signoff&quot;,&quot;alectri&quot;],&quot;default&quot;:&quot;alectri&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;motion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;light&quot;,&quot;dark&quot;],&quot;default&quot;:&quot;light&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
@@ -1739,9 +1746,11 @@ class Component extends DCLogic {
   applyTheme() { document.documentElement.dataset.theme = this.state.theme; }
   respVals() {
     const mobile = !!this.state.mobile, open = !!this.state.menuOpen;
-    return { mobileNav: mobile, desktopNav: !mobile, menuOpen: open, menuClosed: !open, menuLabel: open ? 'Close menu' : 'Open menu',
+    return { toTop: this.toTop, mobileNav: mobile, desktopNav: !mobile, menuOpen: open, menuClosed: !open, menuLabel: open ? 'Close menu' : 'Open menu',
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }) };
   }
+  onScrollTop = () => { document.documentElement.toggleAttribute('data-scrolled', window.scrollY > window.innerHeight * 0.8); };
+  toTop = () => { const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; window.scrollTo({ top: 0, behavior: calm ? 'instant' : 'smooth' }); };
   onKey = (e) => {
     if (this.state.lb == null) return;
     if (e.key === 'Escape') this.setState({ lb: null });
@@ -1749,8 +1758,8 @@ class Component extends DCLogic {
     else if (e.key === 'ArrowLeft') this.step(-1);
   };
   step = (d) => { const n = this.galleryLen || 1; this.setState(s => ({ lb: ((s.lb || 0) + d + n) % n })); };
-  componentDidMount() { document.addEventListener('mousedown', this.onWmDown); document.addEventListener('keydown', this.onWmKey); window.addEventListener('keydown', this.onKey); this.wt = setInterval(() => this.setState(s => ({ w: ((s.w || 0) + 1) % 3 })), 2200); this.fitWordmark(); window.addEventListener('resize', this.fitWordmark); if (document.fonts) document.fonts.ready.then(this.fitWordmark); this.applyTheme(); this.setTitle(); window.addEventListener('resize', this.onResize); }
-  componentWillUnmount() { document.removeEventListener('mousedown', this.onWmDown); document.removeEventListener('keydown', this.onWmKey); window.removeEventListener('keydown', this.onKey); document.body.style.overflow = ''; clearInterval(this.wt); window.removeEventListener('resize', this.fitWordmark); window.removeEventListener('resize', this.onResize); }
+  componentDidMount() { window.addEventListener('scroll', this.onScrollTop, { passive: true }); this.onScrollTop(); document.addEventListener('mousedown', this.onWmDown); document.addEventListener('keydown', this.onWmKey); window.addEventListener('keydown', this.onKey); this.wt = setInterval(() => this.setState(s => ({ w: ((s.w || 0) + 1) % 3 })), 2200); this.fitWordmark(); window.addEventListener('resize', this.fitWordmark); if (document.fonts) document.fonts.ready.then(this.fitWordmark); this.applyTheme(); this.setTitle(); window.addEventListener('resize', this.onResize); }
+  componentWillUnmount() { window.removeEventListener('scroll', this.onScrollTop); document.removeEventListener('mousedown', this.onWmDown); document.removeEventListener('keydown', this.onWmKey); window.removeEventListener('keydown', this.onKey); document.body.style.overflow = ''; clearInterval(this.wt); window.removeEventListener('resize', this.fitWordmark); window.removeEventListener('resize', this.onResize); }
   componentDidUpdate() { this.applyTheme(); this.setTitle(); document.body.style.overflow = this.state.lb != null ? 'hidden' : ''; }
   setTitle() {
     const k = this.key || 'alectri', name = TITLES[k] || 'Case Study', cs = CASES[k];

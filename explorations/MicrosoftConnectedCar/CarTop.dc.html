@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Car, top view</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600&amp;family=Saira+Condensed:ital,wght@0,500;0,600;1,600;1,700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div role="img" aria-label="Photo of the red car from above" style="width: 100%; aspect-ratio: 680 / 1180; position: relative">
+<img src="img/top-closed.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block">
+<sc-if value="{{ dFL }}" hint-placeholder-val="{{ false }}"><img src="img/top-FL.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></sc-if><sc-if value="{{ dFR }}" hint-placeholder-val="{{ false }}"><img src="img/top-FR.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></sc-if><sc-if value="{{ dRL }}" hint-placeholder-val="{{ false }}"><img src="img/top-RL.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></sc-if><sc-if value="{{ dRR }}" hint-placeholder-val="{{ false }}"><img src="img/top-RR.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></sc-if><sc-if value="{{ boot }}" hint-placeholder-val="{{ false }}"><img src="img/top-boot.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></sc-if>
+<svg viewBox="0 0 680 1180" width="100%" height="100%" aria-hidden="true" style="position: absolute; inset: 0">
+<sc-if value="{{ wFL }}" hint-placeholder-val="{{ false }}"><polygon points="170,410 195,460 197,598 170,573" fill="#ffb020" stroke="#ffd88a" stroke-width="4"></polygon></sc-if><sc-if value="{{ wFR }}" hint-placeholder-val="{{ false }}"><polygon points="507,410 483,460 482,598 512,575" fill="#ffb020" stroke="#ffd88a" stroke-width="4"></polygon></sc-if><sc-if value="{{ wRL }}" hint-placeholder-val="{{ false }}"><polygon points="172,607 197,626 197,744 173,759" fill="#ffb020" stroke="#ffd88a" stroke-width="4"></polygon></sc-if><sc-if value="{{ wRR }}" hint-placeholder-val="{{ false }}"><polygon points="508,607 482,626 482,744 507,758" fill="#ffb020" stroke="#ffd88a" stroke-width="4"></polygon></sc-if>
+<sc-if value="{{ tFL }}" hint-placeholder-val="{{ false }}"><rect x="126" y="262" width="12" height="130" fill="#ffb020"></rect></sc-if><sc-if value="{{ tFR }}" hint-placeholder-val="{{ false }}"><rect x="542" y="262" width="12" height="130" fill="#ffb020"></rect></sc-if><sc-if value="{{ tRL }}" hint-placeholder-val="{{ false }}"><rect x="126" y="790" width="12" height="130" fill="#ffb020"></rect></sc-if><sc-if value="{{ tRR }}" hint-placeholder-val="{{ false }}"><rect x="542" y="790" width="12" height="130" fill="#ffb020"></rect></sc-if>
+</svg>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"windows":{"editor":null},"tyres":{"editor":null},"doors":{"editor":null},"boot":{"editor":"boolean","default":false},"$preview":{"width":340,"height":590}}'>
+class Component extends DCLogic {
+renderVals() {
+const p = this.props;
+const out = { boot: !!p.boot };
+['FL', 'FR', 'RL', 'RR'].forEach((k) => { out['w' + k] = !!(p.windows || {})[k]; out['t' + k] = !!(p.tyres || {})[k]; out['d' + k] = !!(p.doors || {})[k]; });
+return out;
+}
+}
+</script>
+</body>
+</html>

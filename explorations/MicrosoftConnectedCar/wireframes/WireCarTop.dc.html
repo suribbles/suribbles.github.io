@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Car, top view</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div role="img" aria-label="Pencil sketch of the car from above" style="width: 100%; aspect-ratio: 200 / 374; position: relative">
+<img src="img/top-base.png" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%"><sc-if value="{{ wFL }}" hint-placeholder-val="{{ false }}"><img src="img/top-wFL.png" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%"></sc-if><sc-if value="{{ wFR }}" hint-placeholder-val="{{ false }}"><img src="img/top-wFR.png" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%"></sc-if><sc-if value="{{ wRL }}" hint-placeholder-val="{{ false }}"><img src="img/top-wRL.png" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%"></sc-if><sc-if value="{{ wRR }}" hint-placeholder-val="{{ false }}"><img src="img/top-wRR.png" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%"></sc-if><sc-if value="{{ tFL }}" hint-placeholder-val="{{ false }}"><img src="img/top-tFL.png" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%"></sc-if><sc-if value="{{ tFR }}" hint-placeholder-val="{{ false }}"><img src="img/top-tFR.png" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%"></sc-if><sc-if value="{{ tRL }}" hint-placeholder-val="{{ false }}"><img src="img/top-tRL.png" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%"></sc-if><sc-if value="{{ tRR }}" hint-placeholder-val="{{ false }}"><img src="img/top-tRR.png" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%"></sc-if><sc-if value="{{ boot }}" hint-placeholder-val="{{ false }}"><img src="img/top-boot.png" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%"></sc-if><sc-if value="{{ dFL }}" hint-placeholder-val="{{ false }}"><img src="img/top-dFL.png" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%"></sc-if><sc-if value="{{ dFR }}" hint-placeholder-val="{{ false }}"><img src="img/top-dFR.png" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%"></sc-if><sc-if value="{{ dRL }}" hint-placeholder-val="{{ false }}"><img src="img/top-dRL.png" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%"></sc-if><sc-if value="{{ dRR }}" hint-placeholder-val="{{ false }}"><img src="img/top-dRR.png" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%"></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"windows":{"editor":null},"doors":{"editor":null},"tyres":{"editor":null},"$preview":{"width":200,"height":374}}'>
+class Component extends DCLogic {
+renderVals() {
+const w = this.props.windows || {};
+const t = this.props.tyres || {};
+const out = { boot: !!this.props.boot };
+['FL', 'FR', 'RL', 'RR'].forEach((k) => { out['w' + k] = !!w[k]; out['d' + k] = !!(this.props.doors || {})[k]; out['t' + k] = !!t[k]; });
+return out;
+}
+}
+</script>
+</body>
+</html>

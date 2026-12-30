@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Car, side view</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600&amp;family=Saira+Condensed:ital,wght@0,500;0,600;1,600;1,700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div role="img" aria-label="Photo of the red car" style="width: 100%; aspect-ratio: 1560 / 680; position: relative">
+<sc-if value="{{ side }}" hint-placeholder-val="{{ true }}"><img src="img/side.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"><sc-if value="{{ rear }}" hint-placeholder-val="{{ true }}"><img src="img/side-RR.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></sc-if><sc-if value="{{ front }}" hint-placeholder-val="{{ false }}"><img src="img/side-FR.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></sc-if><sc-if value="{{ lights }}" hint-placeholder-val="{{ false }}"><img src="img/side-lights.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></sc-if></sc-if>
+<sc-if value="{{ above }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 50%; top: 50%; width: 58%; transform: translate(-50%, -50%) rotate(90deg)"><dc-import name="CarTop" doors="{{ doors }}" windows="{{ windows }}" boot="{{ boot }}" hint-size="100%,390px"></dc-import></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"engine":{"editor":"boolean","default":false},"lights":{"editor":"boolean","default":false},"boot":{"editor":"boolean","default":false},"frontOpen":{"editor":"boolean","default":false},"rearOpen":{"editor":"boolean","default":true},"doors":{"editor":null},"windows":{"editor":null},"$preview":{"width":390,"height":170}}'>
+class Component extends DCLogic {
+renderVals() {
+const p = this.props;
+const doors = p.doors || {};
+const above = !!p.boot || Object.keys(doors).some((k) => doors[k]);
+return { above, side: !above, doors, windows: p.windows || {}, boot: !!p.boot, front: !!p.frontOpen, rear: !!(p.rearOpen ?? true), lights: !!(p.lights || p.engine) };
+}
+}
+</script>
+</body>
+</html>

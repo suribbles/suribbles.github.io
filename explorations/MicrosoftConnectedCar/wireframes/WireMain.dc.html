@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wireframe, connected car app</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+.ap button,.ap a{font-family:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ap button:focus-visible,.ap a:focus-visible,.ap input:focus-visible{outline:3px solid #222222;outline-offset:2px}
+.ap button:active{opacity:.8}
+.ap ::-webkit-scrollbar{width:0;height:0}
+@keyframes apSpin{to{transform:rotate(360deg)}}
+.ap-spin{animation:apSpin .9s linear infinite}
+@media (prefers-reduced-motion: reduce){.ap-spin{animation:none}}
+</style>
+</helmet>
+<div class="ap" style="width: 390px; height: {{ tall }}; position: relative; overflow: hidden; display: flex; flex-direction: column; background: #ffffff; color: #222222; font-family: Balsamiq Sans, Arial, sans-serif; font-size: 16px; line-height: 1.35">
+
+<sc-if value="{{ app }}" hint-placeholder-val="{{ false }}">
+<header style="border-bottom: 1.500px solid #777777; box-sizing: border-box; flex: none; height: 60px; padding: 0 8px 0 4px; display: flex; align-items: center; justify-content: space-between; background: #ffffff">
+<div style="display: flex; align-items: center"><button onClick="{{ back }}" aria-label="{{ backLabel }}" style="flex: none; width: 48px; height: 48px; border: 0; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11.500 5.500L5 12l6.500 6.500"></path></svg></button><button onClick="{{ enterWelcome }}" aria-label="TAMO, go to the welcome screen" style="height: 48px; padding: 0 8px; border: 0; background: transparent; display: flex; align-items: center"><div style="box-sizing: border-box; width: 150px; height: 28px; border: 1.500px dashed #777777; color: #5c5c5c; font-size: 13px; display: flex; align-items: center; justify-content: center; ">TAMO logo</div></button></div>
+<button onClick="{{ go.alerts }}" aria-label="Alerts" style="width: 48px; height: 48px; border: 0; background: transparent; position: relative; padding: 12px">
+<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#222222" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6 2 7H4c0-1 2-2 2-7Z"></path><path d="M10 20.500h4"></path></svg>
+<span style="position: absolute; top: 9px; right: 9px; width: 11px; height: 11px; border-radius: 50%; background: #4d4d4d; border: 2px solid #ffffff"></span>
+</button>
+</header>
+</sc-if>
+
+<main ref="{{ mainRef }}" style="flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; position: relative">
+
+<sc-if value="{{ is.home }}" hint-placeholder-val="{{ true }}">
+<section style="background: #ffffff; border-bottom: 1.500px solid #777777; padding: 20px 0 20px">
+<div style="padding: 0 20px">
+<h1 style="margin: 0; font-size: 25px; line-height: 1.1; font-weight: 700">{{ headline }}</h1>
+<p style="margin: 6px 0 0; font-size: 15px; color: #5c5c5c">Baner Road, Pune. Updated just now</p>
+</div>
+<div style="margin-top: 14px"><dc-import name="WireCarSide" engine="{{ engine }}" lights="{{ lights }}" boot="{{ boot }}" doors="{{ doors }}" front-open="{{ win.FR }}" rear-open="{{ win.RR }}" hint-size="100%,190px"></dc-import></div>
+<div style="padding: 14px 20px 0">
+<button onClick="{{ engineTap }}" style="width: 100%; height: 56px; border: 1.500px solid #777777; border-radius: 6px; background: {{ engineBg }}; color: {{ engineFg }}; font-size: 18px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 10px">
+<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8"></path><path d="M7 6a8 8 0 1 0 10 0"></path></svg>
+{{ engineLabel }}</button>
+</div>
+</section>
+
+<div style="padding: 16px 16px 24px; display: flex; flex-direction: column; gap: 14px">
+<sc-if value="{{ anyWin }}" hint-placeholder-val="{{ true }}">
+<div style="background: #ffffff; border: 2.500px solid #222222; border-radius: 4px; padding: 10px 10px 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<strong style="font-weight: 700; color: #222222">{{ winText }}</strong>
+<button onClick="{{ closeAll }}" style="flex: none; height: 44px; padding: 0 18px; border: 1.500px solid #777777; border-radius: 6px; background: #222222; color: #ffffff; font-size: 16px; font-weight: 700">Close</button>
+</div>
+</sc-if>
+
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ quick }}" as="q" hint-placeholder-count="4">
+<button onClick="{{ q.tap }}" aria-pressed="{{ q.on }}" style="height: 88px; border: 1.500px solid #777777; border-radius: 4px; background: {{ q.bg }}; color: {{ q.fg }}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; font-size: 15px; font-weight: 700; padding: 0">
+<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ q.icon }}"></path></svg>
+{{ q.label }}</button>
+</sc-for>
+</div>
+
+<div style="background: #ffffff; border: 1.500px solid #777777; border-radius: 4px; padding: 4px 16px">
+<div style="padding: 14px 0; border-bottom: 1px solid #bdbdbd">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span>Fuel</span><span><strong style="font-size: 20px; font-weight: 700">365 km</strong> left</span></div>
+<div style="margin-top: 10px; height: 8px; border-radius: 4px; background: #bdbdbd"><div style="width: 62%; height: 8px; border-radius: 4px; background: #4d4d4d"></div></div>
+<div style="margin-top: 6px; font-size: 14px; color: #5c5c5c">62% full, about 23 litres</div>
+</div>
+<button onClick="{{ go.tyres }}" style="width: 100%; min-height: 60px; border: 0; border-bottom: 1px solid #bdbdbd; background: transparent; padding: 0; display: flex; justify-content: space-between; align-items: center; font-size: 16px; text-align: left"><span>Tyre pressure</span><strong style="font-weight: 700; color: #222222">Rear left is low</strong></button>
+<button onClick="{{ go.climate }}" style="width: 100%; min-height: 60px; border: 0; border-bottom: 1px solid #bdbdbd; background: transparent; padding: 0; display: flex; justify-content: space-between; align-items: center; font-size: 16px; text-align: left"><span>Inside the car</span><strong style="font-weight: 700">{{ cabin }}</strong></button>
+<button onClick="{{ go.service }}" style="width: 100%; min-height: 60px; border: 0; background: transparent; padding: 0; display: flex; justify-content: space-between; align-items: center; font-size: 16px; text-align: left"><span>Next service</span><strong style="font-weight: 700">In 1,240 km</strong></button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ is.car }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 18px 16px 24px; display: flex; flex-direction: column; gap: 14px">
+<h1 style="margin: 0; font-size: 25px; line-height: 1.1; font-weight: 700">My car</h1>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; background: #ededed; border-radius: 6px; padding: 4px">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4">
+<button onClick="{{ t.tap }}" aria-pressed="{{ t.on }}" style="height: 44px; border: 1.500px solid #777777; border-radius: 6px; background: {{ t.bg }}; padding: 0; font-size: 14px; font-weight: 700">{{ t.label }}</button>
+</sc-for>
+</div>
+
+<sc-if value="{{ sub.doors }}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: 92px minmax(0, 1fr) 92px; gap: 6px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{ leftDoors }}" as="w" hint-placeholder-count="2">
+<button onClick="{{ w.tap }}" aria-label="{{ w.aria }}" style="height: 84px; font-family: inherit; border: 1.500px solid #777777; border-radius: 4px; background: {{ w.bg }}; color: {{ w.fg }}; text-align: left; padding: 0 12px; font-size: 14px"><span style="display: block">{{ w.label }}</span><strong style="display: block; font-size: 18px; font-weight: 700">{{ w.state }}</strong></button>
+</sc-for>
+</div>
+<dc-import name="WireCarTop" doors="{{ doors }}" boot="{{ boot }}" hint-size="100%,300px"></dc-import>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{ rightDoors }}" as="w" hint-placeholder-count="2">
+<button onClick="{{ w.tap }}" aria-label="{{ w.aria }}" style="height: 84px; font-family: inherit; border: 1.500px solid #777777; border-radius: 4px; background: {{ w.bg }}; color: {{ w.fg }}; text-align: left; padding: 0 12px; font-size: 14px"><span style="display: block">{{ w.label }}</span><strong style="display: block; font-size: 18px; font-weight: 700">{{ w.state }}</strong></button>
+</sc-for>
+</div>
+</div>
+<p style="margin: 0; text-align: center; font-size: 15px; color: #5c5c5c">{{ doorHelp }}</p>
+<button onClick="{{ lockTap }}" style="height: 52px; border: 1.500px solid #777777; border-radius: 6px; background: #4d4d4d; color: #ffffff; font-size: 16px; font-weight: 700">{{ lockAction }}</button>
+<div style="background: #ffffff; border: 1.500px solid #777777; border-radius: 4px; padding: 0 16px">
+<div style="min-height: 54px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #bdbdbd"><span>All four doors</span><strong style="font-weight: 700">{{ doorState }}</strong></div>
+<div style="min-height: 54px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #bdbdbd"><span>Bonnet</span><strong style="font-weight: 700">Closed</strong></div>
+<div style="min-height: 54px; display: flex; justify-content: space-between; align-items: center"><span>Boot</span><button onClick="{{ bootTap }}" style="height: 44px; border: 0; background: transparent; padding: 0; font-size: 16px; font-weight: 700; color: #222222; text-decoration: underline">{{ bootState }}</button></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ sub.windows }}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: 92px minmax(0, 1fr) 92px; gap: 6px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{ leftWins }}" as="w" hint-placeholder-count="2">
+<button onClick="{{ w.tap }}" aria-label="{{ w.aria }}" style="height: 84px; font-family: inherit; border: 1.500px solid #777777; border-radius: 4px; background: {{ w.bg }}; color: {{ w.fg }}; text-align: left; padding: 0 12px; font-size: 14px"><span style="display: block">{{ w.label }}</span><strong style="display: block; font-size: 18px; font-weight: 700">{{ w.state }}</strong></button>
+</sc-for>
+</div>
+<dc-import name="WireCarTop" windows="{{ win }}" hint-size="100%,300px"></dc-import>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{ rightWins }}" as="w" hint-placeholder-count="2">
+<button onClick="{{ w.tap }}" aria-label="{{ w.aria }}" style="height: 84px; font-family: inherit; border: 1.500px solid #777777; border-radius: 4px; background: {{ w.bg }}; color: {{ w.fg }}; text-align: left; padding: 0 12px; font-size: 14px"><span style="display: block">{{ w.label }}</span><strong style="display: block; font-size: 18px; font-weight: 700">{{ w.state }}</strong></button>
+</sc-for>
+</div>
+</div>
+<p style="margin: 0; text-align: center; font-size: 15px; color: #5c5c5c">Tap a window to open or close it</p>
+<button onClick="{{ closeAll }}" style="height: 52px; border: 1.500px solid #777777; border-radius: 6px; background: #4d4d4d; color: #ffffff; font-size: 16px; font-weight: 700">Close all windows</button>
+</sc-if>
+
+<sc-if value="{{ sub.tyres }}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: 92px minmax(0, 1fr) 92px; gap: 6px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 84px; text-align: right">
+<div><strong style="display: block; font-size: 34px; line-height: 1; font-weight: 700">33</strong><span style="font-size: 14px">psi, good</span></div>
+<div style="color: #222222"><strong style="display: block; font-size: 34px; line-height: 1; font-weight: 700">{{ rlPsi }}</strong><span style="font-size: 14px; font-weight: 700">{{ rlNote }}</span></div>
+</div>
+<dc-import name="WireCarTop" tyres="{{ tyres }}" hint-size="100%,300px"></dc-import>
+<div style="display: flex; flex-direction: column; gap: 84px">
+<div><strong style="display: block; font-size: 34px; line-height: 1; font-weight: 700">33</strong><span style="font-size: 14px">psi, good</span></div>
+<div><strong style="display: block; font-size: 34px; line-height: 1; font-weight: 700">32</strong><span style="font-size: 14px">psi, good</span></div>
+</div>
+</div>
+<div style="background: #ffffff; border: 2.500px solid #222222; border-radius: 4px; padding: 16px"><strong style="font-weight: 700; font-size: 18px">Fill the rear left tyre to 33 psi</strong><p style="margin: 4px 0 0">It has lost 6 psi in nine days, which can mean a slow puncture.</p></div>
+<button onClick="{{ findAir }}" style="height: 52px; border: 1.500px solid #777777; border-radius: 6px; background: #4d4d4d; color: #ffffff; font-size: 16px; font-weight: 700">Find air nearby</button>
+</sc-if>
+
+<sc-if value="{{ sub.health }}" hint-placeholder-val="{{ false }}">
+<div style="background: #ffffff; border: 1.500px solid #777777; border-radius: 4px; padding: 0 16px">
+<sc-for list="{{ health }}" as="h" hint-placeholder-count="6">
+<div style="min-height: 62px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #bdbdbd"><span>{{ h.label }}</span><strong style="font-weight: 700; color: {{ h.color }}">{{ h.value }}</strong></div>
+</sc-for>
+<div style="min-height: 62px; display: flex; justify-content: space-between; align-items: center"><span>Odometer</span><strong style="font-weight: 700">18,760 km</strong></div>
+</div>
+<button onClick="{{ go.service }}" style="height: 52px; border: 1.500px solid #777777; border-radius: 6px; background: #4d4d4d; color: #ffffff; font-size: 16px; font-weight: 700">Book a service</button>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ is.climate }}" hint-placeholder-val="{{ false }}">
+<section style="background: #ffffff; border-bottom: 1.500px solid #777777; padding: 18px 0 22px">
+<div style="padding: 0 20px"><h1 style="margin: 0; font-size: 25px; line-height: 1.1; font-weight: 700">{{ climateHead }}</h1><p style="margin: 6px 0 0; color: #5c5c5c; font-size: 15px">Inside {{ cabin }}. Outside 34°C</p></div>
+<div style="margin-top: 10px"><dc-import name="WireCarSide" engine="{{ engine }}" lights="{{ lights }}" front-open="{{ win.FR }}" rear-open="{{ win.RR }}" hint-size="100%,190px"></dc-import></div>
+</section>
+<div style="padding: 18px 16px 24px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<button onClick="{{ cooler }}" aria-label="Cooler" style="width: 64px; height: 64px; border-radius: 50%; border: 1.500px solid #777777; background: #ffffff; font-size: 34px; line-height: 1; color: #4d4d4d">−</button>
+<div style="text-align: center"><strong style="display: block; font-size: 60px; line-height: 1; font-weight: 700">{{ temp }}°</strong><span style="color: #5c5c5c">Set temperature</span></div>
+<button onClick="{{ warmer }}" aria-label="Warmer" style="width: 64px; height: 64px; border-radius: 50%; border: 1.500px solid #777777; background: #ffffff; font-size: 34px; line-height: 1; color: #4d4d4d">+</button>
+</div>
+<div>
+<div style="font-weight: 700; margin-bottom: 8px">Air to</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ modes }}" as="m" hint-placeholder-count="3"><button onClick="{{ m.tap }}" aria-pressed="{{ m.on }}" style="height: 48px; border: 1.500px solid #777777; border-radius: 4px; background: {{ m.bg }}; color: {{ m.fg }}; font-size: 15px; font-weight: 700">{{ m.label }}</button></sc-for>
+</div>
+</div>
+<div>
+<div style="font-weight: 700; margin-bottom: 8px">Switch off after</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ times }}" as="m" hint-placeholder-count="3"><button onClick="{{ m.tap }}" aria-pressed="{{ m.on }}" style="height: 48px; border: 1.500px solid #777777; border-radius: 4px; background: {{ m.bg }}; color: {{ m.fg }}; font-size: 15px; font-weight: 700">{{ m.label }}</button></sc-for>
+</div>
+</div>
+<button onClick="{{ acTap }}" style="height: 56px; border: 1.500px solid #777777; border-radius: 6px; background: {{ acBg }}; color: #ffffff; font-size: 18px; font-weight: 700">{{ acLabel }}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ is.locate }}" hint-placeholder-val="{{ false }}">
+<div style="position: relative; height: 380px; overflow: hidden; background: #ffffff">
+<img src="img/map.png" alt="Hand-drawn map with a dotted walking route from you to the car" style="display: block; width: 390px; height: 380px">
+</div>
+<div style="padding: 18px 16px 24px; display: flex; flex-direction: column; gap: 14px">
+<div><h1 style="margin: 0; font-size: 25px; line-height: 1.1; font-weight: 700">240 m away</h1><p style="margin: 4px 0 0; color: #5c5c5c">Parked on Baner Road, a 3 minute walk</p></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<button onClick="{{ flash }}" style="height: 52px; border: 1.500px solid #777777; border-radius: 6px; background: #ffffff; font-size: 15px; font-weight: 700">Flash lights</button>
+<button onClick="{{ horn }}" style="height: 52px; border: 1.500px solid #777777; border-radius: 6px; background: #ffffff; font-size: 15px; font-weight: 700">Sound horn</button>
+<button onClick="{{ walk }}" style="height: 52px; border: 1.500px solid #777777; border-radius: 6px; background: #4d4d4d; color: #ffffff; font-size: 15px; font-weight: 700">Walk there</button>
+</div>
+<button onClick="{{ fence.tap }}" role="switch" aria-checked="{{ fence.on }}" style="width: 100%; min-height: 76px; border: 1.500px solid #777777; border-radius: 4px; background: #ffffff; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px; text-align: left; font-size: 16px"><span><strong style="display: block; font-weight: 700">Tell me if the car leaves this area</strong><span style="font-size: 14px; color: #5c5c5c">A 2 km circle around home</span></span><span style="flex: none; width: 52px; height: 32px; border-radius: 16px; background: {{ fence.bg }}; position: relative"><span style="position: absolute; top: 4px; left: {{ fence.x }}; width: 24px; height: 24px; border-radius: 50%; background: #ffffff; box-shadow: 0 0 0 1px #777777"></span></span></button>
+</div>
+</sc-if>
+
+<sc-if value="{{ is.trips }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 18px 16px 24px; display: flex; flex-direction: column; gap: 14px">
+<h1 style="margin: 0; font-size: 25px; line-height: 1.1; font-weight: 700">154 km this week</h1>
+<div style="background: #ffffff; border: 1.500px solid #777777; border-radius: 4px; padding: 16px">
+<div style="height: 150px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; align-items: end">
+<sc-for list="{{ week }}" as="d" hint-placeholder-count="6"><div style="text-align: center; font-size: 14px"><div style="font-weight: 700">{{ d.km }}</div><div style="height: {{ d.h }}; background: {{ d.bg }}; border-radius: 6px 6px 0 0; margin: 4px 0 6px"></div><div style="color: #5c5c5c">{{ d.day }}</div></div></sc-for>
+</div>
+<p style="margin: 12px 0 0; padding-top: 12px; border-top: 1px solid #bdbdbd; color: #5c5c5c; font-size: 15px">Kilometres a day. 9.6 litres used, 16 km a litre</p>
+</div>
+<div style="background: #ffffff; border: 1.500px solid #777777; border-radius: 4px; padding: 16px; display: flex; gap: 18px; align-items: center">
+<svg viewBox="0 0 84 84" width="84" height="84" role="img" aria-label="Driving score 86 out of 100" style="flex: none"><circle cx="42" cy="42" r="36" fill="none" stroke="#dddddd" stroke-width="8"></circle><circle cx="42" cy="42" r="36" fill="none" stroke="#4d4d4d" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="86 100" transform="rotate(-90 42 42)"></circle><text x="42" y="51" text-anchor="middle" font-size="27" font-weight="600" fill="#222222">86</text></svg>
+<div><strong style="font-size: 18px; font-weight: 700">Smooth driving</strong><p style="margin: 4px 0 0; font-size: 15px; color: #5c5c5c">Two hard stops and one fast start. No speeding.</p></div>
+</div>
+<div style="background: #ffffff; border: 1.500px solid #777777; border-radius: 4px; padding: 0 16px">
+<sc-for list="{{ trips }}" as="t" hint-placeholder-count="4"><div style="padding: 12px 0; border-bottom: 1px solid #bdbdbd; display: flex; justify-content: space-between; align-items: center"><span><strong style="display: block; font-weight: 700">{{ t.name }}</strong><span style="font-size: 14px; color: #5c5c5c">{{ t.when }}</span></span><span>{{ t.km }}</span></div></sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ is.service }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 18px 16px 24px; display: flex; flex-direction: column; gap: 14px">
+<h1 style="margin: 0; font-size: 25px; line-height: 1.1; font-weight: 700">Service due in 1,240 km</h1>
+<div style="background: #ffffff; border: 1.500px solid #777777; border-radius: 4px; padding: 16px; display: flex; flex-direction: column; gap: 14px">
+<strong style="font-size: 18px; font-weight: 700">{{ bookHead }}</strong>
+<sc-if value="{{ notBooked }}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ dates }}" as="d" hint-placeholder-count="4"><button onClick="{{ d.tap }}" aria-pressed="{{ d.on }}" style="height: 64px; border: 1.500px solid #777777; border-radius: 4px; background: {{ d.bg }}; color: {{ d.fg }}; font-size: 14px; padding: 0">{{ d.day }}<strong style="display: block; font-size: 20px; font-weight: 700">{{ d.n }}</strong></button></sc-for>
+</div>
+<button onClick="{{ pickup.tap }}" role="switch" aria-checked="{{ pickup.on }}" style="width: 100%; min-height: 48px; border: 0; background: transparent; padding: 0; display: flex; align-items: center; justify-content: space-between; font-size: 16px"><span>Pick up my car from home</span><span style="flex: none; width: 52px; height: 32px; border-radius: 16px; background: {{ pickup.bg }}; position: relative"><span style="position: absolute; top: 4px; left: {{ pickup.x }}; width: 24px; height: 24px; border-radius: 50%; background: #ffffff; box-shadow: 0 0 0 1px #777777"></span></span></button>
+<button onClick="{{ book }}" style="height: 52px; border: 1.500px solid #777777; border-radius: 6px; background: #4d4d4d; color: #ffffff; font-size: 16px; font-weight: 700">Book service</button>
+</sc-if>
+<sc-if value="{{ booked }}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0">{{ bookNote }}</p>
+<button onClick="{{ unbook }}" style="height: 48px; border: 1.500px solid #777777; border-radius: 6px; background: #ffffff; color: #222222; font-size: 16px; font-weight: 700">Change date</button>
+</sc-if>
+</div>
+<div style="background: #ffffff; border: 1.500px solid #777777; border-radius: 4px; padding: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px"><span><strong style="display: block; font-size: 18px; font-weight: 700">Broken down?</strong><span style="font-size: 15px; color: #5c5c5c">We share your location with help</span></span><button onClick="{{ rescue }}" style="flex: none; height: 48px; padding: 0 20px; border: 1.500px solid #777777; border-radius: 6px; background: #ffffff; color: #222222; font-size: 16px; font-weight: 700">Get help</button></div>
+<div style="background: #ffffff; border: 1.500px solid #777777; border-radius: 4px; padding: 0 16px">
+<div style="min-height: 58px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #bdbdbd"><span>Insurance</span><strong style="font-weight: 700">Valid to 14 March</strong></div>
+<div style="min-height: 58px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #bdbdbd"><span>Pollution certificate</span><strong style="font-weight: 700">Valid to 2 June</strong></div>
+<div style="min-height: 58px; display: flex; justify-content: space-between; align-items: center"><span>Warranty</span><strong style="font-weight: 700">14 months left</strong></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ is.alerts }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 18px 16px 24px; display: flex; flex-direction: column; gap: 14px">
+<h1 style="margin: 0; font-size: 25px; line-height: 1.1; font-weight: 700">Alerts</h1>
+<div style="background: #ffffff; border: 1.500px solid #777777; border-radius: 4px; padding: 0 16px">
+<sc-for list="{{ alerts }}" as="a" hint-placeholder-count="4"><button onClick="{{ a.tap }}" style="width: 100%; padding: 14px 0; border: 0; border-bottom: 1px solid #bdbdbd; background: transparent; text-align: left; font-size: 16px; display: block"><strong style="display: block; font-weight: 700">{{ a.title }}</strong><span style="font-size: 14px; color: #5c5c5c">{{ a.note }}</span></button></sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ is.profile }}" hint-placeholder-val="{{ false }}">
+<section style="background: #ffffff; border-bottom: 1.500px solid #777777; padding: 20px 20px 22px; display: flex; gap: 18px; align-items: center">
+<svg viewBox="0 0 100 100" width="116" height="116" role="img" aria-label="Picture placeholder" style="flex: none"><circle cx="50" cy="50" r="48" fill="#ffffff" stroke="#777777" stroke-width="2"></circle><path d="M16 16 L84 84 M84 16 L16 84" stroke="#bdbdbd" stroke-width="2"></path></svg>
+<div><h1 style="margin: 0; font-size: 25px; line-height: 1.1; font-weight: 700">Rohan Deshmukh</h1><p style="margin: 6px 0 0; color: #5c5c5c">Owner since 2016. Pune</p></div>
+</section>
+<div style="padding: 16px 16px 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="background: #ffffff; border: 1.500px solid #777777; border-radius: 4px; padding: 0 16px">
+<div style="min-height: 54px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #bdbdbd"><span>Car</span><strong style="font-weight: 700">Petrol, manual, red</strong></div>
+<div style="min-height: 54px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #bdbdbd"><span>Emergency contact</span><strong style="font-weight: 700">Meera</strong></div>
+<button onClick="{{ go.service }}" style="width: 100%; min-height: 54px; border: 0; background: transparent; padding: 0; display: flex; justify-content: space-between; align-items: center; font-size: 16px"><span>Service and documents</span><strong style="font-weight: 700; color: #222222; text-decoration: underline">Open</strong></button>
+</div>
+<h2 style="margin: 6px 0 0; font-size: 20px; font-weight: 700">Who can use the car</h2>
+<div style="background: #ffffff; border: 1.500px solid #777777; border-radius: 4px; padding: 12px 16px; display: flex; align-items: center; gap: 14px"><svg viewBox="0 0 100 100" width="52" height="52" role="img" aria-label="Picture placeholder" style="flex: none"><circle cx="50" cy="50" r="48" fill="#ffffff" stroke="#777777" stroke-width="2"></circle><path d="M16 16 L84 84 M84 16 L16 84" stroke="#bdbdbd" stroke-width="2"></path></svg><span style="flex: 1"><strong style="display: block; font-weight: 700">Meera</strong><span style="font-size: 14px; color: #5c5c5c">Can unlock and drive</span></span><button onClick="{{ addDriver }}" style="height: 44px; padding: 0 16px; border: 1.500px solid #777777; border-radius: 6px; background: #ffffff; color: #222222; font-size: 15px; font-weight: 700">Add driver</button></div>
+<h2 style="margin: 6px 0 0; font-size: 20px; font-weight: 700">Settings</h2>
+<div style="background: #ffffff; border: 1.500px solid #777777; border-radius: 4px; padding: 0 16px">
+<sc-for list="{{ settings }}" as="s" hint-placeholder-count="4"><button onClick="{{ s.tap }}" role="switch" aria-checked="{{ s.on }}" style="width: 100%; min-height: 72px; border: 0; border-bottom: 1px solid #bdbdbd; background: transparent; padding: 10px 0; display: flex; align-items: center; justify-content: space-between; gap: 14px; text-align: left; font-size: 16px"><span><strong style="display: block; font-weight: 700">{{ s.label }}</strong><span style="font-size: 14px; color: #5c5c5c">{{ s.note }}</span></span><span style="flex: none; width: 52px; height: 32px; border-radius: 16px; background: {{ s.bg }}; position: relative"><span style="position: absolute; top: 4px; left: {{ s.x }}; width: 24px; height: 24px; border-radius: 50%; background: #ffffff; box-shadow: 0 0 0 1px #777777"></span></span></button></sc-for>
+</div>
+<footer style="background: #ffffff; border: 1.500px solid #777777; border-radius: 4px; padding: 22px 16px; text-align: center">
+<div style="font-size: 15px; color: #5c5c5c">Powered by</div>
+<div style="box-sizing: border-box; width: 132px; height: 32px; border: 1.500px dashed #777777; color: #5c5c5c; font-size: 13px; display: flex; align-items: center; justify-content: center; margin: 10px auto 0">Microsoft logo</div>
+</footer>
+<p style="margin: 0; text-align: center; font-size: 14px; color: #5c5c5c">Portfolio prototype by Suri Manekar. Sample data.</p>
+</div>
+</sc-if>
+</main>
+
+<sc-if value="{{ app }}" hint-placeholder-val="{{ false }}">
+<nav aria-label="Main" style="flex: none; height: 76px; background: #ffffff; border-top: 1.500px solid #777777; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr))">
+<sc-for list="{{ nav }}" as="n" hint-placeholder-count="5"><button onClick="{{ n.tap }}" aria-pressed="{{ n.on }}" style="border: 0; background: transparent; color: {{ n.color }}; padding: 0 0 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 13px; font-weight: 700"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="{{ n.sw }}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ n.icon }}"></path></svg>{{ n.label }}</button></sc-for>
+</nav>
+</sc-if>
+<sc-if value="{{ is.welcome }}" hint-placeholder-val="{{ true }}">
+<section style="position: absolute; inset: 0; background: #ffffff">
+<svg viewBox="0 0 390 844" width="390" height="844" aria-hidden="true" style="position: absolute; inset: 0"><path d="M-20 520 L195 305 L410 520 M-20 600 L195 385 L410 600" fill="none" stroke="#bdbdbd" stroke-width="2" stroke-dasharray="7 6"></path><path d="M0 690 H390" stroke="#777777" stroke-width="1.500"></path></svg>
+<div style="position: absolute; left: 24px; top: 52px; box-sizing: border-box; width: 176px; height: 34px; border: 1.500px dashed #777777; color: #5c5c5c; font-size: 13px; display: flex; align-items: center; justify-content: center">TAMO logo</div>
+<div style="position: absolute; left: 24px; right: 24px; top: 124px"><h1 style="margin: 0; font-size: 42px; line-height: 1.1; font-weight: 700">Welcome back, Rohan</h1><p style="margin: 12px 0 0; font-size: 17px; color: #5c5c5c">{{ welcomeNote }}</p></div>
+<div style="position: absolute; left: 0; right: 0; top: 330px; text-align: center"><span style="display: inline-block; background: #ffffff; padding: 0 8px; font-size: 13px; color: #5c5c5c">Logo shape behind the car</span></div>
+<div style="position: absolute; left: 0; right: 0; top: 506px"><dc-import name="WireCarSide" boot="{{ boot }}" doors="{{ doors }}" front-open="{{ win.FR }}" rear-open="{{ win.RR }}" hint-size="100%,190px"></dc-import></div>
+<div style="position: absolute; left: 20px; right: 20px; bottom: 34px"><button onClick="{{ enter }}" style="width: 100%; height: 56px; border: 1.500px solid #777777; border-radius: 6px; background: #4d4d4d; color: #ffffff; font-size: 18px; font-weight: 700">Go to my car</button></div>
+</section>
+</sc-if>
+
+<div aria-live="polite" style="position: absolute; left: 16px; right: 16px; bottom: 90px; pointer-events: none">
+<sc-if value="{{ msg }}" hint-placeholder-val="{{ false }}">
+<div style="background: #ffffff; border: 1.500px solid #777777; border-radius: 4px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; font-weight: 700; box-shadow: 0 8px 24px rgba(0,0,0,.2)">
+<sc-if value="{{ pending }}" hint-placeholder-val="{{ false }}"><svg class="ap-spin" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#4d4d4d" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 1 1-9 9"></path></svg></sc-if>
+<span>{{ msg }}</span></div>
+</sc-if>
+</div>
+
+<sc-if value="{{ sheet }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: rgba(0,0,0,.4); display: flex; align-items: flex-end">
+<div role="dialog" aria-label="Start the engine" style="width: 100%; box-sizing: border-box; background: #ffffff; border-radius: 6px 6px 0 0; border-top: 2px solid #222222; padding: 24px 20px 28px">
+<h2 style="margin: 0; font-size: 26px; line-height: 1.1; font-weight: 700">Start the engine?</h2>
+<p style="margin: 8px 0 14px; color: #5c5c5c">It switches off by itself after {{ mins }} minutes. Only start it in the open air.</p>
+<sc-for list="{{ checks }}" as="c" hint-placeholder-count="3"><div style="min-height: 48px; display: flex; align-items: center; gap: 12px; border-top: 1px solid #bdbdbd"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#4d4d4d" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"></path></svg>{{ c.t }}</div></sc-for>
+<div style="margin-top: 14px; display: grid; grid-template-columns: 1fr 2fr; gap: 8px">
+<button onClick="{{ sheetNo }}" style="height: 56px; border: 1.500px solid #777777; border-radius: 6px; background: #ffffff; font-size: 17px; font-weight: 700">Cancel</button>
+<button onClick="{{ sheetYes }}" style="height: 56px; border: 1.500px solid #777777; border-radius: 6px; background: #4d4d4d; color: #ffffff; font-size: 17px; font-weight: 700">Start engine</button>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"start":{"editor":"enum","options":["welcome","home","doors","windows","tyres","health","climate","locate","trips","service","alerts","profile"],"default":"welcome"},"tall":{"editor":null,"default":844},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+state = {
+screen: null, tab: null, locked: true, engine: null, ac: null, boot: false, lights: false,
+win: null, doors: null, hist: [],
+temp: 22, mode: 'Face', mins: 10, date: 1, booked: false,
+fence: true, pickup: true, key: true, valet: false, speed: true, notes: true,
+msg: '', pending: false, sheet: false
+};
+timers = [];
+main = null;
+mainRef = (el) => { this.main = el; };
+jump(screen, tab, hist, y) { this.setState({ screen, tab, hist, sheet: false }); setTimeout(() => { if (this.main) this.main.scrollTop = y; }, 0); }
+componentWillUnmount() { this.timers.forEach(clearTimeout); }
+later(fn, ms) { this.timers.push(setTimeout(fn, ms)); }
+clear() { this.timers.forEach(clearTimeout); this.timers = []; }
+say(msg) { this.clear(); this.setState({ msg, pending: false, lights: false }); this.later(() => this.setState({ msg: '' }), 2400); }
+send(doing, done, change) {
+this.clear();
+this.setState({ msg: doing, pending: true, sheet: false });
+this.later(() => { this.setState({ ...change, msg: done, pending: false }); this.later(() => this.setState({ msg: '', lights: false }), 2400); }, 1100);
+}
+renderVals() {
+const s = this.state;
+const start = this.props.start || 'welcome';
+const sub = ['doors', 'windows', 'tyres', 'health'];
+const tall = (this.props.tall || 844) + 'px';
+const screen = s.screen || (sub.includes(start) ? 'car' : start);
+const tab = s.tab || (sub.includes(start) ? start : 'doors');
+const running = s.engine === null ? start === 'climate' : s.engine;
+const ac = s.ac === null ? start === 'climate' : s.ac;
+const to = (x, t) => () => {
+if (x === screen && (!t || t === tab)) return;
+const fresh = x === 'welcome' || screen === 'welcome';
+this.jump(x, t || tab, fresh ? [] : [...s.hist, { screen, tab, y: this.main ? this.main.scrollTop : 0 }].slice(-20), 0);
+};
+const parent = { home: 'welcome', service: 'profile' }[screen] || 'home';
+const last = s.hist[s.hist.length - 1] || { screen: parent, tab, y: 0 };
+const titles = { welcome: 'the welcome screen', home: 'Home', car: 'My car', climate: 'AC', locate: 'Locate', trips: 'Trips', service: 'Service', alerts: 'Alerts', profile: 'Profile' };
+const back = () => this.jump(last.screen, last.tab, s.hist.slice(0, -1), last.y);
+const names = { FL: 'Front left', FR: 'Front right', RL: 'Rear left', RR: 'Rear right' };
+const shut = { FL: false, FR: false, RL: false, RR: false };
+const win = s.win || (start === 'climate' ? shut : { ...shut, RR: true });
+const open = Object.keys(names).filter((k) => win[k]);
+const doors = s.doors || { ...shut, FR: start === 'doors' };
+const ajar = Object.keys(names).filter((k) => doors[k]);
+const locked = s.locked && !ajar.length;
+const dname = { FL: 'Front left', FR: 'Driver', RL: 'Rear left', RR: 'Rear right' };
+const pill = (on) => ({ on, bg: on ? '#4d4d4d' : '#ffffff', fg: on ? '#ffffff' : '#222222' });
+const sw = (k) => ({ on: s[k], bg: s[k] ? '#4d4d4d' : '#8c8c8c', x: s[k] ? '24px' : '4px', tap: () => this.setState({ [k]: !s[k] }) });
+const lockTap = () => ajar.length ? this.say('Shut the ' + dname[ajar[0]].toLowerCase() + ' door by hand first') : s.locked ? this.send('Unlocking your car', 'Car unlocked', { locked: false }) : this.send('Locking your car', 'Car locked', { locked: true });
+const bootTap = () => s.boot ? this.send('Closing the boot', 'Boot closed', { boot: false }) : this.send('Opening the boot', 'Boot open', { boot: true });
+const stop = () => this.send('Stopping the engine', 'Engine off', { engine: false, ac: false });
+const closeAll = () => open.length ? this.send('Closing windows', 'All windows closed', { win: shut }) : this.say('All windows are already closed');
+const winBtn = (k) => ({
+label: names[k], state: win[k] ? 'Open' : 'Closed', aria: names[k] + ' window, ' + (win[k] ? 'open. Close it' : 'closed. Open it'),
+bg: win[k] ? '#d9d9d9' : '#ffffff', fg: win[k] ? '#222222' : '#222222',
+tap: () => this.send((win[k] ? 'Closing ' : 'Opening ') + names[k].toLowerCase() + ' window', names[k] + ' window ' + (win[k] ? 'closed' : 'open'), { win: { ...win, [k]: !win[k] } })
+});
+const doorBtn = (k) => ({ label: dname[k], state: doors[k] ? 'Open' : 'Shut', aria: dname[k] + ' door, ' + (doors[k] ? 'open' : 'shut'), bg: doors[k] ? '#d9d9d9' : '#ffffff', fg: '#222222', tap: () => this.setState({ doors: { ...doors, [k]: !doors[k] }, locked: doors[k] ? s.locked : false }) });
+const loose = open.length + (s.boot ? 1 : 0);
+const days = [['Mon', 24], ['Tue', 31], ['Wed', 18], ['Thu', 42], ['Fri', 27], ['Sat', 12]];
+const dates = [['Mon', 9], ['Tue', 10], ['Wed', 11], ['Thu', 12]];
+const navs = [
+['home', 'Home', 'M4 11l8-7 8 7v9h-5v-6H9v6H4Z'],
+['car', 'Car', 'M4 16v-4l2-6h12l2 6v4ZM4 12h16M6 16v3M18 16v3M7.500 14h.1M16.500 14h.1'],
+['locate', 'Locate', 'M12 21c-5-6-7-8-7-11a7 7 0 0 1 14 0c0 3-2 5-7 11ZM12 12.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5Z'],
+['trips', 'Trips', 'M6 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM18 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM8 18h8a3.500 3.500 0 0 0 0-7H9a3 3 0 0 1 0-5h7'],
+['profile', 'Profile', 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4.500 20.500c.5-4 3.500-6 7.500-6s7 2 7.500 6']
+];
+const active = { service: 'profile', climate: 'home', alerts: 'home' }[screen] || screen;
+const isWelcome = screen === 'welcome';
+return {
+tall, app: !isWelcome, enter: to('home'), back, backLabel: 'Back to ' + titles[last.screen], mainRef: this.mainRef, enterWelcome: to('welcome'), welcomeNote: 'Your car is ' + (locked ? 'locked' : 'unlocked') + (ajar.length ? '. ' + (ajar.length === 1 ? 'One door is' : ajar.length + ' doors are') + ' open.' : s.boot ? '. The boot is open.' : open.length ? '. ' + (open.length === 1 ? 'One window is' : open.length + ' windows are') + ' open.' : ' and everything is closed.'),
+is: { welcome: isWelcome, home: screen === 'home', car: screen === 'car', climate: screen === 'climate', locate: screen === 'locate', trips: screen === 'trips', service: screen === 'service', alerts: screen === 'alerts', profile: screen === 'profile' },
+sub: { doors: tab === 'doors', windows: tab === 'windows', tyres: tab === 'tyres', health: tab === 'health' },
+go: { alerts: to('alerts'), tyres: to('car', 'tyres'), climate: to('climate'), service: to('service') },
+doors, leftDoors: [doorBtn('FL'), doorBtn('RL')], rightDoors: [doorBtn('FR'), doorBtn('RR')],
+doorHelp: ajar.length ? 'Shut open doors by hand, then lock from here' : 'In this prototype, tap a door to see it open',
+headline: (locked ? 'Locked' : 'Unlocked') + (ajar.length === 1 ? ', ' + dname[ajar[0]].toLowerCase() + ' door open' : ajar.length ? ', ' + ajar.length + ' doors open' : s.boot ? ', boot open' : open.length === 1 ? ', one window open' : open.length ? ', ' + open.length + ' windows open' : loose ? '' : ', all closed'),
+engine: running, lights: s.lights, boot: s.boot, win, tyres: { RL: true },
+engineTap: () => running ? stop() : ajar.length ? this.say('Shut the doors before you start the car') : this.setState({ sheet: true }),
+engineLabel: running ? 'Stop engine' : 'Start engine',
+engineBg: '#4d4d4d', engineFg: '#ffffff',
+anyWin: open.length > 0, winText: open.length === 1 ? names[open[0]] + ' window is open' : open.length + ' windows are open',
+closeAll, lockTap, bootTap,
+lockAction: locked ? 'Unlock doors' : 'Lock doors', doorState: ajar.length ? ajar.length + ' open' : locked ? 'Shut, locked' : 'Shut, unlocked', bootState: s.boot ? 'Close boot' : 'Open boot',
+quick: [
+{ ...pill(locked), label: locked ? 'Locked' : 'Unlocked', tap: lockTap, icon: locked ? 'M6 11h12v9H6ZM8.500 11V8a3.500 3.500 0 0 1 7 0v3' : 'M6 11h12v9H6ZM8.500 11V7a3.500 3.500 0 0 1 6.800-1' },
+{ ...pill(ac), label: ac ? 'AC on' : 'AC', tap: to('climate'), icon: 'M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9M9.500 4.500L12 7l2.500-2.500M9.500 19.500L12 17l2.500 2.500' },
+{ ...pill(false), label: 'Find', tap: to('locate'), icon: 'M12 21c-5-6-7-8-7-11a7 7 0 0 1 14 0c0 3-2 5-7 11ZM12 12.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5Z' },
+{ ...pill(s.boot), label: s.boot ? 'Boot open' : 'Boot', tap: bootTap, icon: 'M3 17h18v-4l-6-2H8L4 5M8 11h7M7 17v2M17 17v2' }
+],
+cabin: ac ? s.temp + 4 + '°C and cooling' : '38°C',
+tabs: [['doors', 'Doors'], ['windows', 'Windows'], ['tyres', 'Tyres'], ['health', 'Health']].map(([id, label]) => ({ label, on: tab === id, bg: tab === id ? '#ffffff' : 'transparent', tap: () => this.setState({ screen: 'car', tab: id }) })),
+leftWins: [winBtn('FL'), winBtn('RL')], rightWins: [winBtn('FR'), winBtn('RR')],
+rlPsi: 27, rlNote: 'psi, low',
+findAir: () => this.say('Nearest air: fuel station, 600 m'),
+health: [['Engine', 'Good'], ['Engine oil', 'Good'], ['Coolant', 'Good'], ['Brake pads', '60% left'], ['Battery', '12.6 volts, good'], ['Tyres', 'One is low', 1]].map(([label, value, w]) => ({ label, value, color: w ? '#222222' : '#222222' })),
+climateHead: ac ? 'Cooling to ' + s.temp + '°' : 'Cool it before you get in',
+temp: s.temp, cooler: () => this.setState({ temp: Math.max(16, s.temp - 1) }), warmer: () => this.setState({ temp: Math.min(28, s.temp + 1) }),
+modes: ['Face', 'Feet', 'Windscreen'].map((x) => ({ ...pill(s.mode === x), label: x, tap: () => this.setState({ mode: x }) })),
+times: [5, 10, 15].map((x) => ({ ...pill(s.mins === x), label: x + ' minutes', tap: () => this.setState({ mins: x }) })),
+mins: s.mins,
+acLabel: ac ? 'Stop cooling' : 'Start engine and AC', acBg: ac ? '#222222' : '#4d4d4d',
+acTap: () => ac ? stop() : ajar.length ? this.say('Shut the doors before you start the car') : running ? this.send('Switching on the AC', 'AC on', { ac: true, engine: true }) : this.setState({ sheet: true }),
+sheet: s.sheet, sheetNo: () => this.setState({ sheet: false }),
+sheetYes: () => this.send('Starting your car', screen === 'climate' ? 'Engine and AC on' : 'Engine on', { engine: true, locked: true, win: shut, ac: screen === 'climate' }),
+checks: [{ t: 'Gear is in neutral' }, { t: 'Handbrake is on' }, { t: s.locked ? 'Doors are locked' : 'Doors will lock first' }, { t: open.length ? 'Open windows will close' : 'Windows are closed' }],
+flash: () => this.send('Asking the car to flash', 'Lights are flashing', { lights: true }),
+horn: () => this.send('Asking the car to beep', 'Horn sounded twice', {}),
+walk: () => this.say('Follow the dotted line for 3 minutes'),
+fence: sw('fence'), pickup: sw('pickup'),
+week: days.map(([day, km]) => ({ day, km, h: Math.round(km * 2.2) + 'px', bg: day === 'Sat' ? '#4d4d4d' : '#cfcfcf' })),
+trips: [['Aundh to home', 'Today, 11:40 am', '6 km'], ['Home to Aundh', 'Today, 9:05 am', '6 km'], ['Office to home', 'Yesterday, 6:50 pm', '13.5 km'], ['Home to office', 'Yesterday, 9:10 am', '13.5 km']].map(([name, when, km]) => ({ name, when, km })),
+dates: dates.map(([day, n], i) => ({ day, n, on: s.date === i, bg: s.date === i ? '#4d4d4d' : '#ffffff', fg: s.date === i ? '#ffffff' : '#222222', tap: () => this.setState({ date: i }) })),
+booked: s.booked, notBooked: !s.booked, bookHead: s.booked ? 'Service booked for ' + dates[s.date].join(' ') : 'Pick a day',
+bookNote: s.pickup ? 'We collect the car from home at 9 am.' : 'Bring the car in by 9 am.',
+book: () => this.send('Booking your service', 'Service booked', { booked: true }), unbook: () => this.setState({ booked: false }),
+rescue: () => this.say('Prototype only: this would call roadside help'),
+addDriver: () => this.say('Invite link copied for a new driver'),
+alerts: [
+...(open.length ? [{ title: open.length === 1 ? names[open[0]] + ' window is open' : open.length + ' windows are open', note: '2 minutes ago', tap: to('car', 'windows') }] : []),
+{ title: 'Rear left tyre is low', note: 'Today, 11:42 am. 27 psi', tap: to('car', 'tyres') },
+{ title: 'Meera unlocked the car', note: 'Yesterday, 9:08 am', tap: to('profile') },
+{ title: 'Service due in 1,240 km', note: 'Thursday', tap: to('service') }
+],
+settings: [['key', 'Use this phone as the key', 'Unlocks over Bluetooth as you walk up'], ['valet', 'Valet mode', 'Locks the boot and limits speed'], ['speed', 'Speed alert', 'Tells you above 100 km an hour'], ['notes', 'Notifications', 'Security and service alerts']].map(([k, label, note]) => ({ ...sw(k), label, note })),
+nav: navs.map(([id, label, icon]) => ({ label, icon, on: active === id, color: active === id ? '#222222' : '#5c5c5c', sw: active === id ? 2.4 : 1.7, tap: to(id) })),
+msg: s.msg, pending: s.pending
+};
+}
+}
+</script>
+</body>
+</html>

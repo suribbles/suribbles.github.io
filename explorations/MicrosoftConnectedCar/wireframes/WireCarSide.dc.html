@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Car, side view</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div role="img" aria-label="Pencil sketch of the car from the side" style="width: 100%; aspect-ratio: 390 / 190; position: relative">
+<sc-if value="{{ side }}" hint-placeholder-val="{{ true }}">
+<img src="img/side-base.png" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%"><sc-if value="{{ rearShut }}" hint-placeholder-val="{{ false }}"><img src="img/side-r0.png" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%"></sc-if><sc-if value="{{ rear }}" hint-placeholder-val="{{ false }}"><img src="img/side-r1.png" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%"></sc-if><sc-if value="{{ frontShut }}" hint-placeholder-val="{{ false }}"><img src="img/side-f0.png" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%"></sc-if><sc-if value="{{ front }}" hint-placeholder-val="{{ false }}"><img src="img/side-f1.png" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%"></sc-if><sc-if value="{{ boot }}" hint-placeholder-val="{{ false }}"><img src="img/side-boot.png" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%"></sc-if><sc-if value="{{ lights }}" hint-placeholder-val="{{ false }}"><img src="img/side-lights.png" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%"></sc-if><sc-if value="{{ engine }}" hint-placeholder-val="{{ false }}"><img src="img/side-engine.png" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%"></sc-if>
+</sc-if>
+<sc-if value="{{ above }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 50%; top: 50%; width: 48%; transform: translate(-50%, -50%) rotate(90deg)"><dc-import name="WireCarTop" doors="{{ doors }}" boot="{{ boot }}" hint-size="100%,350px"></dc-import></div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"doors":{"editor":null},"engine":{"editor":"boolean","default":false},"boot":{"editor":"boolean","default":false},"rearOpen":{"editor":"boolean","default":true},"$preview":{"width":390,"height":190}}'>
+class Component extends DCLogic {
+renderVals() {
+const p = this.props;
+const doors = p.doors || {};
+const above = Object.keys(doors).some((k) => doors[k]);
+const rear = !!(p.rearOpen ?? true);
+return { above, side: !above, doors, engine: !!p.engine, boot: !!p.boot, lights: !!(p.lights || p.engine), rear, rearShut: !rear, front: !!p.frontOpen, frontShut: !p.frontOpen };
+}
+}
+</script>
+</body>
+</html>

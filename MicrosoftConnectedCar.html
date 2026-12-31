@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Microsoft Connected Car case study</title>
-<meta name="claude:search" content="A portfolio case study page about a connected car app for Tata Motors, designed at Microsoft. It covers the problem, a workshop, a persona, a journey map, a brainstorm board, wireframes, final phone screens, a working prototype and design decisions.">
+<meta name="claude:search" content="A portfolio case study page about a connected car app for Tata Motors, designed at Microsoft. It covers the challenge, a workshop, a persona, a journey map, a brainstorm board, wireframes, final phone screens, a working prototype and design decisions.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
 <script src="./scroll-progress.js"></script>
@@ -1319,11 +1319,11 @@ const CASES = {
   tata: {
     badge: 'First in India to build on Microsoft’s connected car platform',
     banner: RES('assets/tata-banner.jpg'), bannerAlt: 'The connected car app on two phones beside a red Tata car: one shows the car locked with a window open, the other shows the driver door open',
-    title: 'Know your car is safe without walking back to it',
+    title: 'Bringing the connected car to Indian car owners',
     project: 'Microsoft Connected Car', year: '2016–2017',
     roleLine: 'Microsoft for Tata Motors · iOS and Android',
     thumb: RES('assets/thumb-tata.jpg'),
-    summary: 'Once you park and walk away, an ordinary car tells you nothing. At Microsoft, I designed a phone app for Tata Motors that lets owners check, control and find their car from anywhere. We shaped it with Tata Motors’ senior leaders in design thinking workshops.',
+    summary: 'Connected cars were still rare in India, and most owners didn’t know what one could do. At Microsoft, I designed a phone app for Tata Motors to introduce the idea: check, control and find your car from anywhere. We shaped it with Tata Motors’ senior leaders in design thinking workshops.',
     hasContext: true,
     context: 'I redrew the screens here in 2026, with a newer Tata car and the TAMO brand. They are not the screens from the original project. The owner and all car data are made up.',
     scope: ['Design thinking workshops', 'Journey mapping', 'Mobile UX', 'iOS and Android'],
@@ -1331,9 +1331,9 @@ const CASES = {
     tldr: [
       { k: 'Role', v: 'Senior UX Designer at Microsoft' },
       { k: 'Client', v: 'Tata Motors' },
-      { k: 'The user', v: 'A car owner who has parked, walked away and can no longer see the car' },
-      { k: 'The problem', v: 'You have to stand next to your car to know if it is locked, shut, cool, or fit to drive' },
-      { k: 'How we worked', v: 'Design thinking workshops with Tata Motors’ senior leaders: journey map, problem statement, brainstorm, then screens on the whiteboard' },
+      { k: 'The user', v: 'A Tata car owner' },
+      { k: 'The challenge', v: 'Give Indian car owners the connected car experience. It was altogether new to them, so nobody was asking for it' },
+      { k: 'How we worked', v: 'Design thinking workshops with Tata Motors’ senior leaders: journey map, design goal, brainstorm, then screens on the whiteboard' },
       { k: 'What I designed', v: 'One app to check the car, lock it, close windows, start and cool it, find it, see trips and book a service' },
       { k: 'Key decision', v: 'Open with the answer in plain words, such as “Locked” and “Rear right window is open”, and put the fix right beside it' },
       { k: 'Left out of the MVP', v: 'A driving score and live cameras. We refined both, but did not develop them' }
@@ -1343,7 +1343,7 @@ const CASES = {
       { title: 'Open with one sentence, not a dashboard',
         chose: 'The first things you read are the answer: “Locked”, then “Rear right window is open”. The car’s picture shows the same thing, and the button to fix it sits just below.',
         didnt: 'A home screen full of equal-sized tiles for every feature.',
-        why: 'People open this app because of a worry. They want a yes or no first, and features second.',
+        why: 'A connected car was new to everyone who would open this app. One clear line about their own car explains the whole idea in a second.',
         cost: 'Trips, service and settings are one tap further away.' },
       { title: 'Show problems on the car itself',
         chose: 'An open door is open in the picture. A low tyre is marked at its own corner.',
@@ -1371,38 +1371,38 @@ const CASES = {
         { when: '16 February 2017', title: 'Tata Motors and Microsoft announce their partnership', body: 'It was reported as the first deal of its kind in India. Carmakers such as Toyota, Ford and Renault-Nissan already had one abroad.', src: 'India Brand Equity Foundation', url: 'https://www.ibef.org/news/tata-motors-partners-with-microsoft-for-new-car-products', col: 'var(--red)', line: '1px solid rgba(var(--ink),0.12)' },
         { when: 'July 2018', title: 'Maruti Suzuki launches Suzuki Connect', body: 'India’s largest carmaker brings car tracking, live status and alerts to its Nexa customers.', src: 'Maruti Suzuki', url: 'https://www.marutisuzuki.com/corporate/media/press-releases/2018/july/maruti-suzuki-launches-suzuki-connect', col: 'rgba(var(--ink),0.6)', line: '1px solid rgba(var(--ink),0.12)' }
       ] },
-      SEC('02', 'The problem', 'Walk away, and your car goes silent.', true),
-      { isChallengeMix: true, pre: 'Your phone can tell you the weather in another country. It can’t tell you if your own car is locked. ', bold: 'The only way to know how your car is doing is to go and stand next to it', post: ', and by then the window has been open all afternoon.' },
-      L('Five everyday problems', 'Small on their own. Together, they are what owning a car feels like.', [
-        ['“Did I lock it?”', 'You remember the car in the lift, at your desk, in a meeting. The only check is a walk back.'],
-        ['The car is an oven', 'A car parked in the sun is painful to get into, and the first ten minutes of the drive are the worst.'],
-        ['“Which level was I on?”', 'Basement parking looks the same on every floor.'],
-        ['Small faults stay quiet', 'A slow puncture says nothing until the tyre is flat.'],
-        ['Papers live in the glovebox', 'Service dates, insurance and the helpline number are in the car, which is where you aren’t.']]),
+      SEC('02', 'The challenge', 'You can’t miss what you have never had.', true),
+      { isChallengeMix: true, pre: 'This project didn’t start with a complaint. Nobody was asking for a connected car, because ', bold: 'most owners didn’t know a car could talk to their phone', post: '. Our job was to bring them something altogether new, and make it feel natural from the first day.' },
+      L('What a connected car could bring', 'Five everyday moments that owners simply accepted as normal.', [
+        ['Check it from anywhere', 'Owners walk back to see if the car is locked. Now they can look at their phone.'],
+        ['Get into a cool car', 'A car parked in the sun gets hot. Few people would think of cooling it before they reach it.'],
+        ['Let the car say where it is', 'In a basement, owners search floor by floor. The car can lead them to it.'],
+        ['Hear about faults early', 'A slow puncture is usually found when the tyre is flat. The car can speak up sooner.'],
+        ['Carry the papers in the phone', 'Service dates, insurance and the helpline number have always lived in the glovebox.']]),
       SEC('03', 'Design thinking with Tata Motors', 'Senior leaders, holding the markers.', true),
       img1(I('workshop-adp-ff3.jpg', 'Customer workshop at Tata Motors. The whiteboard shows Home, Climate and Location screens, a list of features and the key scenarios')),
-      P('The people who decide were the people who designed. ', 'We ran design thinking workshops with senior leaders from Tata Motors. We mapped the owner’s day, agreed on one problem, brainstormed, and sketched the screens together. The whiteboard in this photo already has the app’s bones: Home, Climate and Location, and the line from app to cloud to vehicle.'),
+      P('The people who decide were the people who designed. ', 'We ran design thinking workshops with senior leaders from Tata Motors. We mapped the owner’s day, agreed on one goal, brainstormed, and sketched the screens together. The whiteboard in this photo already has the app’s bones: Home, Climate and Location, and the line from app to cloud to vehicle.'),
       img1(I('tata-team-sketch.jpg', 'My sketch of the Microsoft team that travelled to Pune for the workshops, eleven people standing in a row')),
       P('We went to them. ', 'This is my sketch of the Microsoft team that travelled to Tata Motors in Pune for the workshops. It meant the leaders who would live with the decisions helped make them.'),
-      L('What we did in the room', 'Each step fed the next, so nobody argued about screens before agreeing on the problem.', [
+      L('What we did in the room', 'Each step fed the next, so nobody argued about screens before agreeing on the goal.', [
         ['Mapped the journey', 'One owner, one working day, and every moment the car crosses his mind.'],
-        ['Agreed on the problem', 'One statement of what the app had to solve.'],
+        ['Agreed on the goal', 'One statement of what the app should bring to owners.'],
         ['Brainstormed widely', 'Ideas on sticky notes, then grouped into themes.'],
         ['Picked four scenarios', 'Remote access, pre-cooling, find my car and vehicle health. They are still on the whiteboard.'],
         ['Drew the screens', 'Boxes on the whiteboard, then wireframes.']]),
       { isPersona: true, k: 'Who we designed for',
         initials: 'RD', photo: RES('assets/persona-rohan.png'), noPhoto: false, photoAlt: 'Sketch of Rohan, a car owner in a checked shirt', name: 'Rohan Deshmukh',
-        role: 'Project manager in Pune. First-time owner of a new car, shared with his wife Meera.',
+        role: 'Tata car owner. Project manager in Pune, shares the car with his wife Meera.',
         stats: [ { v: '1 car', k: 'two drivers' }, { v: '6th floor', k: 'office, no view of the car' }, { v: 'Basement', k: 'parking, three levels' } ],
-        quote: '“I’m in a meeting on the sixth floor, and I can’t remember if I locked the car.”',
+        quote: '“I didn’t know my car could do that.”',
         cols: [
-          { title: 'Wants', items: [ { t: 'To know the car is safe without walking back' }, { t: 'To get into a cool car in May' }, { t: 'Meera to drive without swapping keys' } ] },
-          { title: 'Gets stuck on', items: [ { t: 'Forgotten windows on busy mornings' }, { t: 'Losing the car in the basement' }, { t: 'Noticing a soft tyre too late' } ] },
+          { title: 'Wants', items: [ { t: 'Peace of mind about the car' }, { t: 'To get into a cool car in May' }, { t: 'Meera to drive without swapping keys' } ] },
+          { title: 'Puts up with', items: [ { t: 'Forgotten windows on busy mornings' }, { t: 'Losing the car in the basement' }, { t: 'Noticing a soft tyre too late' } ] },
           { title: 'Does today', items: [ { t: 'Walks back down to check the doors' }, { t: 'Presses the key and listens for the beep' }, { t: 'Keeps service papers in the glovebox' } ] },
           { title: 'Needs from the app', items: [ { t: 'The answer at first glance' }, { t: 'A fix on the same screen' }, { t: 'Proof that the car has done it' } ] }
         ],
         note: 'Rohan and Meera are fictional.' },
-      SEC('04', 'The journey map', 'One working day with a parked car.', true),
+      SEC('04', 'The journey map', 'One ordinary day, and where a connected car fits in.', true),
       { isJourney: true, items: [
         { when: '9:10 am', stage: 'Parks and runs', does: 'Late for a meeting. Grabs his bag and heads for the lift.', thinks: '“Did I hear it beep?”', could: 'Act as the key, and lock as he walks off' },
         { when: '11:30 am', stage: 'Remembers', does: 'Sits in the meeting and thinks about the back window.', thinks: '“I can’t walk out to check a window.”', could: 'Show what’s open, and close it' },
@@ -1411,8 +1411,8 @@ const CASES = {
         { when: '6:40 pm', stage: 'Drives home', does: 'The car pulls a little to one side.', thinks: '“Is that tyre going flat?”', could: 'Warn about the tyre days earlier' }
       ] },
       { isCaption: true, text: 'Redrawn for this case study, around the scenarios on the workshop whiteboard.' },
-      SEC('05', 'Problem statement', 'One question behind every screen.', true),
-      { isStatementHl: true, text: 'How might we let owners know their car is fine, ', hl: 'and fix it if it isn’t, from wherever they are?' },
+      SEC('05', 'Design goal', 'One question behind every screen.', true),
+      { isStatementHl: true, text: 'How might we give Indian car owners their first connected car, ', hl: 'and make it useful from the very first day?' },
       { isCaption: true, text: 'Reworded for this case study.' },
       SEC('06', 'Brainstorming', 'Many notes, five groups.', true),
       { isBoard: true, cols: [
@@ -1437,7 +1437,7 @@ const CASES = {
       { isLive: true, isProto: true, k: 'Working prototype', title: 'Try the app yourself', text: 'Close the window, open a door and try to lock the car, or start it and cool it down.', url: 'explorations/MicrosoftConnectedCar/', label: 'Open prototype ↗' },
       { isLink: true, k: 'Figma file', title: 'Screens and flows.', text: 'The finished screens and the wireframes, both clickable.', url: 'https://www.figma.com/design/S4xZYQkf9jDl7TqAtQC7O9/Microsoft-Connected-Car', label: 'Open in Figma ↗' },
       SEC('09', 'Left out of the MVP', 'Two good ideas we chose not to build yet.', true),
-      P('We refined and discussed both. Neither was developed. ', 'The MVP had one job: tell owners their car is fine, and fix it if it isn’t. A driving score and live cameras went further than that, so they stopped at wireframes.'),
+      P('We refined and discussed both. Neither was developed. ', 'The MVP had one job: introduce owners to a connected car through the few things they would use every day. A driving score and live cameras went further than that, so they stopped at wireframes.'),
       PH('140px', ['w-drive', 'Driving score', 'Rates the driver on speed, braking, acceleration, bumps and mileage.', 'Wireframe of the driving score screen: 86, smooth driving, with a bar for each of five measures'], ['w-cameras', 'Cameras', 'Dashboard, front, side, back and inside. Switch them on while the car is parked.', 'Wireframe of the cameras screen with a pencil sketch from the dashboard camera'], ['w-breakin', 'Break-in recording', 'Someone tries the door without a key, and every camera records for 30 seconds.', 'Wireframe of the break-in screen: a sketch of a hooded person reaching for the door handle, 12 of 30 seconds recorded']),
       L('Why the driving score waited', 'A score has to feel fair, or people stop opening the app.', [
         ['It judges the road too', 'Potholes and speed breakers look like bad driving to a sensor.'],
@@ -1452,7 +1452,7 @@ const CASES = {
       SEC('10', 'The team', 'It takes a lot of people to lock one car door.', true),
       img1(I('tata-team.jpg', 'The Tata Motors Connected Car team from Microsoft at a team lunch, 28 February 2017')),
       P('Design was one part of a big team effort. ', 'This is the Tata Motors Connected Car team at Microsoft, at a team lunch on 28 February 2017.'),
-      { isStatement: true, text: 'The best thing a car app can say is: you can stop worrying.' }
+      { isStatement: true, text: 'A good new idea soon feels as if it was always there.' }
     ],
     noQuote: true,
     quote: { pre: '', hl: '', post: '', name: '', role: '', img: '' }

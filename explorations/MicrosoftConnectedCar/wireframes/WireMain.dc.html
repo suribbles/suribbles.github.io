@@ -72,7 +72,8 @@ body{margin:0}
 </div>
 <button onClick="{{ go.tyres }}" style="width: 100%; min-height: 60px; border: 0; border-bottom: 1px solid #bdbdbd; background: transparent; padding: 0; display: flex; justify-content: space-between; align-items: center; font-size: 16px; text-align: left"><span>Tyre pressure</span><strong style="font-weight: 700; color: #222222">Rear left is low</strong></button>
 <button onClick="{{ go.climate }}" style="width: 100%; min-height: 60px; border: 0; border-bottom: 1px solid #bdbdbd; background: transparent; padding: 0; display: flex; justify-content: space-between; align-items: center; font-size: 16px; text-align: left"><span>Inside the car</span><strong style="font-weight: 700">{{ cabin }}</strong></button>
-<button onClick="{{ go.service }}" style="width: 100%; min-height: 60px; border: 0; background: transparent; padding: 0; display: flex; justify-content: space-between; align-items: center; font-size: 16px; text-align: left"><span>Next service</span><strong style="font-weight: 700">In 1,240 km</strong></button>
+<button onClick="{{ go.service }}" style="width: 100%; min-height: 60px; border: 0; border-bottom: 1px solid #bdbdbd; background: transparent; padding: 0; display: flex; justify-content: space-between; align-items: center; font-size: 16px; text-align: left"><span>Next service</span><strong style="font-weight: 700">In 1,240 km</strong></button>
+<button onClick="{{ go.cameras }}" style="width: 100%; min-height: 60px; border: 0; background: transparent; padding: 0; display: flex; justify-content: space-between; align-items: center; font-size: 16px; text-align: left"><span>Cameras</span><strong style="font-weight: 700">{{ camRow }}</strong></button>
 </div>
 </div>
 </sc-if>
@@ -206,13 +207,59 @@ body{margin:0}
 </div>
 <p style="margin: 12px 0 0; padding-top: 12px; border-top: 1px solid #bdbdbd; color: #5c5c5c; font-size: 15px">Kilometres a day. 9.6 litres used, 16 km a litre</p>
 </div>
-<div style="background: #ffffff; border: 1.500px solid #777777; border-radius: 4px; padding: 16px; display: flex; gap: 18px; align-items: center">
+<button onClick="{{ go.drive }}" style="width: 100%; text-align: left; font-size: 16px; line-height: 1.35; background: #ffffff; border: 1.500px solid #777777; border-radius: 4px; padding: 16px; display: flex; gap: 18px; align-items: center">
 <svg viewBox="0 0 84 84" width="84" height="84" role="img" aria-label="Driving score 86 out of 100" style="flex: none"><circle cx="42" cy="42" r="36" fill="none" stroke="#dddddd" stroke-width="8"></circle><circle cx="42" cy="42" r="36" fill="none" stroke="#4d4d4d" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="86 100" transform="rotate(-90 42 42)"></circle><text x="42" y="51" text-anchor="middle" font-size="27" font-weight="600" fill="#222222">86</text></svg>
-<div><strong style="font-size: 18px; font-weight: 700">Smooth driving</strong><p style="margin: 4px 0 0; font-size: 15px; color: #5c5c5c">Two hard stops and one fast start. No speeding.</p></div>
-</div>
+<span><strong style="display: block; font-size: 18px; font-weight: 700">Smooth driving</strong><span style="display: block; margin: 4px 0 0; font-size: 15px; color: #5c5c5c">Two hard stops and one fast start. No speeding.</span></span></button>
 <div style="background: #ffffff; border: 1.500px solid #777777; border-radius: 4px; padding: 0 16px">
 <sc-for list="{{ trips }}" as="t" hint-placeholder-count="4"><div style="padding: 12px 0; border-bottom: 1px solid #bdbdbd; display: flex; justify-content: space-between; align-items: center"><span><strong style="display: block; font-weight: 700">{{ t.name }}</strong><span style="font-size: 14px; color: #5c5c5c">{{ t.when }}</span></span><span>{{ t.km }}</span></div></sc-for>
 </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ is.drive }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 16px 16px 24px; display: flex; flex-direction: column; gap: 14px">
+<span style="align-self: flex-start; border: 1.500px dashed #777777; border-radius: 4px; padding: 3px 10px; font-size: 13px; color: #5c5c5c">Explored, not in the MVP</span>
+<div style="display: flex; gap: 18px; align-items: center">
+<svg viewBox="0 0 84 84" width="104" height="104" role="img" aria-label="Driving score 86 out of 100" style="flex: none"><circle cx="42" cy="42" r="36" fill="none" stroke="#dddddd" stroke-width="8"></circle><circle cx="42" cy="42" r="36" fill="none" stroke="#4d4d4d" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="86 100" transform="rotate(-90 42 42)"></circle><text x="42" y="51" text-anchor="middle" font-size="27" font-weight="600" fill="#222222">86</text></svg>
+<div><h1 style="margin: 0; font-size: 25px; line-height: 1.1; font-weight: 700">Smooth driving</h1><p style="margin: 6px 0 0; font-size: 15px; color: #5c5c5c">This week, over 154 km. Up 4 from last week</p></div>
+</div>
+<div style="background: #ffffff; border: 1.500px solid #777777; border-radius: 4px; padding: 0 16px">
+<sc-for list="{{ marks }}" as="m" hint-placeholder-count="5"><div style="padding: 13px 0; border-bottom: 1px solid #bdbdbd"><div style="display: flex; justify-content: space-between; align-items: baseline"><strong style="font-weight: 700">{{ m.label }}</strong><strong style="font-weight: 700">{{ m.n }}</strong></div><div style="margin-top: 7px; height: 8px; border-radius: 4px; background: #dddddd"><div style="width: {{ m.w }}; height: 8px; border-radius: 4px; background: {{ m.bg }}"></div></div><div style="margin-top: 6px; font-size: 14px; color: #5c5c5c">{{ m.note }}</div></div></sc-for>
+</div>
+<div style="background: #ffffff; border: 2.500px solid #222222; border-radius: 4px; padding: 16px"><strong style="font-weight: 700; font-size: 18px">Brake a little earlier</strong><p style="margin: 4px 0 0">Both hard stops were on the way to the office.</p></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ is.cameras }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 16px 16px 24px; display: flex; flex-direction: column; gap: 14px">
+<span style="align-self: flex-start; border: 1.500px dashed #777777; border-radius: 4px; padding: 3px 10px; font-size: 13px; color: #5c5c5c">Explored, not in the MVP</span>
+<div><h1 style="margin: 0; font-size: 25px; line-height: 1.1; font-weight: 700">Cameras</h1><p style="margin: 6px 0 0; font-size: 15px; color: #5c5c5c">{{ camNote }}</p></div>
+<sc-if value="{{ camOn }}" hint-placeholder-val="{{ true }}">
+<div style="position: relative; border: 1.500px solid #777777; border-radius: 4px; overflow: hidden; background: #ffffff; height: 210px"><img src="{{ camSrc }}" alt="{{ camAlt }}" style="display: block; width: 100%; height: 210px; object-fit: cover"><span style="position: absolute; left: 10px; top: 10px; background: #222222; color: #ffffff; border-radius: 4px; padding: 3px 9px; font-size: 13px; font-weight: 700">{{ camTag }}</span></div>
+</sc-if>
+<sc-if value="{{ camOff }}" hint-placeholder-val="{{ false }}">
+<div style="border: 1.500px dashed #777777; border-radius: 4px; height: 210px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: #5c5c5c"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 7h12v10H3ZM15 11l6-3v8l-6-3M3 3l18 18"></path></svg>All cameras are off</div>
+</sc-if>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; background: #ededed; border-radius: 6px; padding: 4px">
+<sc-for list="{{ camTabs }}" as="t" hint-placeholder-count="5"><button onClick="{{ t.tap }}" aria-pressed="{{ t.on }}" style="height: 44px; border: 1.500px solid #777777; border-radius: 6px; background: {{ t.bg }}; color: {{ t.fg }}; padding: 0; font-size: 14px; font-weight: 700">{{ t.label }}</button></sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><button onClick="{{ camPower }}" style="height: 52px; border: 1.500px solid #777777; border-radius: 6px; background: #ffffff; color: #222222; font-size: 16px; font-weight: 700">{{ camPowerLabel }}</button><button onClick="{{ camRec }}" style="height: 52px; border: 1.500px solid #777777; border-radius: 6px; background: #4d4d4d; color: #ffffff; font-size: 16px; font-weight: 700">{{ camRecLabel }}</button></div>
+<button onClick="{{ guard.tap }}" role="switch" aria-checked="{{ guard.on }}" style="width: 100%; min-height: 76px; border: 1.500px solid #777777; border-radius: 4px; background: #ffffff; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px; text-align: left; font-size: 16px"><span><strong style="display: block; font-weight: 700">Record if someone tries the door</strong><span style="font-size: 14px; color: #5c5c5c">Without a key, all cameras record for 30 seconds</span></span><span style="flex: none; width: 52px; height: 32px; border-radius: 16px; background: {{ guard.bg }}; position: relative"><span style="position: absolute; top: 4px; left: {{ guard.x }}; width: 24px; height: 24px; border-radius: 50%; background: #ffffff; box-shadow: 0 0 0 1px #777777"></span></span></button>
+<button onClick="{{ go.breakin }}" style="width: 100%; min-height: 60px; border: 1.500px solid #777777; border-radius: 4px; background: #ffffff; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; font-size: 16px"><span><strong style="display: block; font-weight: 700">Driver door, 2:14 am</strong><span style="font-size: 14px; color: #5c5c5c">Today. 5 cameras, 30 seconds</span></span><strong style="font-weight: 700; text-decoration: underline">Open</strong></button>
+</div>
+</sc-if>
+
+<sc-if value="{{ is.breakin }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 16px 16px 24px; display: flex; flex-direction: column; gap: 14px">
+<span style="align-self: flex-start; border: 1.500px dashed #777777; border-radius: 4px; padding: 3px 10px; font-size: 13px; color: #5c5c5c">Explored, not in the MVP</span>
+<div><h1 style="margin: 0; font-size: 25px; line-height: 1.1; font-weight: 700">Someone tried your door</h1><p style="margin: 6px 0 0; font-size: 15px; color: #5c5c5c">Driver door, 2:14 am. No key nearby</p></div>
+<div style="position: relative; border: 2.500px solid #222222; border-radius: 4px; overflow: hidden; background: #ffffff; height: 210px"><img src="img/cam-side-alert.png" alt="Side camera sketch: a person in a hood reaches for the door handle" style="display: block; width: 100%; height: 210px; object-fit: cover"><span style="position: absolute; left: 10px; top: 10px; background: #222222; color: #ffffff; border-radius: 4px; padding: 3px 9px; font-size: 13px; font-weight: 700">Side</span></div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{ thumbs }}" as="t" hint-placeholder-count="4"><div style="text-align: center; font-size: 13px; color: #5c5c5c"><img src="{{ t.src }}" alt="" style="display: block; width: 100%; height: 50px; object-fit: cover; border: 1.500px solid #777777; border-radius: 4px; box-sizing: border-box; margin-bottom: 4px">{{ t.label }}</div></sc-for>
+</div>
+<div style="background: #ffffff; border: 1.500px solid #777777; border-radius: 4px; padding: 14px 16px"><div style="display: flex; justify-content: space-between"><strong style="font-weight: 700">{{ recLabel }}</strong><span>{{ recTime }}</span></div><div style="margin-top: 9px; height: 8px; border-radius: 4px; background: #dddddd"><div style="width: {{ recW }}; height: 8px; border-radius: 4px; background: #222222"></div></div></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><button onClick="{{ horn }}" style="height: 52px; border: 1.500px solid #777777; border-radius: 6px; background: #4d4d4d; color: #ffffff; font-size: 16px; font-weight: 700">Sound horn</button><button onClick="{{ callHelp }}" style="height: 52px; border: 1.500px solid #777777; border-radius: 6px; background: #ffffff; color: #222222; font-size: 16px; font-weight: 700">Call 112</button></div>
+<button onClick="{{ shareClip }}" style="height: 52px; border: 1.500px solid #777777; border-radius: 6px; background: #ffffff; color: #222222; font-size: 16px; font-weight: 700">Share the clip</button>
 </div>
 </sc-if>
 
@@ -316,13 +363,13 @@ body{margin:0}
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"start":{"editor":"enum","options":["welcome","home","doors","windows","tyres","health","climate","locate","trips","service","alerts","profile"],"default":"welcome"},"tall":{"editor":null,"default":844},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"start":{"editor":"enum","options":["welcome","home","doors","windows","tyres","health","climate","locate","trips","service","alerts","profile","drive","cameras","breakin"],"default":"welcome"},"tall":{"editor":null,"default":844},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
 state = {
 screen: null, tab: null, locked: true, engine: null, ac: null, boot: false, lights: false,
 win: null, doors: null, hist: [],
 temp: 22, mode: 'Face', mins: 10, date: 1, booked: false,
-fence: true, pickup: true, key: true, valet: false, speed: true, notes: true,
+fence: true, pickup: true, guard: true, cam: 'dash', camOn: null, camRec: false, rec: 0, key: true, valet: false, speed: true, notes: true,
 msg: '', pending: false, sheet: false
 };
 timers = [];
@@ -352,9 +399,9 @@ if (x === screen && (!t || t === tab)) return;
 const fresh = x === 'welcome' || screen === 'welcome';
 this.jump(x, t || tab, fresh ? [] : [...s.hist, { screen, tab, y: this.main ? this.main.scrollTop : 0 }].slice(-20), 0);
 };
-const parent = { home: 'welcome', service: 'profile' }[screen] || 'home';
+const parent = { home: 'welcome', service: 'profile', drive: 'trips', breakin: 'cameras' }[screen] || 'home';
 const last = s.hist[s.hist.length - 1] || { screen: parent, tab, y: 0 };
-const titles = { welcome: 'the welcome screen', home: 'Home', car: 'My car', climate: 'AC', locate: 'Locate', trips: 'Trips', service: 'Service', alerts: 'Alerts', profile: 'Profile' };
+const titles = { welcome: 'the welcome screen', home: 'Home', car: 'My car', climate: 'AC', locate: 'Locate', trips: 'Trips', service: 'Service', alerts: 'Alerts', profile: 'Profile', drive: 'Driving score', cameras: 'Cameras', breakin: 'the recording' };
 const back = () => this.jump(last.screen, last.tab, s.hist.slice(0, -1), last.y);
 const names = { FL: 'Front left', FR: 'Front right', RL: 'Rear left', RR: 'Rear right' };
 const shut = { FL: false, FR: false, RL: false, RR: false };
@@ -386,13 +433,28 @@ const navs = [
 ['trips', 'Trips', 'M6 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM18 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM8 18h8a3.500 3.500 0 0 0 0-7H9a3 3 0 0 1 0-5h7'],
 ['profile', 'Profile', 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4.500 20.500c.5-4 3.500-6 7.500-6s7 2 7.500 6']
 ];
-const active = { service: 'profile', climate: 'home', alerts: 'home' }[screen] || screen;
+const active = { service: 'profile', climate: 'home', alerts: 'home', drive: 'trips', cameras: 'home', breakin: 'home' }[screen] || screen;
 const isWelcome = screen === 'welcome';
+const cams = [['dash', 'Dash', 'img/cam-dash.png', 'Dashboard camera sketch: the road ahead over the bonnet'], ['front', 'Front', 'img/cam-front.png', 'Front camera sketch: a parking bay and a wall'], ['side', 'Side', 'img/cam-side.png', 'Side camera sketch: the doors and the pavement'], ['back', 'Back', 'img/cam-back.png', 'Back camera sketch: parking lines and a car behind'], ['inside', 'Inside', 'img/cam-inside.png', 'Inside camera sketch: the empty seats']];
+const camOn = s.camOn === null ? start === 'cameras' : s.camOn;
+const camNow = cams.find((c) => c[0] === s.cam);
+const breakin = () => { to('breakin')(); this.clear(); this.setState({ msg: '', pending: false, rec: 12 }); const tick = () => { this.setState((p) => ({ rec: Math.min(30, p.rec + 1) })); if (this.state.rec < 30) this.later(tick, 1000); }; this.later(tick, 1000); };
+const recNow = s.rec || 12;
 return {
 tall, app: !isWelcome, enter: to('home'), back, backLabel: 'Back to ' + titles[last.screen], mainRef: this.mainRef, enterWelcome: to('welcome'), welcomeNote: 'Your car is ' + (locked ? 'locked' : 'unlocked') + (ajar.length ? '. ' + (ajar.length === 1 ? 'One door is' : ajar.length + ' doors are') + ' open.' : s.boot ? '. The boot is open.' : open.length ? '. ' + (open.length === 1 ? 'One window is' : open.length + ' windows are') + ' open.' : ' and everything is closed.'),
-is: { welcome: isWelcome, home: screen === 'home', car: screen === 'car', climate: screen === 'climate', locate: screen === 'locate', trips: screen === 'trips', service: screen === 'service', alerts: screen === 'alerts', profile: screen === 'profile' },
+is: { welcome: isWelcome, home: screen === 'home', car: screen === 'car', climate: screen === 'climate', locate: screen === 'locate', trips: screen === 'trips', service: screen === 'service', alerts: screen === 'alerts', profile: screen === 'profile', drive: screen === 'drive', cameras: screen === 'cameras', breakin: screen === 'breakin' },
 sub: { doors: tab === 'doors', windows: tab === 'windows', tyres: tab === 'tyres', health: tab === 'health' },
-go: { alerts: to('alerts'), tyres: to('car', 'tyres'), climate: to('climate'), service: to('service') },
+go: { alerts: to('alerts'), tyres: to('car', 'tyres'), climate: to('climate'), service: to('service'), drive: to('drive'), cameras: to('cameras'), breakin },
+marks: [['Speed', 95, 'Never above the limit'], ['Braking', 74, 'Two hard stops'], ['Acceleration', 82, 'One fast start'], ['Bumps', 85, 'Slowed down for most speed breakers'], ['Mileage', 91, '16 km a litre']].map(([label, n, note]) => ({ label, n, note, w: n + '%', bg: n < 80 ? '#222222' : '#777777' })),
+camOn, camOff: !camOn, camRow: camOn ? 'On' : 'Off, tap to look', camNote: camOn ? 'Parked on Baner Road. Engine off' : 'Switch them on while the car is parked',
+camSrc: camNow[2], camAlt: camNow[3], camTag: s.camRec ? 'Recording' : 'Live',
+camTabs: cams.map(([id, label]) => ({ label, on: s.cam === id, bg: s.cam === id ? '#4d4d4d' : '#ffffff', fg: s.cam === id ? '#ffffff' : '#222222', tap: () => this.setState({ cam: id }) })),
+camPower: () => camOn ? this.send('Switching cameras off', 'Cameras are off', { camOn: false, camRec: false }) : this.send('Waking the cameras', 'Cameras are on', { camOn: true }), camPowerLabel: camOn ? 'Switch off' : 'Switch on',
+camRec: () => !camOn ? this.say('Switch the cameras on first') : s.camRec ? this.send('Saving the recording', 'Recording saved', { camRec: false }) : this.send('Starting to record', 'Recording', { camRec: true }), camRecLabel: s.camRec ? 'Stop recording' : 'Record',
+guard: sw('guard'),
+thumbs: cams.filter((c) => c[0] !== 'side').map((c) => ({ label: c[1], src: c[2] })),
+recLabel: recNow < 30 ? 'All 5 cameras recording' : 'Saved from all 5 cameras', recTime: recNow + ' of 30 s', recW: Math.round(recNow / 30 * 100) + '%',
+callHelp: () => this.say('Prototype only: this would call 112'), shareClip: () => this.say('Link to the clip copied'),
 doors, leftDoors: [doorBtn('FL'), doorBtn('RL')], rightDoors: [doorBtn('FR'), doorBtn('RR')],
 doorHelp: ajar.length ? 'Shut open doors by hand, then lock from here' : 'In this prototype, tap a door to see it open',
 headline: (locked ? 'Locked' : 'Unlocked') + (ajar.length === 1 ? ', ' + dname[ajar[0]].toLowerCase() + ' door open' : ajar.length ? ', ' + ajar.length + ' doors open' : s.boot ? ', boot open' : open.length === 1 ? ', one window open' : open.length ? ', ' + open.length + ' windows open' : loose ? '' : ', all closed'),
@@ -439,6 +501,7 @@ rescue: () => this.say('Prototype only: this would call roadside help'),
 addDriver: () => this.say('Invite link copied for a new driver'),
 alerts: [
 ...(open.length ? [{ title: open.length === 1 ? names[open[0]] + ' window is open' : open.length + ' windows are open', note: '2 minutes ago', tap: to('car', 'windows') }] : []),
+{ title: 'Someone tried the driver door', note: 'Today, 2:14 am. All cameras recorded', tap: breakin },
 { title: 'Rear left tyre is low', note: 'Today, 11:42 am. 27 psi', tap: to('car', 'tyres') },
 { title: 'Meera unlocked the car', note: 'Yesterday, 9:08 am', tap: to('profile') },
 { title: 'Service due in 1,240 km', note: 'Thursday', tap: to('service') }

@@ -287,7 +287,7 @@ const CASES = {
     project: 'Digital Control Tower', year: '2024',
     roleLine: 'UX Lead, EBC Enabler / Presenter',
     thumb: 'assets/thumb-dct.jpg',
-    summary: 'A single, glance-first platform giving CXOs a live, cross-functional view of every critical workflow — Tech, Finance, HR, Legal, IT, Support — and a centerpiece of every Executive Briefing Center presentation.',
+    summary: 'A single, glance-first platform giving CXOs a live, cross-functional view of every critical workflow — Tech, Finance, HR, Legal, IT, Support. For customer briefings, we rebuilt it in that customer’s own brand, so executives saw their company on the screen, not ours.',
     scope: ['Executive Stakeholders', 'Cross-functional Systems', 'Overall UX'],
     tldr: [
       { k: 'Role', v: 'UX Lead · EBC Presenter' },
@@ -295,19 +295,37 @@ const CASES = {
       { k: 'Timeline', v: '2024' },
       { k: 'What I owned', v: 'Interviewed the CEO, CFO, COO and CIO; distilled three design principles (glanceability, story over data, one layer of drill-down); designed the three-layer system and a visual grammar reusable across every function.' },
       { k: 'Key decision', v: 'Capped drill-down at one layer, keeping it a decision surface rather than an analytics tool.' },
-      { k: 'Influence', v: 'The visual grammar became the template for 8 other executive dashboards; brand-customized builds for customer briefings such as FedEx, Walmart and Nike.' }
+      { k: 'For customers', v: 'Brand-customized builds for customer briefings such as FedEx, Walmart and Nike, tested before each presentation.' },
+      { k: 'Influence', v: 'The visual grammar became the template for 8 other executive dashboards.' }
     ],
-    impact: ['20% sales increase influenced via C-suite EBCs in year one', '45+ EBC sessions completed'],
+    impact: ['20% sales increase influenced via C-suite EBCs in year one', '45+ EBC sessions completed', '8 executive dashboards built on its visual grammar', 'Rebuilt in the customer’s own brand for briefings such as FedEx, Walmart and Nike'],
     decisions: [{ title: 'Show the story first, the number second',
       chose: 'Status rings, trend arrows, sparklines and colour-coded dependency lines as the primary signal, with exact figures secondary.',
       didnt: 'Number-dense scorecards and tables, the format of the static reports it replaced.',
       why: "The design principle was that an executive should understand their function's health in under 10 seconds. In EBC sessions on large screens, patterns read across a room and tables don't.",
-      cost: 'Less precision at a glance, and a real accessibility risk from relying on colour.' }],
+      cost: 'Less precision at a glance, and a real accessibility risk from relying on colour.' },
+      { title: 'Rebuild it for each customer, instead of one generic demo',
+      chose: 'The customer’s own colours, typeface, shapes and leadership roles on every screen, over one shared layout.',
+      didnt: 'One ServiceNow-branded demo for everybody, with the customer’s logo added in a corner.',
+      why: 'We were telling customers that we understood their company. Seeing their own brand on the screen made that believable before anyone spoke.',
+      cost: 'A design and testing round for each customer. One shared layout kept it manageable.' }],
     role: ['UX Lead', 'EBC Enabler / Presenter'],
     blocks: [
       img1(I('dct-hero.jpg', 'Digital Control Tower')),
       P('The Digital Control Tower ', "is a single, glance-first platform giving the C-suite an instant, bird's-eye view of every critical workflow running across the company — Tech, Finance, HR, Legal, IT, and Customer Support — and a defining centerpiece of every Executive Briefing Center (EBC) presentation."),
       { isChallenge: true, text: 'Our organization ran on dozens of siloed, function-specific tools. CXOs had no real-time consolidated view of what was actually happening across the company and relied on manual, static reports that were stale by the time they were presented — leading to slow decision-making, missed dependencies, and reactive problem-solving.' },
+      L('Designed for the customer in the room', 'A generic demo asks a customer to imagine. So for their briefing, we put their company on the screen.', [
+        ['Their brand, not a logo swap', 'Colour, typeface, shape and the way attention is signalled all follow the customer’s own brand.'],
+        ['Their leadership on the home screen', 'The first screen opens on the customer’s own C-suite roles, so each executive finds their view straight away.'],
+        ['Checked before they arrived', 'We tested the build before the presentation, down to the typeface. A nearly right brand is the first thing a customer’s own design leader will see.'],
+        ['One system underneath', 'Layout, data and interactions stay the same. A new customer changes the look, never the logic.']]),
+      P('Walmart. ', 'Everyday blue, large light headlines and rounded tiles, with spark yellow kept for the selected leader and what needs attention.'),
+      imgs(I('dct-walmart-home.jpg', 'Walmart home'), I('dct-walmart-customer-success.jpg', 'Walmart customer success')),
+      P('FedEx. ', 'Deep purple fields and slanted edges, with orange kept for actions and anything at risk.'),
+      imgs(I('dct-fedex-home.jpg', 'FedEx home'), I('dct-fedex-customer-success-2027.jpg', 'FedEx customer success')),
+      P('Coca-Cola. ', 'Red, black and white only, round portraits, and the script given room to be the signature.'),
+      imgs(I('dct-coca-cola-home.jpg', 'Coca-Cola home'), I('dct-coca-cola-customer-success.jpg', 'Coca-Cola customer success')),
+      P('About these screens. ', 'They are refreshed versions I redrew in January 2027, with sample data. They show the approach, and are not the exact screens from any briefing. The logos and brands belong to their owners, who have not endorsed this page. The original FedEx build is at the end.'),
       img1(I('dct-sketches.jpg', 'Sketches')),
       L('Discovery & Design Principles', 'Deep-dive interviews with the CEO, CFO, COO, and CIO surfaced a common set of questions every CXO wanted to answer about any workflow — Status, Volume & Velocity, Owner, and Impact. From that, I distilled three governing principles.', [
         ["'Glanceability' is king", 'An executive should understand the health of their entire function in under 10 seconds — long before they ever click.'],
@@ -337,8 +355,9 @@ const CASES = {
       L('High-Velocity Execution', 'Fast execution of all ideas discussed during workshops with internal stakeholders, including VP/CXO-level users.', [
         ['Design system mastery', 'Built modular, scalable components within the Next Experience UI framework for high-level numbers, right metrics, data tables, and visualizations.'],
         ['AI-accelerated workflows', 'Integrated AI design tools directly into the prototyping process — iterating layout permutations and generating realistic synthetic data for tables.'],
-        ['Brand-compliant designs', 'Customized the whole experience for individual customers so they could understand it from their own brand perspective — e.g. the FedEx EBC.']]),
+        ['Brand-ready components', 'The same components take on each customer’s brand, so a new briefing starts from a working system, not a blank page.']]),
       img1(I('dct-inside.jpg', 'Digital Control Tower — inside')),
+      P('The original FedEx build. ', 'Made for the FedEx executive briefing.'),
       imgs(I('dct-fedex-ceo-dashboard.jpg', 'FedEx CEO Dashboard'), I('dct-fedex-customer-success.jpg', 'FedEx Customer Success'))
     ],
     quote: { pre: 'The redesign of our Digital Control Tower ', hl: 'led to 20% increase in sales through C-suite EBC presentations', post: '.', name: 'Kartik Sabat', role: 'Data & Analytics Leadership, ServiceNow', img: F + 'avatar-kartik-03.png' }
